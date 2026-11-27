@@ -1,0 +1,234 @@
+<!-- Pixel grid: a black-and-white picture as bits. Click or drag across squares to paint them black (1)
+     or white (0); each row's binary updates beside it. Or type the binary for a row and the picture
+     appears. Grid size 4 x 4 to 16 x 16. "Hide picture" lets a class decode the binary first.
+     "Copy picture" copies the rows of binary; the paste box draws a picture from pasted rows.
+     ?mode=copy shows only the Copy button, ?mode=paste only the paste box.
+     No outside libraries. -->
+<style>
+.pg{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;--yel:#ffd41c;display:flex;flex-direction:column;gap:14px;max-width:1100px}
+.pg *{box-sizing:border-box}
+.pg-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pg-btn{font:inherit;font-weight:600;padding:10px 16px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;min-height:44px}
+.pg-btn:hover{background:var(--lb)}
+.pg-btn[aria-pressed="true"]{background:var(--navy);color:#fff}
+.pg-field{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy)}
+.pg-field select{font:inherit;padding:8px 10px;border:2px solid var(--navy);background:#fff;min-height:44px}
+.pg-btn:focus-visible,.pg-field select:focus-visible,.pg-cell:focus-visible,.pg-row input:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+.pg-count{font-weight:600;color:var(--navy)}
+.pg-count b{font-family:ui-monospace,Consolas,monospace;font-size:1.2rem}
+.pg-stage{border:2px solid var(--lb);background:#f6f8fa;padding:14px;overflow-x:auto}
+.pg-rows{display:flex;flex-direction:column;gap:0;width:max-content}
+.pg-row{display:flex;align-items:center;gap:12px}
+.pg-cells{flex:none;display:grid;grid-template-columns:repeat(var(--n,8),var(--s,38px));gap:2px;background:#9aa5b1;border:2px solid #9aa5b1;touch-action:none}
+.pg-row + .pg-row .pg-cells{border-top:0}
+.pg-cell{display:block;min-height:0;min-width:0;width:var(--s,38px);height:var(--s,38px);border:0;padding:0;background:#fff;cursor:pointer}
+.pg-cell.on{background:#000}
+.pg.hidden .pg-cell,.pg.hidden .pg-cell.on{background:#fff}
+.pg.hidden .pg-cells{background:#cdd3da}
+.pg-row input{flex:none;box-sizing:border-box;height:var(--s,38px);font:inherit;font-family:ui-monospace,Consolas,monospace;font-size:calc(var(--s,38px) * .5);line-height:1;letter-spacing:.12em;width:calc(var(--n,8) * var(--s,38px) * .42 + 24px);padding:0 8px;border:2px solid var(--lb);background:#fff;color:#000}
+.pg-row input.bad{border-color:#8a1c1c;background:#fdf2f2}
+.pg-row{min-height:0}
+@media (max-width:600px){.pg-row input{padding:0 4px;border-width:1px}}
+.pg [hidden]{display:none !important}
+.pg-note{margin:0;font-weight:600;color:var(--navy)}
+.pg-note:empty{display:none}
+.pg-manual{width:100%;min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:1rem;padding:8px;border:2px solid var(--navy)}
+.pg-paste{display:flex;flex-direction:column;gap:6px}
+.pg-paste label{font-weight:600;color:var(--navy)}
+.pg-paste textarea{width:100%;min-height:calc(8 * 1.4em + 20px);font:inherit;font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;line-height:1.4;padding:8px 10px;border:2px solid var(--navy);resize:vertical}
+.pg-paste textarea:focus-visible,.pg-manual:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+.pg-paste textarea.bad{border-color:#8a1c1c;background:#fdf2f2}
+.pg-msg{margin:0;color:#8a1c1c;font-weight:600}
+.pg-msg:empty{display:none}
+</style>
+
+<div class="pg" id="pixelgrid">
+  <div class="pg-bar">
+    <label class="pg-field">Grid size <select data-ref="size"></select></label>
+    <button class="pg-btn" type="button" data-act="clear">Clear</button>
+    <button class="pg-btn" type="button" data-act="hide" aria-pressed="false">Hide picture</button>
+    <button class="pg-btn" type="button" data-act="copy" data-part="copy">Copy picture</button>
+    <span class="pg-count">Bits: <b data-ref="bits">64</b></span>
+  </div>
+  <p class="pg-note" data-ref="note" aria-live="polite"></p>
+  <textarea class="pg-manual" data-ref="manual" readonly hidden aria-label="Picture binary to copy"></textarea>
+  <div class="pg-paste" data-part="paste">
+    <label for="pg-paste-in">Paste a picture's binary here</label>
+    <textarea id="pg-paste-in" data-ref="paste" spellcheck="false" autocomplete="off" placeholder="00011000&#10;00111100&#10;..."></textarea>
+  </div>
+  <div class="pg-stage"><div class="pg-rows" data-ref="rows"></div></div>
+  <p class="pg-msg" data-ref="msg" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("pixelgrid");
+  var $ = function (r) { return root.querySelector('[data-ref="' + r + '"]'); };
+  var SIZES = [4, 6, 8, 10, 12, 16];
+  var n = 8, px = [];          // px[r][c] = 1 (black) or 0 (white)
+  var painting = null;         // value being painted while the pointer is down
+
+  SIZES.forEach(function (s) {
+    var o = document.createElement("option"); o.value = s; o.textContent = s + " × " + s;
+    if (s === n) o.selected = true; $("size").appendChild(o);
+  });
+
+  function blank(size) { var g = []; for (var r = 0; r < size; r++) { g.push([]); for (var c = 0; c < size; c++) g[r].push(0); } return g; }
+
+  function cellSize() {
+    var narrow = window.matchMedia && window.matchMedia("(max-width: 600px)").matches;
+    return narrow ? (n <= 8 ? 26 : n <= 12 ? 18 : 14) : (n <= 8 ? 38 : n <= 12 ? 30 : 24);
+  }
+
+  function build() {
+    var host = $("rows"); host.innerHTML = "";
+    root.style.setProperty("--n", n); root.style.setProperty("--s", cellSize() + "px");
+    for (var r = 0; r < n; r++) {
+      var row = document.createElement("div"); row.className = "pg-row";
+      var cells = document.createElement("div"); cells.className = "pg-cells";
+      for (var c = 0; c < n; c++) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "pg-cell";
+        b.dataset.r = r; b.dataset.c = c; cells.appendChild(b);
+      }
+      var inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "numeric";
+      inp.maxLength = n; inp.dataset.r = r; inp.spellcheck = false; inp.autocomplete = "off";
+      inp.setAttribute("aria-label", "Row " + (r + 1) + " in binary");
+      row.appendChild(cells); row.appendChild(inp); host.appendChild(row);
+    }
+    $("bits").textContent = n * n;
+    render();
+  }
+
+  function rowBits(r) { return px[r].join(""); }
+
+  function render(skipRow) {
+    var hidden = root.classList.contains("hidden");
+    root.querySelectorAll(".pg-cell").forEach(function (b) {
+      var v = px[+b.dataset.r][+b.dataset.c];
+      b.classList.toggle("on", v === 1);
+      b.setAttribute("aria-label", "Row " + (+b.dataset.r + 1) + ", column " + (+b.dataset.c + 1) + (hidden ? "" : v ? ", black" : ", white"));
+    });
+    root.querySelectorAll(".pg-row input").forEach(function (inp) {
+      var r = +inp.dataset.r;
+      if (r !== skipRow) { inp.value = rowBits(r); inp.classList.remove("bad"); }
+    });
+    checkMsg();
+  }
+
+  function checkMsg() {
+    var bad = root.querySelectorAll(".pg-row input.bad").length;
+    $("msg").textContent = bad ? "Each row needs exactly " + n + " bits, using only 0 and 1." : "";
+  }
+
+  function setCell(r, c, v) { if (px[r][c] !== v) { px[r][c] = v; render(); } }
+
+  // Painting with mouse, pen or touch: the first square decides black or white for the whole drag.
+  var grid = $("rows");
+  grid.addEventListener("pointerdown", function (ev) {
+    var b = ev.target.closest(".pg-cell"); if (!b) return;
+    ev.preventDefault();
+    var r = +b.dataset.r, c = +b.dataset.c;
+    painting = px[r][c] ? 0 : 1;
+    setCell(r, c, painting);
+  });
+  grid.addEventListener("pointermove", function (ev) {
+    if (painting === null) return;
+    var el = document.elementFromPoint(ev.clientX, ev.clientY);
+    var b = el && el.closest && el.closest(".pg-cell");
+    if (b && root.contains(b)) setCell(+b.dataset.r, +b.dataset.c, painting);
+  });
+  window.addEventListener("pointerup", function () { painting = null; });
+  window.addEventListener("pointercancel", function () { painting = null; });
+  // Keyboard: Enter or Space flips a square
+  grid.addEventListener("keydown", function (ev) {
+    var b = ev.target.closest(".pg-cell");
+    if (b && (ev.key === "Enter" || ev.key === " ")) {
+      ev.preventDefault(); var r = +b.dataset.r, c = +b.dataset.c; setCell(r, c, px[r][c] ? 0 : 1);
+    }
+  });
+  // Typing binary for a row
+  grid.addEventListener("input", function (ev) {
+    var inp = ev.target.closest(".pg-row input"); if (!inp) return;
+    var r = +inp.dataset.r, v = inp.value.replace(/\s/g, "");
+    if (new RegExp("^[01]{" + n + "}$").test(v)) {
+      inp.classList.remove("bad");
+      px[r] = v.split("").map(Number); render(r);
+    } else {
+      inp.classList.toggle("bad", v.length > 0); checkMsg();
+    }
+  });
+  grid.addEventListener("focusout", function (ev) {
+    var inp = ev.target.closest && ev.target.closest(".pg-row input");
+    if (inp && inp.value === "") { inp.value = rowBits(+inp.dataset.r); inp.classList.remove("bad"); checkMsg(); }
+  });
+
+  root.addEventListener("click", function (ev) {
+    var a = ev.target.closest("[data-act]"); if (!a) return;
+    if (a.dataset.act === "clear") { px = blank(n); render(); }
+    if (a.dataset.act === "hide") {
+      var on = root.classList.toggle("hidden");
+      a.setAttribute("aria-pressed", on ? "true" : "false");
+      a.textContent = on ? "Show picture" : "Hide picture";
+      render();
+    }
+  });
+  $("size").addEventListener("change", function () {
+    var old = px, m = +this.value; px = blank(m);
+    for (var r = 0; r < Math.min(n, m); r++) for (var c = 0; c < Math.min(n, m); c++) px[r][c] = old[r][c];
+    n = m; build();
+  });
+
+  // Mode: "copy" shows only the Copy button (We do), "paste" only the paste box (You do); no mode shows both.
+  var mode = new URLSearchParams(location.search).get("mode");
+  if (mode === "copy") root.querySelector('[data-part="paste"]').hidden = true;
+  if (mode === "paste") root.querySelector('[data-part="copy"]').hidden = true;
+
+  function allRows() { var out = []; for (var r = 0; r < n; r++) out.push(rowBits(r)); return out.join("\n"); }
+
+  function copyText(text) {
+    var note = $("note"), manual = $("manual");
+    function fallback() {
+      manual.hidden = false; manual.value = text; manual.focus(); manual.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      note.textContent = ok ? "Copied. Paste it into the box in the You do." : "Select the binary below and copy it (Ctrl+C).";
+      if (ok) manual.hidden = true;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        manual.hidden = true; note.textContent = "Copied. Paste it into the box in the You do.";
+      }, fallback);
+    } else fallback();
+  }
+
+  function loadPasted() {
+    var box = $("paste"), raw = box.value.trim();
+    if (!raw) { box.classList.remove("bad"); $("msg").textContent = ""; return; }
+    var rows = raw.split(/[\s,]+/).filter(Boolean);
+    var m = rows.length;
+    var ok = m >= 4 && m <= 16 && rows.every(function (x) { return new RegExp("^[01]{" + m + "}$").test(x); });
+    if (!ok) {
+      box.classList.add("bad");
+      $("msg").textContent = "The picture needs the same number of rows as bits in each row (for example 8 rows of 8 bits), using only 0 and 1.";
+      return;
+    }
+    box.classList.remove("bad"); $("msg").textContent = "";
+    if (m !== n) {
+      n = m;
+      var sel = $("size");
+      if (![].some.call(sel.options, function (o) { return +o.value === m; })) {
+        var o = document.createElement("option"); o.value = m; o.textContent = m + " × " + m; sel.appendChild(o);
+      }
+      sel.value = m;
+    }
+    px = rows.map(function (x) { return x.split("").map(Number); });
+    build();
+  }
+
+  root.addEventListener("click", function (ev) {
+    if (ev.target.closest('[data-act="copy"]')) copyText(allRows());
+  });
+  $("paste").addEventListener("input", loadPasted);
+
+  px = blank(n); build();
+})();
+</script>

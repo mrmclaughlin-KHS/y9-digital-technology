@@ -1,0 +1,91 @@
+<!-- Binary to text: paste or type 8-bit binary codes (one per letter) and see the text they spell,
+     with a row for each code showing binary -> decimal -> character. Used to check a classmate's
+     decoded message. Codes can be separated by spaces, commas or new lines; a long run of 0s and 1s
+     is split into groups of 8. No outside libraries. -->
+<style>
+.bt{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;--yel:#ffd41c;display:flex;flex-direction:column;gap:14px;max-width:1000px}
+.bt *{box-sizing:border-box}
+.bt label{font-weight:600;color:var(--navy)}
+.bt textarea{width:100%;min-height:110px;font:inherit;font-family:ui-monospace,Consolas,monospace;font-size:1.15rem;line-height:1.5;padding:10px 12px;border:2px solid var(--navy);resize:vertical}
+.bt textarea:focus-visible,.bt-btn:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+.bt-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bt-btn{font:inherit;font-weight:600;padding:10px 16px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;min-height:44px}
+.bt-btn:hover{background:var(--lb)}
+.bt-out{border:2px solid var(--navy);border-left-width:8px;background:#fff;padding:10px 14px}
+.bt-out small{display:block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.bt-text{font-family:ui-monospace,Consolas,monospace;font-size:2rem;font-weight:700;color:#000;min-height:1.3em;white-space:pre-wrap;word-break:break-all}
+.bt-text .bad{color:#8a1c1c;text-decoration:underline wavy}
+.bt-msg{margin:0;color:#8a1c1c;font-weight:600}
+.bt-msg:empty{display:none}
+.bt-table{width:100%;border-collapse:collapse;font-size:1rem}
+.bt-table th{background:var(--lb);color:var(--navy);text-align:left;padding:6px 10px;font-weight:600}
+.bt-table td{border-bottom:1px solid var(--lb);padding:6px 10px;font-family:ui-monospace,Consolas,monospace}
+.bt-table td.ch{font-weight:700;font-size:1.15rem}
+.bt-table tr.bad td{color:#8a1c1c;background:#fdf2f2}
+.bt-wrap{max-height:340px;overflow:auto;border:2px solid var(--lb)}
+</style>
+
+<div class="bt" id="bintext">
+  <label for="bt-in">Binary codes (8 bits for each character)</label>
+  <textarea id="bt-in" data-ref="in" spellcheck="false" autocomplete="off" placeholder="01001000 01101001">01001000 01101001</textarea>
+  <div class="bt-bar">
+    <button class="bt-btn" type="button" data-act="clear">Clear</button>
+  </div>
+  <div class="bt-out" aria-live="polite">
+    <small>Text</small>
+    <div class="bt-text" data-ref="text"></div>
+  </div>
+  <p class="bt-msg" data-ref="msg" aria-live="polite"></p>
+  <div class="bt-wrap">
+    <table class="bt-table">
+      <thead><tr><th>Binary</th><th>Decimal</th><th>Character</th></tr></thead>
+      <tbody data-ref="rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("bintext");
+  var $ = function (r) { return root.querySelector('[data-ref="' + r + '"]'); };
+  var NAMES = { 32: "(space)" };
+
+  function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  // Split the input into codes: by spaces, commas or new lines; a single long run is cut into 8s.
+  function codes(raw) {
+    var parts = raw.trim().split(/[\s,]+/).filter(Boolean);
+    if (parts.length === 1 && /^[01]+$/.test(parts[0]) && parts[0].length > 8 && parts[0].length % 8 === 0) {
+      return parts[0].match(/.{8}/g);
+    }
+    return parts;
+  }
+
+  function update() {
+    var list = codes($("in").value), text = "", rows = "", problems = 0;
+    list.forEach(function (c) {
+      var ok = /^[01]{8}$/.test(c), n = ok ? parseInt(c, 2) : null;
+      var printable = ok && n >= 32 && n <= 126;
+      if (printable) {
+        var ch = String.fromCharCode(n);
+        text += esc(ch);
+        rows += "<tr><td>" + esc(c) + "</td><td>" + n + '</td><td class="ch">' + (NAMES[n] || esc(ch)) + "</td></tr>";
+      } else {
+        problems++;
+        text += '<span class="bad">?</span>';
+        var why = !/^[01]+$/.test(c) ? "Only 0 and 1 allowed" : c.length !== 8 ? "Needs 8 bits, has " + c.length : "Not a letter, digit or symbol";
+        rows += '<tr class="bad"><td>' + esc(c) + "</td><td>" + (ok ? n : "–") + "</td><td>" + why + "</td></tr>";
+      }
+    });
+    $("text").innerHTML = text;
+    $("rows").innerHTML = rows;
+    $("msg").textContent = problems ? (problems === 1 ? "1 code needs checking (shown as ?)." : problems + " codes need checking (shown as ?).") : "";
+  }
+
+  $("in").addEventListener("input", update);
+  root.addEventListener("click", function (ev) {
+    if (ev.target.closest('[data-act="clear"]')) { $("in").value = ""; update(); $("in").focus(); }
+  });
+  update();
+})();
+</script>

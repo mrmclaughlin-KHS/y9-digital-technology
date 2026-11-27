@@ -1,0 +1,58 @@
+# Publishes the site to GitHub Pages every time a change reaches the main branch.
+# Steps: check the lesson files, make the unit workbooks (PDF), build the site, publish.
+# If any step fails, nothing is published and the live site stays as it was.
+# To see what happened: the repository's Actions tab on GitHub.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # lets you re-run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install tools
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Check the lesson files
+        run: python tools/check_content.py
+
+      - name: Make the unit workbooks
+        run: python tools/make_workbook.py
+
+      - name: Build the site
+        run: python build.py _site
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

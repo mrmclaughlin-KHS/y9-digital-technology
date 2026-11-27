@@ -1,0 +1,220 @@
+{
+  "siteName": "Y9 Digital Technology",
+  "school": "Kaiapoi High School",
+  "units": [
+    {
+      "slug": "computer-science",
+      "name": "Computer Science",
+      "intro": "Unit introduction to be added.",
+      "lessons": [
+        {
+          "code": "CS1",
+          "title": "Decomposing problems"
+        },
+        {
+          "code": "CS1",
+          "title": "Exact instructions"
+        },
+        {
+          "code": "CS2",
+          "title": "Bubble sort"
+        },
+        {
+          "code": "CS2",
+          "title": "Comparing algorithms"
+        },
+        {
+          "code": "CS3",
+          "title": "Binary place value"
+        },
+        {
+          "code": "CS3",
+          "title": "Binary conversion"
+        },
+        {
+          "code": "CS4",
+          "title": "Encoding text"
+        },
+        {
+          "code": "CS4",
+          "title": "Representing images"
+        },
+        {
+          "code": "CS4",
+          "title": "Image size and storage"
+        },
+        {
+          "code": "CS4",
+          "title": "Hexadecimal colour"
+        },
+        {
+          "code": "CS5",
+          "title": "How AI learns and makes predictions"
+        },
+        {
+          "code": "CS6",
+          "title": "AI-assisted and source-based research"
+        }
+      ],
+      "goal": "",
+      "workbook": {
+        "file": "cs-workbook.pdf"
+      }
+    },
+    {
+      "slug": "programming",
+      "name": "Programming",
+      "intro": "Unit introduction to be added.",
+      "lessons": [
+        {
+          "code": "PR1",
+          "title": "Reading Python code"
+        },
+        {
+          "code": "PR1",
+          "title": "Reading loops"
+        },
+        {
+          "code": "PR1",
+          "title": "Running and changing code"
+        },
+        {
+          "code": "PR2",
+          "title": ""
+        },
+        {
+          "code": "PR2",
+          "title": ""
+        },
+        {
+          "code": "PR2",
+          "title": ""
+        },
+        {
+          "code": "PR3",
+          "title": ""
+        },
+        {
+          "code": "PR3",
+          "title": ""
+        },
+        {
+          "code": "PR3",
+          "title": ""
+        },
+        {
+          "code": "PR4",
+          "title": ""
+        },
+        {
+          "code": "PR4",
+          "title": ""
+        },
+        {
+          "code": "PR4",
+          "title": ""
+        }
+      ],
+      "goal": ""
+    },
+    {
+      "slug": "vector-character",
+      "name": "Vector Character",
+      "intro": "Unit introduction to be added.",
+      "lessons": [
+        {
+          "code": "V1",
+          "title": ""
+        },
+        {
+          "code": "V1",
+          "title": ""
+        },
+        {
+          "code": "V2",
+          "title": ""
+        },
+        {
+          "code": "V2",
+          "title": ""
+        },
+        {
+          "code": "V3",
+          "title": ""
+        },
+        {
+          "code": "V3",
+          "title": ""
+        },
+        {
+          "code": "V3",
+          "title": ""
+        },
+        {
+          "code": "V4",
+          "title": ""
+        },
+        {
+          "code": "V4",
+          "title": ""
+        },
+        {
+          "code": "V5",
+          "title": ""
+        }
+      ],
+      "goal": ""
+    }
+  ],
+  "interactives": [
+    {
+      "slug": "sorting-lab",
+      "title": "Sorting lab",
+      "intro": "Use the balance scale to compare weights, and sort them from heaviest to lightest."
+    },
+    {
+      "slug": "sorting-demo",
+      "title": "Bubble sort demo"
+    },
+    {
+      "slug": "search-race",
+      "title": "Search race"
+    },
+    {
+      "slug": "selection-demo",
+      "title": "Selection sort demo"
+    },
+    {
+      "slug": "quick-demo",
+      "title": "Quicksort demo"
+    },
+    {
+      "slug": "binary-cards",
+      "title": "Binary cards"
+    },
+    {
+      "slug": "decimal-to-binary",
+      "title": "Decimal to binary demo"
+    },
+    {
+      "slug": "character-codes",
+      "title": "Character codes"
+    },
+    {
+      "slug": "binary-to-text",
+      "title": "Binary to text converter"
+    },
+    {
+      "slug": "pixel-grid",
+      "title": "Pixel grid"
+    },
+    {
+      "slug": "image-sizes",
+      "title": "Same picture, different sizes"
+    },
+    {
+      "slug": "colour-mixer",
+      "title": "Colour mixer"
+    }
+  ]
+}

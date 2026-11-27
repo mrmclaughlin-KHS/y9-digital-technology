@@ -1,0 +1,6 @@
+# Only needed to make the workbook PDFs and run the full content check.
+# The site itself builds with plain Python 3.
+playwright
+pypdf
+reportlab
+jsonschema

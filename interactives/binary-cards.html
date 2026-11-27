@@ -1,0 +1,112 @@
+<!-- Binary cards: cards worth 1, 2, 4, 8... (each double the card on its right). Click a card to
+     make it visible (1) or hide it (0). Shows the binary number and the total. The number of cards can
+     be changed (3 to 8). Every card shows its dots. No outside libraries. -->
+<style>
+.bc{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;--yel:#ffd41c;display:flex;flex-direction:column;gap:14px;max-width:1100px}
+.bc *{box-sizing:border-box}
+.bc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bc-btn{font:inherit;font-weight:600;padding:10px 16px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;min-height:44px}
+.bc-btn:hover:not(:disabled){background:var(--lb)}
+.bc-btn:disabled{opacity:.4;cursor:default}
+.bc-btn:focus-visible,.bc-card:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+.bc-count{font-weight:600;color:var(--navy);min-width:7.5em;text-align:center}
+.bc-check{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);min-height:44px;cursor:pointer}
+.bc-check input{width:20px;height:20px;accent-color:var(--navy)}
+.bc-row{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:10px;background:#f6f8fa;border:2px solid var(--lb);padding:16px}
+.bc-slot{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.bc-card{font:inherit;width:100%;max-width:120px;aspect-ratio:3/4;border:3px solid var(--navy);background:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;transition:background .2s;overflow:hidden;min-height:0}
+.bc-card[aria-pressed="true"]{background:#fff}
+.bc-dots{display:block;max-height:62%;fill:var(--navy)}
+.bc-card[aria-pressed="false"] .bc-dots,.bc-card[aria-pressed="false"] .bc-val{display:none}
+.bc-val{font-weight:700;font-size:1.3rem;color:var(--navy)}
+.bc-label{font-weight:700;color:var(--navy);font-size:.95rem}
+.bc-bit{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:1.6rem;color:#000}
+.bc-out{display:flex;flex-wrap:wrap;gap:10px}
+.bc-stat{flex:1 1 180px;border:2px solid var(--lb);background:#fff;padding:8px 14px}
+.bc-stat small{display:block;font-weight:600;color:var(--navy);font-size:.75rem;letter-spacing:.05em;text-transform:uppercase}
+.bc-stat-dec{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bc-small{padding:6px 12px;min-height:40px;font-size:.9rem}
+.bc-stat b{font-family:ui-monospace,Consolas,monospace;font-size:1.6rem;color:var(--navy)}
+@media (max-width:600px){.bc-card{aspect-ratio:1/2;padding:3px;gap:4px;border-width:2px}.bc-row{gap:5px;padding:10px}.bc-val{font-size:.8rem}.bc-bit{font-size:1.2rem}.bc-label{font-size:.75rem}}
+</style>
+
+<div class="bc" id="bincards">
+  <div class="bc-bar" role="group" aria-label="Cards">
+    <button class="bc-btn" type="button" data-act="fewer" aria-label="One fewer card">− Card</button>
+    <span class="bc-count" aria-live="polite"><span data-ref="n">5</span> cards</span>
+    <button class="bc-btn" type="button" data-act="more" aria-label="One more card">+ Card</button>
+    <button class="bc-btn" type="button" data-act="clear">Hide all</button>
+    <label class="bc-check"><input type="checkbox" data-ref="showVals" checked> Show values</label>
+  </div>
+  <div class="bc-row" data-ref="row"></div>
+  <div class="bc-out" aria-live="polite">
+    <div class="bc-stat"><small>Binary</small><b data-ref="bin">00000</b></div>
+    <div class="bc-stat bc-stat-dec"><div><small>Decimal</small><b data-ref="num">0</b></div>
+      <button class="bc-btn bc-small" type="button" data-act="number" aria-pressed="true">Hide decimal</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var MIN = 3, MAX = 8;
+  var root = document.getElementById("bincards");
+  var $ = function (r) { return root.querySelector('[data-ref="' + r + '"]'); };
+  var n = 5, on = [];   // on[k]: card worth 2^k is showing
+  var showNum = true;   // the Number box can be hidden so students work it out themselves
+
+  function render() {
+    var row = $("row"), showVals = $("showVals").checked;
+    row.style.setProperty("--n", n);
+    row.innerHTML = "";
+    for (var k = n - 1; k >= 0; k--) {
+      var v = Math.pow(2, k), slot = document.createElement("div");
+      slot.className = "bc-slot";
+      var card = document.createElement("button");
+      card.type = "button"; card.className = "bc-card"; card.dataset.k = k;
+      card.setAttribute("aria-pressed", on[k] ? "true" : "false");
+      card.setAttribute("aria-label", "Card worth " + v + (on[k] ? ", visible" : ", hidden"));
+      // Dots on every card, drawn as an SVG grid that scales to fit the card.
+      var cols = Math.pow(2, Math.ceil(k / 2)), rows = v / cols, circles = "";
+      for (var d = 0; d < v; d++) {
+        circles += '<circle cx="' + (d % cols + 0.5) + '" cy="' + (Math.floor(d / cols) + 0.5) + '" r="0.36"/>';
+      }
+      var dots = '<svg class="bc-dots" viewBox="0 0 ' + cols + " " + rows + '" style="width:' + Math.min(90, 24 + cols * 5) +
+                 '%" aria-hidden="true">' + circles + "</svg>";
+      card.innerHTML = dots + (showVals ? '<span class="bc-val">' + v + "</span>" : "");
+      slot.appendChild(card);
+      var lab = document.createElement("span"); lab.className = "bc-label"; lab.textContent = showVals ? v : "?";
+      var bit = document.createElement("span"); bit.className = "bc-bit"; bit.textContent = on[k] ? "1" : "0";
+      slot.appendChild(lab); slot.appendChild(bit);
+      row.appendChild(slot);
+    }
+    var total = 0, bin = "";
+    for (var j = n - 1; j >= 0; j--) { bin += on[j] ? "1" : "0"; if (on[j]) total += Math.pow(2, j); }
+    $("bin").textContent = bin;
+    $("num").textContent = showNum ? total : "?";
+    var nb = root.querySelector('[data-act="number"]');
+    nb.setAttribute("aria-pressed", showNum ? "true" : "false");
+    nb.textContent = showNum ? "Hide decimal" : "Show decimal";
+    $("n").textContent = n;
+    root.querySelector('[data-act="fewer"]').disabled = n <= MIN;
+    root.querySelector('[data-act="more"]').disabled = n >= MAX;
+  }
+
+  root.addEventListener("click", function (ev) {
+    var card = ev.target.closest(".bc-card");
+    if (card) {
+      var k = +card.dataset.k; on[k] = !on[k]; render();
+      var again = root.querySelector('.bc-card[data-k="' + k + '"]'); if (again) again.focus();
+      return;
+    }
+    var b = ev.target.closest("[data-act]");
+    if (!b) return;
+    if (b.dataset.act === "more" && n < MAX) n++;
+    if (b.dataset.act === "fewer" && n > MIN) { n--; on.length = n; }
+    if (b.dataset.act === "clear") on = [];
+    if (b.dataset.act === "number") showNum = !showNum;
+    render();
+  });
+  $("showVals").addEventListener("change", render);
+  render();
+})();
+</script>

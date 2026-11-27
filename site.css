@@ -1,0 +1,214 @@
+/* Y9 Digital Technology student site — KHS Brand Guidelines (Feb 2025), light touch.
+   Colours: navy dominant, light blue + white; blue accent; yellow sparingly.
+   Type: Georgia headings, Montserrat body, left-aligned, 45–70 character lines. */
+:root{
+  --navy:#202657;
+  --light-blue:#cadbe3;
+  --white:#ffffff;
+  --blue:#69b3e3;
+  --yellow:#ffd41c;
+  --black:#000000;
+  --line:#cadbe3;
+  --heading:Georgia, "Times New Roman", serif;
+  --body:"Montserrat", Arial, Helvetica, sans-serif;
+  --measure:66ch;
+}
+*{box-sizing:border-box}
+html{font-size:112.5%} /* 18px base for readability */
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--white);color:var(--black);font-family:var(--body);line-height:1.65;letter-spacing:.01em;text-align:left}
+h1,h2,h3{font-family:var(--heading);font-weight:400;color:var(--navy);line-height:1.2;margin:0}
+h1{font-size:2.2rem}
+h2{font-size:1.5rem}
+h3{font-size:1.2rem}
+p{margin:0;max-width:var(--measure)}
+a{color:var(--navy);text-decoration-thickness:2px;text-underline-offset:3px}
+em,i{font-style:normal;font-weight:600} /* no italics for body text */
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 6px var(--yellow)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--yellow);color:var(--black);padding:10px 16px;z-index:10}
+.skip:focus{left:16px;top:16px}
+
+/* Header: full colour light logo on navy */
+.site-header{background:var(--navy);color:var(--white)}
+.site-header .inner{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap}
+.site-name{border-left:2px solid var(--blue);padding-left:40px}
+/* Logo: full colour light version on navy, unaltered. Clear space kept with padding and gap. */
+.logo{display:block;padding:6px 0;line-height:0}
+.logo img{height:56px;width:auto;display:block}
+.site-name{font-family:var(--heading);font-size:1.35rem;color:var(--white);text-decoration:none}
+.site-name:hover{text-decoration:underline}
+
+/* Breadcrumb */
+.crumbs{background:var(--light-blue)}
+.crumbs ol{max-width:1100px;margin:0 auto;padding:10px 24px;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:.9rem}
+.crumbs li+li::before{content:"›";margin-right:6px;color:var(--navy)}
+.crumbs a{color:var(--navy)}
+.crumbs [aria-current]{font-weight:600}
+
+main{flex:1 0 auto;width:100%;max-width:1100px;margin:0 auto;padding:40px 24px 56px;display:flex;flex-direction:column;gap:32px}
+.page-head{display:flex;flex-direction:column;gap:10px}
+.kicker{font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+
+/* Unit cards (home) */
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.unit-card{display:flex;flex-direction:column;gap:10px;padding:24px;border:2px solid var(--light-blue);border-top:8px solid var(--navy);text-decoration:none;color:var(--black)}
+.unit-card:hover{border-color:var(--navy)}
+.unit-icon{width:96px;height:96px;background:var(--light-blue);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.unit-icon svg{width:68px;height:68px}
+.unit-card h2{font-size:1.45rem}
+.unit-card .count{font-size:.9rem}
+.unit-card .go{margin-top:auto;font-weight:600;color:var(--navy)}
+
+/* Unit page */
+.unit-head{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.unit-head .page-head{flex:1 1 320px}
+.big-goal{background:var(--light-blue);border-left:8px solid var(--navy);padding:18px 22px;display:flex;flex-direction:column;gap:6px;max-width:860px}
+.big-goal h2{font-size:1.15rem}
+.section-h{margin-bottom:16px}
+.lesson-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.lesson-grid li{display:flex}
+.lesson-card{flex:1;display:flex;flex-direction:column;gap:8px;padding:18px 20px;border:2px solid var(--light-blue);border-top:4px solid var(--navy);text-decoration:none;color:var(--black);min-height:120px}
+.lesson-card:hover{border-color:var(--navy)}
+.lesson-card .card-top{display:flex;align-items:center;gap:10px}
+.topic-icon{width:32px;height:32px;flex:none;display:block}
+.topic-icon svg{width:32px;height:32px;display:block}
+.lesson-card .num{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.lesson-card .t{font-family:var(--heading);color:var(--navy);font-size:1.15rem;line-height:1.3}
+
+/* Lesson list (unit page, previous layout) */
+.lesson-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;max-width:760px}
+.lesson-list a{display:grid;grid-template-columns:4.5rem 1fr;gap:16px;align-items:center;padding:14px 18px;border:2px solid var(--light-blue);text-decoration:none;color:var(--black)}
+.lesson-list a:hover{border-color:var(--navy)}
+.lesson-list .num{font-family:var(--heading);color:var(--navy);font-size:1.05rem}
+.lesson-list .t{font-weight:600}
+
+/* Lesson page */
+.task{border-left:8px solid var(--navy);background:var(--white);border-top:2px solid var(--light-blue);border-right:2px solid var(--light-blue);border-bottom:2px solid var(--light-blue);padding:24px;display:flex;flex-direction:column;gap:14px;max-width:860px}
+.task .goal{background:var(--light-blue);padding:10px 14px;max-width:none}
+.task .goal strong{color:var(--navy)}
+.task ol.steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;max-width:var(--measure)}
+.tool-slot{border:2px dashed var(--navy);min-height:180px;display:flex;align-items:center;justify-content:flex-start;padding:20px;color:var(--navy)}
+.tool-slot iframe{width:100%;min-height:480px;border:0}
+
+/* Placeholder marker: removed once real content is added */
+.placeholder{color:var(--navy)}
+.placeholder::before{content:"Placeholder · ";font-weight:600}
+
+/* Prev / next */
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--light-blue);padding-top:24px}
+.btn{display:inline-flex;flex-direction:column;gap:2px;padding:12px 18px;background:var(--navy);color:var(--white);text-decoration:none;min-width:200px;max-width:100%}
+.btn small{color:var(--light-blue);font-size:.8rem}
+.btn:hover{box-shadow:inset 0 -4px 0 var(--blue)}
+.btn.secondary{background:var(--white);color:var(--navy);border:2px solid var(--navy)}
+.btn.secondary small{color:var(--navy)}
+.pager .next{margin-left:auto;text-align:left}
+
+.site-footer{background:var(--navy);color:var(--white);font-size:.85rem}
+.site-footer .inner{max-width:1100px;margin:0 auto;padding:20px 24px}
+
+@media (max-width:600px){
+  .logo img{height:48px}
+  .site-name{padding-left:20px;font-size:1.15rem}
+  .site-header .inner{gap:20px;flex-wrap:nowrap}
+  html{font-size:106.25%}
+  h1{font-size:1.8rem}
+  .lesson-list a{grid-template-columns:1fr;gap:4px}
+  .btn{min-width:0;width:100%}
+}
+
+/* Large, high-resolution screens: scale type and widen the layout slightly */
+@media (min-width:1800px){
+  html{font-size:125%}
+  main,.site-header .inner,.crumbs ol,.site-footer .inner{max-width:1280px}
+}
+
+
+/* ---------- Lesson page: Do now, I do / We do / You do, Exit pass ---------- */
+.intention{background:var(--light-blue);padding:12px 16px;max-width:860px}
+.intention strong{color:var(--navy)}
+.phase{border:2px solid var(--light-blue);border-left:8px solid var(--navy);padding:22px 24px;display:flex;flex-direction:column;gap:14px;max-width:860px;background:var(--white)}
+.phase.bookend{background:var(--light-blue);border-color:var(--navy);border-left-width:8px}
+.phase-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.phase-head h2{font-size:1.45rem}
+.phase-head .sub{font-weight:600;color:var(--navy);font-size:.95rem}
+.phase-head .sub::before{content:"· ";}
+/* Gradual release marker: I do 1 of 3, We do 2 of 3, You do 3 of 3 (shape, not colour alone) */
+.release{display:inline-flex;gap:4px}
+.release .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--navy);background:var(--white)}
+.release .dot.on{background:var(--navy)}
+.qs{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px;max-width:var(--measure)}
+.answers{background:var(--white);border:2px solid var(--navy);padding:10px 14px;max-width:var(--measure)}
+.answers summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.answers[open] summary{margin-bottom:10px}
+.stretch{border:2px dashed var(--navy);padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.stretch h3{font-size:1.05rem}
+.cycle-label{font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+.small-note{font-size:.9rem}
+.phase .btn{align-self:flex-start;min-width:0}
+
+.phase .lead{font-weight:600}
+.prompt{border-left:4px solid var(--blue);padding:4px 0 4px 12px}
+.note{background:var(--white);border:2px solid var(--light-blue);padding:8px 12px}
+.bookend .note{border-color:var(--navy)}
+.tools{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.tool-link{display:inline-flex;flex-direction:column;gap:2px;padding:12px 16px;border:2px solid var(--navy);background:var(--white);color:var(--navy);text-decoration:none;font-weight:600}
+.tool-link:hover{background:var(--light-blue)}
+.tool-link .opens{font-weight:400;font-size:.8rem}
+.credit{font-size:.85rem;max-width:860px}
+
+.ws-btn{align-self:flex-start;min-width:0}
+
+.booklet{display:flex;gap:16px;flex-wrap:wrap}
+.booklet .btn{min-width:0}
+
+/* Interactives shown inside a lesson */
+.embed{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.embed-frame{box-sizing:content-box;display:block;width:100%;height:640px;border:2px solid var(--light-blue,#cadbe3);background:#fff}
+.embed-open{align-self:flex-start;font-weight:600;color:#202657}
+
+/* Python code with line numbers */
+pre.code{margin:14px 0;background:#f6f8fa;border:2px solid #cadbe3;padding:12px 0;overflow-x:auto;font-size:1rem;line-height:1.55}
+pre.code code{display:grid;grid-template-columns:auto 1fr;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+pre.code .ln{color:#4a5568;text-align:right;padding:0 12px 0 14px;border-right:2px solid #cadbe3;user-select:none}
+pre.code .cl{padding:0 16px;white-space:pre;color:#000}
+/* Videos */
+.video{position:relative;aspect-ratio:16/9;margin-top:14px;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsecs{margin:6px 0 0;padding-left:1.6em;columns:2;column-gap:28px}
+.vsecs li{margin:2px 0;list-style:none}
+.vsecs{padding-left:0}
+.vjump{display:inline-block;font:inherit;background:none;border:0;padding:6px 4px;color:#202657;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.vjump .vt{font-family:ui-monospace,Consolas,monospace;font-weight:600;text-decoration:none;display:inline-block;min-width:3.4em;margin-right:.5em}
+.vjump.on{font-weight:700;background:#cadbe3}
+.vjump:focus-visible{outline:4px solid #ffd41c;outline-offset:2px}
+@media (max-width:600px){.vsecs{columns:1}}
+.vlabel{font-weight:600;margin:14px 0 0}
+
+.vblocked{display:none;margin:14px 0 0;padding:12px 16px;background:#cadbe3;border-left:6px solid #202657;font-weight:600}
+.video-blocked .vblocked{display:block}
+.video-blocked .video{display:none}
+
+/* Another site's page inside a lesson (falls back to a link where frames are blocked) */
+.xframe{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.xframe-box{position:relative;width:100%;border:2px solid #cadbe3;background:#fff}
+.xframe-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frames-blocked .xframe-box,.frames-blocked .xframe .embed-open{display:none}
+.frames-blocked .xframe .vblocked{display:block}
+
+/* Collapsible extra inside a lesson section */
+.more{margin-top:14px;border:2px solid #cadbe3;background:#fff}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:600;color:#202657;min-height:44px;display:flex;align-items:center}
+.more summary:focus-visible{outline:4px solid #ffd41c;outline-offset:2px}
+.more[open] summary{border-bottom:2px solid #cadbe3}
+.more-body{padding:10px 14px 14px}
+.more-body p{margin:0 0 6px}
+.more-body p:last-of-type{margin-bottom:12px}
+.more-scroll{overflow-x:auto}
+.more-table{border-collapse:collapse;font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+.more-table th{background:#cadbe3;color:#202657;font-family:Montserrat,system-ui,sans-serif;font-size:.8rem;text-align:left;padding:6px 6px;white-space:nowrap}
+.more-table td{border:1px solid #cadbe3;padding:6px 1px;text-align:center;min-width:1.9em}
+.more-table tr:first-child td{font-weight:700;color:#202657}
+
+/* An optional extra at the end of a section */
+.after{margin:14px 0 0;padding-top:10px;border-top:1px dashed #9aa5b1;color:#333;font-size:.95rem}

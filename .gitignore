@@ -1,0 +1,12 @@
+# Built output: made fresh on GitHub every time, so never uploaded.
+dist/
+_site/
+worksheets/*-workbook.pdf
+
+# Your own copies of the programme plan, curriculum, brand guide and logo originals.
+# They stay on your computer and are never uploaded.
+private/
+
+__pycache__/
+.DS_Store
+Thumbs.db

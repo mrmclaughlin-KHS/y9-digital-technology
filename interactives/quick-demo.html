@@ -1,0 +1,256 @@
+<!-- Quicksort demonstration (first weight of each group is the chosen weight): a staged, step-by-step animation using the same lettered weights
+     and lesson set as the bubble sort demo (lightest left, heaviest right). No outside libraries. -->
+<style>
+.demo{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;display:flex;flex-direction:column;gap:12px;max-width:1000px}
+.demo *{box-sizing:border-box}
+.demo-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.d-btn{font:inherit;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;min-height:44px}
+.d-btn:hover:not(:disabled){background:var(--lb)}
+.d-btn:disabled{opacity:.35;cursor:default}
+.d-btn[hidden]{display:none}
+.d-btn.primary{background:var(--navy);color:#fff}
+.d-btn.primary:hover{background:var(--navy);box-shadow:inset 0 -4px 0 var(--blue)}
+.d-field{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy)}
+.d-field select{font:inherit;padding:8px 10px;border:2px solid var(--navy);background:#fff;color:#000;min-height:44px}
+.d-check{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);cursor:pointer}
+.d-check input{width:20px;height:20px}
+.d-sep{width:2px;align-self:stretch;background:var(--lb)}
+
+.stage{border:2px solid var(--lb);background:#f6f8fa;padding:24px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.track{position:relative;height:150px;margin:0 auto;max-width:100%}
+.d-weight{position:absolute;bottom:32px;width:56px;height:78px;border:2px solid rgba(0,0,0,.25);border-radius:10px 10px 3px 3px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;box-shadow:0 3px 6px rgba(0,0,0,.18);transition:left .45s cubic-bezier(.4,0,.2,1),transform .3s ease,opacity .3s}
+.d-weight .letter{font-size:.8rem;opacity:.85}
+.d-weight .val{font-size:1.2rem;min-height:1.4em}
+.d-weight.lift{transform:translateY(-30px)}
+.d-weight.heavier::after{content:"Heavier";position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;white-space:nowrap}
+.d-weight.lift.heavier::after{top:-26px}
+.d-weight.minw{outline:4px solid var(--navy);outline-offset:3px}
+.d-weight.minw::after{content:"Chosen";position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;white-space:nowrap;z-index:2}
+.d-slot{position:absolute;bottom:24px;width:66px;height:94px;border:2px dashed #b9c4d0;transition:background .3s,border-color .3s}
+.d-label{position:absolute;bottom:0;width:66px;text-align:center;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4a5568}
+.d-weight.tag-lighter::before,.d-weight.tag-heavier::before{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);background:#fff;padding:0 3px;white-space:nowrap}
+.d-weight.tag-lighter::before{content:"Lighter"}
+.d-weight.tag-heavier::before{content:"Heavier"}
+.d-slot.out{opacity:.35}
+.d-weight.dim{opacity:.35}
+.d-slot.done{background:var(--lb);border-color:var(--navy);border-style:solid}
+.rail{height:8px;background:var(--lb)}
+.commentary{background:#fff;border:2px solid var(--navy);border-left-width:8px;padding:8px 14px;font-weight:600;min-height:3.2em;max-width:none}
+
+.d-row{display:flex;gap:10px;flex-wrap:wrap}
+.d-stat{flex:1 1 120px;border:2px solid var(--lb);background:#fff;padding:6px 12px;display:flex;flex-direction:column;gap:2px}
+.d-stat small{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.d-stat b{font-family:ui-monospace,Consolas,monospace;font-size:1.4rem;color:var(--navy);line-height:1.1}
+.pattern{border:2px solid var(--lb);background:#fff;padding:10px 14px;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.pattern ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:2px}
+.pattern li.now{font-weight:700;color:var(--navy)}
+.pattern li.now::marker{color:var(--navy)}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.d-weight,.d-slot{transition:none}}
+</style>
+
+<div class="demo" id="quick-demo">
+
+  <div class="demo-bar" role="group" aria-label="Playback">
+    <button class="d-btn" type="button" data-act="back" aria-label="Step back">◀ Back</button>
+    <button class="d-btn primary" type="button" data-act="next" aria-label="Next step">Next step ▶</button>
+    <button class="d-btn" type="button" data-act="play" aria-pressed="false">▶ Play</button>
+    <label class="d-field" for="demo-speed">Speed
+      <select id="demo-speed" data-ref="speed"><option value="2200">Slow</option><option value="1300" selected>Medium</option><option value="600">Fast</option></select>
+    </label>
+    <button class="d-btn" type="button" data-act="restart">↺ Restart</button>
+    <label class="d-check"><input type="checkbox" data-ref="showVals"> Show masses</label>
+  </div>
+
+
+  <section class="stage" aria-label="Weights">
+    <div class="track" data-ref="track"></div>
+    <div class="rail"></div>
+  </section>
+
+  <p class="commentary" data-ref="commentary" aria-live="polite"></p>
+
+  <div class="d-row">
+    <div class="d-stat"><small>Comparisons</small><b data-ref="comps">0</b></div>
+    <div class="d-stat"><small>Step</small><b data-ref="step">0</b></div>
+  </div>
+
+  <div class="pattern" aria-label="The repeating pattern">
+    <strong>The same steps repeat:</strong>
+    <ol data-ref="pattern">
+      <li>Pick the first weight in the group. This is the chosen weight.</li>
+      <li>Compare each other weight in the group with the chosen weight.</li>
+      <li>Put lighter weights to its left and heavier weights to its right. The chosen weight is now in its place.</li>
+      <li>Do the same with each side, until every group has one weight.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("quick-demo");
+  var $ = function (n) { return root.querySelector('[data-ref="' + n + '"]'); };
+  var COLORS = ["#c2384f", "#b86a00", "#1f8a5b", "#1f6fb2", "#6b46c1", "#a3307e", "#c4561c", "#127a72"];
+  // The fixed set used in class, so Lesson 3 and Lesson 4 can compare sorts on the same weights.
+  var LESSON_SET = [42, 17, 88, 5, 63, 29];
+  var SLOT_W = 76;
+
+  var weights = {}, currentVals = [], frames = [], idx = 0, timer = null;
+
+  // ---------- data ----------
+  function uniqueRandom(n) {
+    var v = [];
+    while (v.length < n) { var r = Math.floor(Math.random() * 98) + 1; if (v.indexOf(r) < 0) v.push(r); }
+    return v;
+  }
+  function makeValues(kind) {
+    if (kind === "lesson") return LESSON_SET.slice();
+    var v = uniqueRandom(6);
+    if (kind === "reversed") return v.sort(function (a, b) { return b - a; });
+    if (kind === "nearly") { v.sort(function (a, b) { return a - b; }); var t = v[1]; v[1] = v[2]; v[2] = t; return v; }
+    return v;
+  }
+
+  // ---------- algorithm: produce every frame up front, so Back works ----------
+  function quickFrames(ids, val) {
+    var out = [], order = ids.slice(), n = order.length, comps = 0, done = [];
+    var L = function (id) { return weights[id].letter; };
+    var push = function (f) {
+      out.push(Object.assign({ order: order.slice(), done: done.slice(), comps: comps, pair: [], pivot: null, tags: {}, lift: false, active: null, pattern: -1 }, f));
+    };
+    push({ msg: "Press Next step to start. Quicksort splits the weights into lighter and heavier groups." });
+    var stack = [[0, n - 1]];
+    while (stack.length) {
+      var g = stack.pop(), lo = g[0], hi = g[1];
+      if (lo > hi) continue;
+      if (lo === hi) {
+        done.push(order[lo]);
+        push({ active: [lo, hi], pattern: 3, msg: "This group has only " + L(order[lo]) + ", so it is already in its place." });
+        continue;
+      }
+      var piv = order[lo], tags = {};
+      push({ active: [lo, hi], pivot: piv, pattern: 0,
+             msg: "Pick the first weight in this group, " + L(piv) + ". This is the chosen weight." });
+      var lighter = [], heavier = [];
+      for (var j = lo + 1; j <= hi; j++) {
+        var w = order[j]; comps++;
+        push({ active: [lo, hi], pivot: piv, pair: [piv, w], lift: true, tags: Object.assign({}, tags), pattern: 1,
+               msg: "Compare " + L(w) + " with " + L(piv) + "." });
+        if (val[w] < val[piv]) { lighter.push(w); tags[w] = "lighter"; }
+        else { heavier.push(w); tags[w] = "heavier"; }
+        push({ active: [lo, hi], pivot: piv, pair: [piv, w], lift: true, tags: Object.assign({}, tags), pattern: 1,
+               msg: L(w) + " is " + (tags[w] === "lighter" ? "lighter" : "heavier") + " than " + L(piv) + "." });
+      }
+      var seg = lighter.concat([piv], heavier);
+      for (var k = 0; k < seg.length; k++) order[lo + k] = seg[k];
+      var p = lo + lighter.length;
+      done.push(piv);
+      push({ active: [lo, hi], pivot: piv, tags: Object.assign({}, tags), pattern: 2,
+             msg: "Lighter weights go to the left of " + L(piv) + " and heavier weights to the right. " + L(piv) + " is now in its place." });
+      stack.push([p + 1, hi]);   // heavier side waits
+      stack.push([lo, p - 1]);   // lighter side goes next
+    }
+    push({ pattern: -1, finished: true,
+           msg: "Sorted, lightest to heaviest, in " + comps + " comparisons." });
+    return out;
+  }
+
+  // ---------- view ----------
+  var els = {}, slotEls = [];
+  function setup(newValues) {
+    stop();
+    var vals = newValues || currentVals;
+    currentVals = vals.slice();
+    weights = {}; var ids = [];
+    vals.forEach(function (v, i) {
+      var id = "w" + i; ids.push(id);
+      weights[id] = { id: id, val: v, letter: String.fromCharCode(65 + i), color: COLORS[i % COLORS.length] };
+    });
+    var valMap = {}; ids.forEach(function (id) { valMap[id] = weights[id].val; });
+    frames = quickFrames(ids, valMap);
+    idx = 0;
+    // build track
+    var track = $("track"); track.innerHTML = ""; els = {}; slotEls = [];
+    track.style.width = (ids.length * SLOT_W) + "px";
+    for (var s = 0; s < ids.length; s++) {
+      var sl = document.createElement("div"); sl.className = "d-slot";
+      sl.style.left = (s * SLOT_W + (SLOT_W - 66) / 2) + "px";
+      track.appendChild(sl); slotEls.push(sl);
+      var lb = document.createElement("span"); lb.className = "d-label";
+      lb.style.left = sl.style.left;
+      lb.textContent = s === 0 ? "Lightest" : s === ids.length - 1 ? "Heaviest" : "";
+      track.appendChild(lb);
+    }
+    ids.forEach(function (id) {
+      var w = weights[id], d = document.createElement("div");
+      d.className = "d-weight"; d.style.background = w.color;
+      d.innerHTML = '<span class="letter">' + w.letter + '</span><span class="val"></span>';
+      track.appendChild(d); els[id] = d;
+    });
+    show();
+  }
+
+  function show() {
+    var f = frames[idx], showVals = $("showVals").checked;
+    f.order.forEach(function (id, pos) {
+      var d = els[id];
+      d.style.left = (pos * SLOT_W + (SLOT_W - 56) / 2) + "px";
+      d.classList.toggle("lift", f.lift && f.pair.indexOf(id) >= 0);
+      d.classList.toggle("minw", f.pivot === id);
+      d.classList.toggle("tag-lighter", f.tags[id] === "lighter");
+      d.classList.toggle("tag-heavier", f.tags[id] === "heavier");
+      d.classList.toggle("dim", !!f.active && (pos < f.active[0] || pos > f.active[1]) && f.done.indexOf(id) < 0);
+      d.querySelector(".val").textContent = showVals ? weights[id].val : "";
+      d.setAttribute("aria-label", "Weight " + weights[id].letter + (showVals ? ", " + weights[id].val : ""));
+    });
+    slotEls.forEach(function (sl, pos) {
+      sl.classList.toggle("done", f.done.indexOf(f.order[pos]) >= 0);
+      sl.classList.toggle("out", !!f.active && (pos < f.active[0] || pos > f.active[1]) && f.done.indexOf(f.order[pos]) < 0);
+    });
+    $("commentary").textContent = f.msg;
+    $("comps").textContent = f.comps;
+    $("step").textContent = idx + " / " + (frames.length - 1);
+    root.querySelectorAll('[data-ref="pattern"] li').forEach(function (li, i) { li.classList.toggle("now", i === f.pattern); });
+    root.querySelector('[data-act="back"]').disabled = idx === 0;
+    root.querySelector('[data-act="next"]').disabled = idx >= frames.length - 1;
+    if (idx >= frames.length - 1) stop();
+  }
+
+  // ---------- playback ----------
+  function go(delta) { idx = Math.max(0, Math.min(frames.length - 1, idx + delta)); show(); }
+  function play() {
+    if (idx >= frames.length - 1) { idx = 0; show(); }
+    var btn = root.querySelector('[data-act="play"]');
+    btn.setAttribute("aria-pressed", "true"); btn.textContent = "❚❚ Pause";
+    tick();
+  }
+  function tick() {
+    timer = setTimeout(function () { go(1); if (idx < frames.length - 1) tick(); }, +$("speed").value);
+  }
+  function stop() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    var btn = root.querySelector('[data-act="play"]');
+    if (btn) { btn.setAttribute("aria-pressed", "false"); btn.textContent = "▶ Play"; }
+  }
+
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+    var a = b.dataset.act;
+    if (a === "next") { stop(); go(1); }
+    if (a === "back") { stop(); go(-1); }
+    if (a === "play") { timer ? stop() : play(); }
+    if (a === "restart") { stop(); idx = 0; show(); }
+  });
+  $("showVals").addEventListener("change", show);
+  $("speed").addEventListener("change", function () { if (timer) { clearTimeout(timer); tick(); } });
+  // Arrow keys step through when focus is inside the demo
+  root.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "SELECT") return;
+    if (e.key === "ArrowRight") { e.preventDefault(); stop(); go(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(-1); }
+  });
+
+  setup(makeValues("lesson"));
+})();
+</script>

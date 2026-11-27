@@ -1,0 +1,355 @@
+<!-- Sorting Lab: rebuilt from the department's Gemini-made Google Sites tool (React/Tailwind)
+     as dependency-free JavaScript. Behaviour preserved:
+     - 3 to 10 weights (default 7), random unique masses 1-98, shuffled, values hidden
+     - drag any weight between shelf slots and the two scale pans (dropping on an occupied spot swaps)
+     - the beam tilts towards the heavier pan (15 degrees); the readout says which side is heavier
+     - Total comparisons counts each new pair placed on the scale (same pair swapped sides is not recounted;
+       taking one off and putting it back counts again, as in the original)
+     - Reveal all shows every value; Reset makes a new set; changing the count makes a new set
+     - success state when the shelf is full and strictly lightest (left) to heaviest (right)
+       (changed 20 Nov 2026 from the original heaviest-to-lightest, to match number lines and ascending sorts)
+     Added: an optional 'Extra memory' row (one box per weight) for holding weights during
+     algorithms such as quick sort; touch and pen dragging, tap-to-move, keyboard control, letter labels on weights,
+     screen-reader announcements, comparisons shown in the success message. -->
+<style>
+.lab{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;display:flex;flex-direction:column;gap:20px;max-width:1000px}
+.lab *{box-sizing:border-box}
+.lab-intro{display:flex;flex-direction:column;gap:6px}
+.lab-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lab-btn{font:inherit;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.lab-btn:hover{background:var(--lb)}
+.lab-btn svg{width:18px;height:18px}
+.lab-btn[aria-pressed="true"]{background:var(--navy);color:#fff}
+.memory{border:2px dashed var(--navy);padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.memory[hidden]{display:none}
+.memory h2{font-family:inherit;font-size:1rem;font-weight:600;color:var(--navy);margin:0}
+.memory .slot{background:#fff}
+.lab-count{display:inline-flex;align-items:center;border:2px solid var(--navy);background:#fff}
+.lab-count button{font:inherit;border:0;background:#fff;color:var(--navy);width:40px;height:44px;cursor:pointer;font-size:1.3rem;font-weight:600}
+.lab-count button:disabled{opacity:.3;cursor:default}
+.lab-count button:not(:disabled):hover{background:var(--lb)}
+.lab-count output{min-width:84px;text-align:center;line-height:1.1;padding:4px 0}
+.lab-count output small{display:block;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.lab-count output b{font-size:1.3rem;color:var(--navy)}
+
+.shelf{border:2px solid var(--lb);padding:20px 16px 16px;display:flex;flex-direction:column;gap:12px;transition:background .4s,border-color .4s}
+.shelf.done{background:#e8f5ec;border-color:#2e7d4f}
+.done-msg{display:none;font-weight:600;color:#1f6b40;align-items:center;gap:8px}
+.shelf.done .done-msg{display:flex}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.slot-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.slot{width:70px;height:96px;border:2px dashed #b9c4d0;display:flex;align-items:flex-end;justify-content:center;padding:4px;background:#f6f8fa}
+.slot.full{border-color:transparent;background:transparent}
+.slot.target{border-color:var(--navy);border-style:solid;background:var(--lb)}
+.slot-label{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4a5568}
+.shelf-rail{height:8px;background:var(--lb)}
+.shelf.done .shelf-rail{background:#8fd1a8}
+
+.weight{width:56px;height:78px;border:2px solid rgba(0,0,0,.25);border-radius:10px 10px 3px 3px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 6px rgba(0,0,0,.18);padding:0;font-family:inherit}
+.weight:active{cursor:grabbing}
+.weight .letter{font-size:.8rem;opacity:.85}
+.weight .val{font-size:1.2rem;min-height:1.4em}
+.weight.selected{outline:4px solid var(--yellow,#ffd41c);outline-offset:3px}
+.weight.ghost{opacity:.35}
+.drag-float{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 20px rgba(0,0,0,.25)}
+
+.lab-row{display:flex;gap:20px;flex-wrap:wrap}
+.scale-area{flex:1 1 520px;background:#eef2f6;border:2px solid var(--lb);padding:72px 16px 24px;display:flex;flex-direction:column;align-items:center;overflow:hidden;min-height:430px}
+.scale{position:relative;width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;margin-top:10px}
+.beam{position:relative;width:100%;height:14px;transition:transform .6s cubic-bezier(.4,0,.2,1);z-index:2}
+.beam-bar{position:absolute;inset:0;background:var(--navy);border-radius:7px}
+.pan{position:absolute;top:6px;width:120px;transform-origin:top center;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.pan.left{left:0}.pan.right{right:0}
+.pan-string{width:2px;height:56px;background:#4a5568;margin:0 auto}
+.pan .slot{width:108px;height:110px;margin:-2px auto 0;background:#fff;border-radius:10px;align-items:center}
+.pan .slot.full{background:#fff;border-color:#fff}
+.post{width:56px;height:150px;background:var(--navy);margin-top:-2px;border-radius:14px 14px 0 0;z-index:1}
+.foot{width:200px;height:14px;background:var(--navy);border-radius:7px;margin-top:-2px}
+.readout{margin-top:96px;background:#fff;border:2px solid var(--lb);padding:12px 20px;font-weight:600;text-align:center;min-width:260px}
+
+.counter{flex:1 1 220px;max-width:100%;border:2px solid var(--lb);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:6px}
+.counter small{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.counter b{font-family:ui-monospace,Consolas,monospace;font-size:3.6rem;color:var(--navy);line-height:1}
+.lab-help{font-size:.9rem}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:900px){.slots{gap:6px}.slot{width:64px;padding:2px}.slot-label{letter-spacing:.03em}}
+@media (max-width:700px){.foot{width:120px}.scale-area{min-height:380px}.pan{width:100px}.pan .slot{width:92px;height:100px}}
+@media (prefers-reduced-motion:reduce){.beam,.pan,.shelf{transition:none}}
+</style>
+
+<div class="lab" id="sorting-lab">
+  <div class="lab-intro">
+    <p><strong>Challenge:</strong> sort the weights from lightest (left) to heaviest (right). You can only find out which is heavier by putting two on the scale.</p>
+    <p class="lab-help">Drag a weight to move it. On a touch screen, drag with your finger. Or tap a weight, then tap where it should go. With a keyboard, press Enter on a weight, then Enter on a space.</p>
+  </div>
+
+  <div class="lab-bar">
+    <button class="lab-btn" type="button" data-act="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Reveal all</button>
+    <button class="lab-btn" type="button" data-act="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+    <button class="lab-btn" type="button" data-act="memory" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="5" height="12"/><rect x="9.5" y="6" width="5" height="12"/><rect x="16" y="6" width="5" height="12"/></svg>Extra memory</button>
+    <div class="lab-count" role="group" aria-label="Number of weights">
+      <button type="button" data-act="fewer" aria-label="Fewer weights">−</button>
+      <output aria-live="polite"><small>Weights</small><b data-ref="count">7</b></output>
+      <button type="button" data-act="more" aria-label="More weights">+</button>
+    </div>
+  </div>
+
+  <section class="shelf" data-ref="shelf" aria-label="Shelf">
+    <p class="done-msg" data-ref="done"></p>
+    <div class="slots" data-ref="slots"></div>
+    <div class="shelf-rail"></div>
+  </section>
+
+  <section class="memory" data-ref="memory" aria-label="Extra memory" hidden>
+    <h2>Extra memory</h2>
+    <div class="slots" data-ref="mem"></div>
+  </section>
+
+  <div class="lab-row">
+    <section class="scale-area" aria-label="Balance scale">
+      <div class="scale">
+        <div class="beam" data-ref="beam">
+          <div class="beam-bar"></div>
+          <div class="pan left" data-ref="panL"><div class="pan-string"></div></div>
+          <div class="pan right" data-ref="panR"><div class="pan-string"></div></div>
+        </div>
+        <div class="post"></div>
+        <div class="foot"></div>
+      </div>
+      <p class="readout" data-ref="readout" aria-live="polite">Place two weights to compare them.</p>
+    </section>
+    <section class="counter" aria-label="Comparisons">
+      <small>Total comparisons</small>
+      <b data-ref="comps" aria-live="polite">0</b>
+    </section>
+  </div>
+  <p class="sr" aria-live="assertive" data-ref="announce"></p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("sorting-lab");
+  var $ = function (name) { return root.querySelector('[data-ref="' + name + '"]'); };
+  var COLORS = ["#c2384f", "#b86a00", "#1f8a5b", "#1f6fb2", "#6b46c1", "#a3307e", "#c4561c", "#127a72", "#3f4bb5", "#5b7d12"];
+  var MIN = 3, MAX = 10, TILT = 9;   // tilt angle in degrees (original was 15)
+  var count = 7, loc = {}, weights = {}, revealed = false, comps = 0, lastPair = null, selected = null, memoryOn = false;
+
+  // ---------- state ----------
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function init() {
+    var vals = [];
+    while (vals.length < count) { var r = Math.floor(Math.random() * 98) + 1; if (vals.indexOf(r) < 0) vals.push(r); }
+    shuffle(vals);
+    loc = { "scale-left": null, "scale-right": null };
+    weights = {};
+    for (var i = 0; i < count; i++) {
+      var id = "w" + i;
+      weights[id] = { id: id, val: vals[i], letter: String.fromCharCode(65 + i), color: COLORS[i % COLORS.length] };
+      loc["shelf-" + i] = id;
+      loc["mem-" + i] = null;
+    }
+    revealed = false; comps = 0; lastPair = null; selected = null;
+    $("count").textContent = count;
+    root.querySelector('[data-act="fewer"]').disabled = count <= MIN;
+    root.querySelector('[data-act="more"]').disabled = count >= MAX;
+    buildSlots();
+    render();
+  }
+
+  function move(from, to) {
+    if (!from || !to || from === to) return;
+    var a = loc[from], b = loc[to];
+    loc[to] = a; loc[from] = b || null;
+    // Count a comparison when a new pair is on the scale (same rule as the original tool)
+    var L = loc["scale-left"], R = loc["scale-right"];
+    if (L && R) {
+      var pair = [L, R].sort().join("-");
+      if (pair !== lastPair) { comps++; lastPair = pair; }
+    } else { lastPair = null; }
+    render();
+  }
+
+  function isSorted() {
+    var prev = -Infinity;
+    for (var i = 0; i < count; i++) {
+      var id = loc["shelf-" + i];
+      if (!id) return false;
+      if (weights[id].val <= prev) return false;
+      prev = weights[id].val;
+    }
+    return true;
+  }
+
+  // ---------- view ----------
+  var slotEls = {};
+  function makeSlot(key, label) {
+    var s = document.createElement("div");
+    s.className = "slot"; s.dataset.key = key;
+    s.tabIndex = -1; s.setAttribute("role", "button");
+    s.addEventListener("click", function () { if (selected && selected !== key) { var f = selected; clearSel(); move(f, key); focusWeightAt(key); } });
+    s.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target === s) { e.preventDefault(); s.click(); } });
+    slotEls[key] = s;
+    s.setAttribute("aria-label", label);
+    return s;
+  }
+
+  function buildSlots() {
+    slotEls = {};
+    var wrap = $("slots"); wrap.innerHTML = "";
+    for (var i = 0; i < count; i++) {
+      var w = document.createElement("div"); w.className = "slot-wrap";
+      var name = i === 0 ? "Lightest" : i === count - 1 ? "Heaviest" : "Slot " + (i + 1);
+      w.appendChild(makeSlot("shelf-" + i, "Shelf " + name));
+      var lab = document.createElement("span"); lab.className = "slot-label"; lab.textContent = name;
+      w.appendChild(lab); wrap.appendChild(w);
+    }
+    var mem = $("mem"); mem.innerHTML = "";
+    $("memory").hidden = !memoryOn;
+    if (memoryOn) {
+      for (var m = 0; m < count; m++) {
+        var mw = document.createElement("div"); mw.className = "slot-wrap";
+        mw.appendChild(makeSlot("mem-" + m, "Memory box " + (m + 1)));
+        mem.appendChild(mw);
+      }
+    }
+    ["panL", "panR"].forEach(function (p, i) {
+      var pan = $(p), old = pan.querySelector(".slot"); if (old) old.remove();
+      pan.appendChild(makeSlot(i ? "scale-right" : "scale-left", i ? "Right pan" : "Left pan"));
+    });
+  }
+
+  function weightEl(w) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "weight"; b.dataset.id = w.id;
+    b.style.background = w.color;
+    b.innerHTML = '<span class="letter">' + w.letter + '</span><span class="val">' + (revealed ? w.val : "") + "</span>";
+    b.setAttribute("aria-label", "Weight " + w.letter + (revealed ? ", " + w.val : ""));
+    if (selected && loc[selected] === w.id) b.classList.add("selected");
+    b.addEventListener("pointerdown", startDrag);
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapWeight(b); }
+      if (e.key === "Escape") { clearSel(); render(); }
+    });
+    return b;
+  }
+
+  function render() {
+    Object.keys(slotEls).forEach(function (key) {
+      var s = slotEls[key], id = loc[key];
+      s.innerHTML = "";
+      s.classList.toggle("full", !!id);
+      s.classList.toggle("target", !!selected && !id);
+      s.tabIndex = selected ? 0 : -1;
+      if (id) s.appendChild(weightEl(weights[id]));
+    });
+    var L = loc["scale-left"] && weights[loc["scale-left"]], R = loc["scale-right"] && weights[loc["scale-right"]];
+    var rot = (!L || !R) ? 0 : R.val > L.val ? TILT : L.val > R.val ? -TILT : 0;
+    $("beam").style.transform = "rotate(" + rot + "deg)";
+    $("panL").style.transform = $("panR").style.transform = "rotate(" + (-rot) + "deg)";
+    $("readout").textContent = (!L || !R) ? "Place two weights to compare them."
+      : L.val === R.val ? "The weights are equal."
+      : "The " + (L.val > R.val ? "LEFT" : "RIGHT") + " weight (" + (L.val > R.val ? L.letter : R.letter) + ") is HEAVIER.";
+    $("comps").textContent = comps;
+    var done = isSorted();
+    $("shelf").classList.toggle("done", done);
+    $("done").innerHTML = done ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Sorted lightest to heaviest in ' + comps + " comparison" + (comps === 1 ? "" : "s") + "!" : "";
+    if (done) announce("Sorted lightest to heaviest in " + comps + " comparison" + (comps === 1 ? "" : "s") + ".");
+  }
+
+  function announce(t) { $("announce").textContent = t; }
+  function keyOfWeight(id) { for (var k in loc) if (loc[k] === id) return k; return null; }
+  function focusWeightAt(key) { var w = slotEls[key] && slotEls[key].querySelector(".weight"); if (w) w.focus(); }
+  function clearSel() { selected = null; }
+
+  // tap / keyboard: select a weight, then choose where it goes (a slot, or another weight to swap)
+  function tapWeight(btn) {
+    var key = keyOfWeight(btn.dataset.id);
+    if (selected === key) { clearSel(); render(); focusWeightAt(key); return; }
+    if (selected) { var f = selected; clearSel(); move(f, key); focusWeightAt(key); return; }
+    selected = key; render(); focusWeightAt(key);
+    announce("Weight " + weights[btn.dataset.id].letter + " picked up. Choose where to put it.");
+  }
+
+  // ---------- pointer dragging (mouse, touch and pen) ----------
+  var drag = null;
+  function startDrag(e) {
+    if (drag) return;                                  // ignore a second finger mid-drag
+    if (e.button !== undefined && e.button !== 0) return;
+    var btn = e.currentTarget;
+    drag = { btn: btn, from: keyOfWeight(btn.dataset.id), x: e.clientX, y: e.clientY, float: null, over: null, id: e.pointerId };
+    btn.setPointerCapture(e.pointerId);
+    btn.addEventListener("pointermove", onMove);
+    btn.addEventListener("pointerup", endDrag);
+    btn.addEventListener("pointercancel", cancelDrag);
+  }
+  function onMove(e) {
+    if (!drag) return;
+    if (!drag.float) {
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+      clearSel();
+      drag.float = drag.btn.cloneNode(true);
+      drag.float.classList.add("drag-float"); drag.float.classList.remove("selected");
+      drag.float.style.width = drag.btn.offsetWidth + "px"; drag.float.style.height = drag.btn.offsetHeight + "px";
+      document.body.appendChild(drag.float);
+      drag.btn.classList.add("ghost");
+    }
+    drag.float.style.left = e.clientX + "px"; drag.float.style.top = e.clientY + "px";
+    var target = slotAt(e.clientX, e.clientY);
+    if (drag.over && drag.over !== target) drag.over.classList.remove("target");
+    if (target) target.classList.add("target");
+    drag.over = target;
+  }
+  function slotAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    return el && el.closest ? el.closest("#sorting-lab .slot") : null;
+  }
+  function finish() {
+    if (!drag) return;
+    drag.btn.removeEventListener("pointermove", onMove);
+    drag.btn.removeEventListener("pointerup", endDrag);
+    drag.btn.removeEventListener("pointercancel", cancelDrag);
+    if (drag.float) drag.float.remove();
+    if (drag.over) drag.over.classList.remove("target");
+  }
+  function endDrag(e) {
+    if (!drag) return;
+    var d = drag; finish(); drag = null;
+    if (!d.float) { tapWeight(d.btn); return; }   // no movement: treat as a tap
+    var target = slotAt(e.clientX, e.clientY);
+    if (target && target.dataset.key !== d.from) move(d.from, target.dataset.key); else render();
+  }
+  function cancelDrag() { finish(); drag = null; render(); }
+
+  // Extra memory on/off. Turning it off puts any weights stored there back on empty shelf spaces.
+  function setMemory(on) {
+    if (!on) {
+      for (var m = 0; m < count; m++) {
+        var id = loc["mem-" + m];
+        if (!id) continue;
+        for (var i = 0; i < count; i++) { if (!loc["shelf-" + i]) { loc["shelf-" + i] = id; break; } }
+        loc["mem-" + m] = null;
+      }
+      if (selected && selected.indexOf("mem-") === 0) clearSel();
+    }
+    memoryOn = on;
+    root.querySelector('[data-act="memory"]').setAttribute("aria-pressed", String(on));
+    buildSlots(); render();
+    announce(on ? "Extra memory boxes shown." : "Extra memory hidden.");
+  }
+
+  // ---------- controls ----------
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    var act = b.dataset.act;
+    if (act === "reveal") { revealed = true; render(); }
+    if (act === "memory") { setMemory(!memoryOn); }
+    if (act === "reset") init();
+    if (act === "fewer" && count > MIN) { count--; init(); }
+    if (act === "more" && count < MAX) { count++; init(); }
+  });
+
+  init();
+})();
+</script>

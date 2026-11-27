@@ -1,0 +1,113 @@
+<!-- Colour mixer: mix red, green and blue light with three sliders and see the colour and its code
+     (#RRGGBB). Each pair in the code is described in words (none, a little, about half, a lot, full)
+     so students build an intuition for colour codes without the maths. Type a code to see its colour.
+     "Hide colour" lets a class predict a code's colour before revealing it. No outside libraries. -->
+<style>
+.cm{--navy:#202657;--lb:#cadbe3;--yel:#ffd41c;display:flex;flex-direction:column;gap:14px;max-width:1000px}
+.cm *{box-sizing:border-box}
+.cm-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:stretch}
+.cm-swatch{min-height:220px;border:3px solid var(--navy);position:relative;display:flex;align-items:center;justify-content:center;background:#808080}
+.cm-swatch .cover{display:none;position:absolute;inset:0;background:repeating-linear-gradient(45deg,#e6ebf0 0 14px,#f6f8fa 14px 28px);align-items:center;justify-content:center;font-weight:700;color:var(--navy);font-size:1.2rem}
+.cm.hidden .cm-swatch .cover{display:flex}
+.cm-side{display:flex;flex-direction:column;gap:12px}
+.cm-code{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cm-code label{font-weight:600;color:var(--navy)}
+.cm-code input{font:inherit;font-family:ui-monospace,Consolas,monospace;font-size:2rem;font-weight:700;width:7.2em;padding:4px 10px;border:2px solid var(--navy);text-transform:uppercase;letter-spacing:.05em}
+.cm-code input.bad{border-color:#8a1c1c;background:#fdf2f2}
+.cm-pairs{font-family:ui-monospace,Consolas,monospace;font-size:1.6rem;font-weight:700;letter-spacing:.05em}
+.cm-pairs .r{color:#c00000}.cm-pairs .g{color:#007a00}.cm-pairs .b{color:#0040d0}
+.cm-msg{margin:0;color:#8a1c1c;font-weight:600}
+.cm-msg:empty{display:none}
+.cm-btn{font:inherit;font-weight:600;padding:10px 16px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;min-height:44px;align-self:flex-start}
+.cm-btn:hover{background:var(--lb)}
+.cm-btn[aria-pressed="true"]{background:var(--navy);color:#fff}
+.cm-btn:focus-visible,.cm-code input:focus-visible,.cm-row input:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+.cm-rows{display:flex;flex-direction:column;gap:10px;border:2px solid var(--lb);background:#f6f8fa;padding:14px}
+.cm-row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em 7.5em;gap:12px;align-items:center}
+.cm-row .name{font-weight:700}
+.cm-row input[type=range]{width:100%;height:28px;accent-color:var(--navy)}
+.cm-row .hex{font-family:ui-monospace,Consolas,monospace;font-size:1.3rem;font-weight:700;text-align:center}
+.cm-row .word{font-weight:600;color:#333}
+.cm-row.r .name,.cm-row.r .hex{color:#c00000}
+.cm-row.g .name,.cm-row.g .hex{color:#007a00}
+.cm-row.b .name,.cm-row.b .hex{color:#0040d0}
+@media (max-width:640px){.cm-top{grid-template-columns:1fr}.cm-swatch{min-height:140px}.cm-row{grid-template-columns:4.5em minmax(0,1fr) 2.6em}.cm-row .word{grid-column:2 / -1;margin-top:-6px}}
+</style>
+
+<div class="cm" id="colourmixer">
+  <div class="cm-top">
+    <div class="cm-swatch" data-ref="swatch" role="img" aria-label="Colour"><div class="cover">Colour hidden</div></div>
+    <div class="cm-side">
+      <div class="cm-code">
+        <label for="cm-code">Colour code</label>
+        <input id="cm-code" data-ref="code" value="#808080" maxlength="7" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="cm-pairs" aria-hidden="true"><span>#</span><span class="r" data-ref="pr">80</span><span class="g" data-ref="pg">80</span><span class="b" data-ref="pb">80</span></div>
+      <p class="cm-msg" data-ref="msg" aria-live="polite"></p>
+      <button class="cm-btn" type="button" data-act="hide" aria-pressed="false">Hide colour</button>
+    </div>
+  </div>
+  <div class="cm-rows">
+    <div class="cm-row r"><label class="name" for="cm-r">Red</label><input id="cm-r" type="range" min="0" max="255" value="128" data-ch="0"><span class="hex" data-ref="hr">80</span><span class="word" data-ref="wr"></span></div>
+    <div class="cm-row g"><label class="name" for="cm-g">Green</label><input id="cm-g" type="range" min="0" max="255" value="128" data-ch="1"><span class="hex" data-ref="hg">80</span><span class="word" data-ref="wg"></span></div>
+    <div class="cm-row b"><label class="name" for="cm-b">Blue</label><input id="cm-b" type="range" min="0" max="255" value="128" data-ch="2"><span class="hex" data-ref="hb">80</span><span class="word" data-ref="wb"></span></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("colourmixer");
+  var $ = function (r) { return root.querySelector('[data-ref="' + r + '"]'); };
+  var rgb = [128, 128, 128];
+  var hex2 = function (v) { return v.toString(16).toUpperCase().padStart(2, "0"); };
+
+  // Words for how much of each light there is (no maths needed)
+  function amount(v) {
+    if (v === 0) return "none";
+    if (v < 64) return "a little";
+    if (v < 160) return "about half";
+    if (v < 255) return "a lot";
+    return "full";
+  }
+
+  function show(fromCode) {
+    var code = "#" + rgb.map(hex2).join("");
+    $("swatch").style.background = code;
+    $("swatch").setAttribute("aria-label", root.classList.contains("hidden") ? "Colour hidden" : "Colour " + code);
+    if (!fromCode) { $("code").value = code; $("code").classList.remove("bad"); $("msg").textContent = ""; }
+    ["r", "g", "b"].forEach(function (k, i) {
+      $("p" + k).textContent = hex2(rgb[i]);
+      $("h" + k).textContent = hex2(rgb[i]);
+      $("w" + k).textContent = amount(rgb[i]);
+      var slider = root.querySelector('[data-ch="' + i + '"]');
+      slider.value = rgb[i];
+      slider.setAttribute("aria-valuetext", hex2(rgb[i]) + ", " + amount(rgb[i]));
+    });
+  }
+
+  root.addEventListener("input", function (ev) {
+    var s = ev.target.closest("[data-ch]");
+    if (s) { rgb[+s.dataset.ch] = +s.value; show(false); return; }
+    if (ev.target === $("code")) {
+      var v = ev.target.value.trim().replace(/^#?/, "#").toUpperCase();
+      if (/^#[0-9A-F]{6}$/.test(v)) {
+        rgb = [0, 2, 4].map(function (i) { return parseInt(v.substr(1 + i, 2), 16); });
+        ev.target.classList.remove("bad"); $("msg").textContent = "";
+        show(true);
+      } else {
+        ev.target.classList.add("bad");
+        $("msg").textContent = "A colour code is # and 6 characters: 0 to 9 and A to F. For example #FF8000.";
+      }
+    }
+  });
+  $("code").addEventListener("blur", function () { show(false); });
+  root.addEventListener("click", function (ev) {
+    var b = ev.target.closest('[data-act="hide"]'); if (!b) return;
+    var on = root.classList.toggle("hidden");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.textContent = on ? "Show colour" : "Hide colour";
+    show(true);
+  });
+  show(false);
+})();
+</script>

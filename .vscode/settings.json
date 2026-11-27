@@ -1,0 +1,15 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["**/lessons/*.json"],
+      "url": "./schemas/lessons.schema.json"
+    }
+  ],
+  "files.associations": {
+    "*.json": "json"
+  },
+  "editor.wordWrap": "on",
+  "[json]": {
+    "editor.tabSize": 2
+  }
+}

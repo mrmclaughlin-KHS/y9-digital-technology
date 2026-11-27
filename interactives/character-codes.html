@@ -1,0 +1,103 @@
+<!-- Character codes: click a character to see the number the computer stores for it (its ASCII code,
+     in decimal) and the same number in 8-bit binary, under the place values 128 to 1.
+     No outside libraries. -->
+<style>
+.cc{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;--yel:#ffd41c;display:flex;flex-direction:column;gap:14px;max-width:1100px}
+.cc *{box-sizing:border-box}
+.cc-show{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;border:2px solid var(--lb);background:#f6f8fa;padding:16px}
+.cc-char{width:120px;height:120px;border:3px solid var(--navy);background:#fff;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Consolas,monospace;font-size:4rem;font-weight:700;color:#000}
+.cc-char.word{font-family:inherit;font-size:1.2rem;font-weight:700;color:var(--navy)}
+.cc-out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cc-dec small,.cc-bin small{display:block;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.cc-dec b{font-family:ui-monospace,Consolas,monospace;font-size:2.2rem;color:var(--navy);line-height:1.1}
+.cc-bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:520px;margin-top:4px}
+.cc-bit{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cc-bit .pv{font-weight:700;color:var(--navy);font-size:.9rem}
+.cc-bit .dg{width:100%;max-width:56px;aspect-ratio:1;border:2px solid var(--navy);background:#fff;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Consolas,monospace;font-size:1.6rem;font-weight:700;color:#000}
+.cc-bit .dg.one{background:var(--navy);color:#fff}
+.cc-hint{margin:0;color:#333}
+.cc-groups{display:flex;flex-direction:column;gap:14px}
+.cc-group{display:flex;flex-direction:column;gap:6px}
+.cc-group h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.15rem;color:var(--navy)}
+.cc-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.cc-key{font:inherit;font-family:ui-monospace,Consolas,monospace;font-size:1.25rem;font-weight:700;min-height:46px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.cc-key.wide{grid-column:span 2;font-family:inherit;font-size:.95rem}
+.cc-key:hover{background:var(--lb)}
+.cc-key[aria-pressed="true"]{background:var(--navy);color:#fff}
+.cc-key:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+@media (max-width:600px){.cc-show{grid-template-columns:1fr}.cc-char{width:90px;height:90px;font-size:3rem}.cc-bits{gap:3px}.cc-bit .dg{font-size:1.1rem}.cc-bit .pv{font-size:.72rem}}
+</style>
+
+<div class="cc" id="charcodes">
+  <div class="cc-show" aria-live="polite">
+    <div class="cc-char" data-ref="char">?</div>
+    <div class="cc-out">
+      <p class="cc-hint" data-ref="hint">Click a character below.</p>
+      <div class="cc-dec"><small>Decimal</small><b data-ref="dec">–</b></div>
+      <div class="cc-bin"><small>Binary</small><div class="cc-bits" data-ref="bits"></div></div>
+    </div>
+  </div>
+  <div class="cc-groups" data-ref="groups"></div>
+</div>
+
+<script>
+(function () {
+  var PV = [128, 64, 32, 16, 8, 4, 2, 1];
+  var root = document.getElementById("charcodes");
+  var $ = function (r) { return root.querySelector('[data-ref="' + r + '"]'); };
+  var range = function (a, b) { var out = []; for (var c = a; c <= b; c++) out.push(c); return out; };
+  var GROUPS = [
+    ["Capital letters", range(65, 90)],
+    ["Lowercase letters", range(97, 122)],
+    ["Digits", range(48, 57)],
+    ["Space and punctuation", [32, 33, 34, 39, 40, 41, 44, 45, 46, 58, 59, 63, 64]]
+  ];
+  var NAMES = { 32: "Space" };
+
+  // Character buttons, in groups
+  var host = $("groups");
+  GROUPS.forEach(function (g) {
+    var sec = document.createElement("section"); sec.className = "cc-group";
+    var h = document.createElement("h3"); h.textContent = g[0]; sec.appendChild(h);
+    var keys = document.createElement("div"); keys.className = "cc-keys";
+    g[1].forEach(function (code) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "cc-key" + (NAMES[code] ? " wide" : "");
+      b.dataset.code = code; b.setAttribute("aria-pressed", "false");
+      b.textContent = NAMES[code] || String.fromCharCode(code);
+      b.setAttribute("aria-label", NAMES[code] || ("Character " + String.fromCharCode(code)));
+      keys.appendChild(b);
+    });
+    sec.appendChild(keys); host.appendChild(sec);
+  });
+
+  // Empty binary boxes under the place values
+  var bits = $("bits");
+  PV.forEach(function (v) {
+    var d = document.createElement("div"); d.className = "cc-bit";
+    d.innerHTML = '<span class="pv">' + v + '</span><span class="dg"></span>';
+    bits.appendChild(d);
+  });
+
+  function select(code) {
+    var name = NAMES[code], ch = String.fromCharCode(code);
+    var box = $("char");
+    box.textContent = name || ch;
+    box.classList.toggle("word", !!name);
+    $("hint").textContent = (name ? "Space" : "“" + ch + "”") + " is stored as the number " + code + ".";
+    $("dec").textContent = code;
+    var bin = code.toString(2).padStart(8, "0");
+    root.querySelectorAll(".cc-bit .dg").forEach(function (dg, i) {
+      dg.textContent = bin[i];
+      dg.classList.toggle("one", bin[i] === "1");
+      dg.setAttribute("aria-label", PV[i] + " place: " + bin[i]);
+    });
+    root.querySelectorAll(".cc-key").forEach(function (k) {
+      k.setAttribute("aria-pressed", +k.dataset.code === code ? "true" : "false");
+    });
+  }
+
+  root.addEventListener("click", function (ev) {
+    var k = ev.target.closest(".cc-key"); if (k) select(+k.dataset.code);
+  });
+})();
+</script>

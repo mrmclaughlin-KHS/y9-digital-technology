@@ -1,0 +1,170 @@
+<!-- Search race: the same 20 numbers, face down, in two lists (jumbled and in order).
+     Flip one card at a time to find the target number and compare the flips each list needs.
+     Shows why sorted data is easier to search. No outside libraries. -->
+<style>
+.race{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;--yel:#ffd41c;display:flex;flex-direction:column;gap:18px;max-width:1100px}
+.race *{box-sizing:border-box}
+.r-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.r-target{display:inline-flex;align-items:center;gap:12px;padding:8px 18px;background:var(--navy);color:#fff;font-weight:700;font-size:1.2rem;min-height:56px}
+.r-target b{font-size:2rem;line-height:1;color:var(--yel);min-width:2ch;text-align:center}
+.r-btn{font:inherit;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;min-height:44px}
+.r-btn:hover{background:var(--lb)}
+.r-btn:focus-visible,.r-card:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+.r-panels{display:grid;grid-template-columns:1fr;gap:18px}
+.r-panel{border:2px solid var(--lb);background:#f6f8fa;padding:16px;display:flex;flex-direction:column;gap:12px}
+.r-panel.found{border-color:var(--navy)}
+.r-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.r-head h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.4rem;color:var(--navy)}
+.r-count{font-weight:700;color:var(--navy);font-size:1.1rem}
+.r-count span{font-size:1.6rem;font-variant-numeric:tabular-nums}
+.r-grid{display:grid;grid-template-columns:repeat(var(--cols,10),1fr);gap:8px}
+.r-grid.small{gap:5px}
+.r-grid.small .r-card{font-size:1rem;border-width:1px}
+.r-grid.small .r-card .back{font-size:.9rem}
+.r-card{font:inherit;font-weight:700;font-size:1.5rem;aspect-ratio:1;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s,color .2s}
+.r-card .back{font-size:1.3rem;font-weight:600;color:var(--blue)}
+.r-card:hover:not(:disabled):not(.open){box-shadow:inset 0 -5px 0 var(--blue)}
+.r-card.open{background:#fff;color:#000;cursor:default}
+.r-card.hit{background:var(--yel);color:var(--navy);border-color:var(--navy)}
+.r-card:disabled{cursor:default}
+.r-msg{min-height:1.6em;font-weight:600;margin:0}
+.r-field{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy)}
+.r-field select{font:inherit;padding:8px 10px;border:2px solid var(--navy);background:#fff;color:#000;min-height:44px}
+@media (max-width:700px){.r-grid{grid-template-columns:repeat(var(--mcols,5),1fr);gap:4px}.r-grid.small .r-card{font-size:.7rem}}
+</style>
+
+<div class="race" id="race">
+  <p>Find the number. Flip one card at a time. Which list needs fewer flips?</p>
+  <div class="r-bar">
+    <div class="r-target" aria-live="polite">Find <b id="r-target">–</b></div>
+    <label class="r-field">Cards <select id="r-size"></select></label>
+    <button class="r-btn" type="button" data-act="new">New number</button>
+    <button class="r-btn" type="button" data-act="reset">Start again</button>
+    <button class="r-btn" type="button" data-act="show">Show all</button>
+  </div>
+  <div class="r-panels">
+    <section class="r-panel" id="r-jumbled" aria-label="Jumbled list">
+      <div class="r-head"><h2>Jumbled list</h2><div class="r-count">Flips: <span>0</span></div></div>
+      <div class="r-grid"></div>
+      <p class="r-msg" aria-live="polite"></p>
+    </section>
+    <section class="r-panel" id="r-sorted" aria-label="List in order">
+      <div class="r-head"><h2>List in order, smallest to largest</h2><div class="r-count">Flips: <span>0</span></div></div>
+      <div class="r-grid"></div>
+      <p class="r-msg" aria-live="polite"></p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  var SIZE = 20;
+  var sizeSel = document.getElementById("r-size");
+  for (var s = 10; s <= 100; s += 10) {
+    var o = document.createElement("option"); o.value = s; o.textContent = s;
+    if (s === SIZE) o.selected = true;
+    sizeSel.appendChild(o);
+  }
+  sizeSel.addEventListener("change", function () { SIZE = +sizeSel.value; newNumbers(); });
+  var root = document.getElementById("race");
+  var targetEl = document.getElementById("r-target");
+  var numbers = [], target = null;
+  var lists = {
+    jumbled: { el: document.getElementById("r-jumbled"), order: [], flips: 0, found: false },
+    sorted:  { el: document.getElementById("r-sorted"),  order: [], flips: 0, found: false }
+  };
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function newNumbers() {
+    var pool = [];
+    var max = SIZE <= 60 ? 99 : 199;
+    for (var n = 1; n <= max; n++) pool.push(n);
+    numbers = shuffle(pool).slice(0, SIZE);
+    lists.jumbled.order = shuffle(numbers.slice());
+    lists.sorted.order = numbers.slice().sort(function (a, b) { return a - b; });
+    pickTarget();
+  }
+
+  function pickTarget() {
+    var prev = target;
+    do { target = numbers[Math.floor(Math.random() * SIZE)]; } while (target === prev && SIZE > 1);
+    targetEl.textContent = target;
+    render();
+  }
+
+  function render() {
+    Object.keys(lists).forEach(function (k) {
+      var L = lists[k];
+      L.flips = 0; L.found = false;
+      L.el.classList.remove("found");
+      L.el.querySelector(".r-count span").textContent = "0";
+      L.el.querySelector(".r-msg").textContent = "";
+      var grid = L.el.querySelector(".r-grid");
+      grid.innerHTML = "";
+      var cols = SIZE <= 20 ? 10 : Math.min(20, Math.max(10, Math.ceil(SIZE / 3)));
+      grid.style.setProperty("--cols", cols);
+      grid.style.setProperty("--mcols", SIZE <= 20 ? 5 : 10);
+      grid.classList.toggle("small", cols > 10);
+      L.order.forEach(function (val, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "r-card";
+        b.dataset.list = k; b.dataset.i = i;
+        b.setAttribute("aria-label", "Card " + (i + 1) + ", face down");
+        b.innerHTML = '<span class="back" aria-hidden="true">?</span>';
+        grid.appendChild(b);
+      });
+    });
+  }
+
+  function flip(card) {
+    var L = lists[card.dataset.list];
+    if (L.found || card.classList.contains("open")) return;
+    var val = L.order[+card.dataset.i];
+    card.classList.add("open");
+    card.textContent = val;
+    card.setAttribute("aria-label", "Card " + (+card.dataset.i + 1) + ": " + val);
+    L.flips++;
+    L.el.querySelector(".r-count span").textContent = L.flips;
+    if (val === target) {
+      L.found = true;
+      card.classList.add("hit");
+      L.el.classList.add("found");
+      L.el.querySelector(".r-msg").textContent =
+        "Found " + target + " in " + L.flips + (L.flips === 1 ? " flip." : " flips.");
+      L.el.querySelectorAll(".r-card").forEach(function (c) { c.disabled = true; });
+    }
+  }
+
+  function showAll() {
+    Object.keys(lists).forEach(function (k) {
+      var L = lists[k];
+      L.el.querySelectorAll(".r-card").forEach(function (c) {
+        var val = L.order[+c.dataset.i];
+        c.classList.add("open");
+        c.textContent = val;
+        c.setAttribute("aria-label", "Card " + (+c.dataset.i + 1) + ": " + val);
+        if (val === target) c.classList.add("hit");
+        c.disabled = true;
+      });
+    });
+  }
+
+  root.addEventListener("click", function (ev) {
+    var card = ev.target.closest(".r-card");
+    if (card) { flip(card); return; }
+    var btn = ev.target.closest("[data-act]");
+    if (!btn) return;
+    if (btn.dataset.act === "new") newNumbers();
+    else if (btn.dataset.act === "reset") render();
+    else if (btn.dataset.act === "show") showAll();
+  });
+
+  newNumbers();
+})();
+</script>

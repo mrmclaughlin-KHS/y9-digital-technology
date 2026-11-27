@@ -1,0 +1,337 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lessons for one unit",
+  "description": "One entry per lesson, in the same order as the unit's lessons in site.json.",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/lesson"
+  },
+  "definitions": {
+    "link": {
+      "type": "object",
+      "description": "A link that opens in a new tab.",
+      "required": [
+        "label",
+        "url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "The words students see on the link."
+        },
+        "url": {
+          "type": "string",
+          "description": "The web address (https://...), or another page on this site such as lesson-03.html."
+        }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false,
+      "description": "An outside website shown inside the page, with a link to open it if it's blocked.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "title": {
+          "type": "string",
+          "description": "Name used in the link: Open the {title} ↗"
+        },
+        "ratio": {
+          "type": "string",
+          "description": "Width/height, for example \"4/3\" or \"16/9\"."
+        }
+      }
+    },
+    "video": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "A YouTube video, optionally with jump-to sections.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The YouTube video id (the part after v= in the address)."
+        },
+        "title": {
+          "type": "string"
+        },
+        "start": {
+          "type": "number",
+          "description": "Start time in seconds."
+        },
+        "end": {
+          "type": "number",
+          "description": "End time in seconds."
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "start": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Seconds from the start of the video."
+              },
+              "end": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "more": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false,
+      "description": "A collapsible box students can open for extra explanation.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The clickable heading."
+        },
+        "text": {
+          "description": "One paragraph, or a list of paragraphs.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "table": {
+          "type": "array",
+          "description": "Rows of a table. The first cell of each row is the row heading.",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^_": {}
+      },
+      "description": "One box on the lesson page.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The main instruction, shown in bold at the top of the box."
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Numbered steps, one short sentence each."
+        },
+        "prompts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Short lines with a blue rule beside them (questions to think about, or a key idea)."
+        },
+        "code": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Code examples, shown with line numbers. Use \\n for a new line."
+        },
+        "video": {
+          "$ref": "#/definitions/video"
+        },
+        "embed": {
+          "type": "string",
+          "description": "An interactive from this site, by its slug in site.json (for example \"colour-mixer\"). Add ?mode=... for options."
+        },
+        "frame": {
+          "$ref": "#/definitions/frame"
+        },
+        "toolPlaceholder": {
+          "type": "string",
+          "description": "A marked placeholder for a tool that isn't made yet."
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/link"
+          },
+          "description": "Links to outside tools or games."
+        },
+        "more": {
+          "$ref": "#/definitions/more"
+        },
+        "note": {
+          "type": "string",
+          "description": "Shown as 'Remember: ...'."
+        },
+        "after": {
+          "type": "string",
+          "description": "A quiet optional extra at the bottom of the box, for students who finish early."
+        }
+      }
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^_": {
+          "description": "Notes for teachers and Claude. Never shown on the site."
+        }
+      },
+      "properties": {
+        "intention": {
+          "type": "string",
+          "description": "Learning intention. Finishes the sentence \"We are learning to ...\"."
+        },
+        "workbook": {
+          "type": "boolean",
+          "description": "true if this lesson has pages in the unit workbook (worksheets/<unit>-lesson-NN.html)."
+        },
+        "doNow": {
+          "description": "The starter: either retrieval questions with answers, or a task.",
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "q"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "description": "Question."
+                  },
+                  "a": {
+                    "type": "string",
+                    "description": "Answer, hidden until 'Show answers'."
+                  }
+                }
+              }
+            },
+            {
+              "$ref": "#/definitions/box"
+            }
+          ]
+        },
+        "cycles": {
+          "type": "array",
+          "description": "Rounds of I do, We do, You do. Most lessons have one.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+              "^_": {}
+            },
+            "properties": {
+              "iDo": {
+                "$ref": "#/definitions/box",
+                "description": "I do: the teacher shows."
+              },
+              "weDo": {
+                "$ref": "#/definitions/box",
+                "description": "We do: try it together."
+              },
+              "iWeDo": {
+                "$ref": "#/definitions/box",
+                "description": "I do and We do combined in one box (use instead of iDo and weDo)."
+              },
+              "youDo": {
+                "$ref": "#/definitions/box",
+                "description": "You do: students work on their own."
+              },
+              "stretch": {
+                "description": "The Challenge box. Use false for no Challenge.",
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/box"
+                  },
+                  {
+                    "const": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "exitPass": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "questions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Exit pass questions."
+            },
+            "handIn": {
+              "type": "string",
+              "description": "How students hand it in."
+            },
+            "link": {
+              "type": "string",
+              "pattern": "^https?://",
+              "description": "A hand-in link (for example a form)."
+            }
+          }
+        },
+        "credit": {
+          "type": "string",
+          "description": "Credit line at the bottom of the page."
+        }
+      }
+    },
+    "box": {
+      "description": "One box on the lesson page: either just its main instruction as text, or an object with more parts.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/section"
+        }
+      ]
+    }
+  }
+}
