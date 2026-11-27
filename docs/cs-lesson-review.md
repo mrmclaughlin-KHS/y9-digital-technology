@@ -1,157 +1,331 @@
 # Computer Science lessons: review list
 
-First draft 19 Nov 2026; updated 26 Nov 2026. This is the state of each Computer Science student lesson page, for the lesson-by-lesson review with the teacher.
+Where each Computer Science lesson is up to, what was decided with the teacher, and what's still open.
+Updated 27 Nov 2026.
 
-**How much Techquity content there was:**
-- **Lessons 1–2:** full written tasks and exit checks.
-- **Lessons 3–7:** mostly headings, with the activities embedded on Techquity's pages, so students follow a link to Techquity.
-- **Lessons 8–12:** no task content yet, only learning intentions from Techquity's unit plan.
+**Key:** 🧑‍🏫 reviewed with the teacher · ✏️ written by Claude, teacher to check · ⬜ not written yet
 
-Techquity text was paraphrased, not copied, and each page that uses Techquity material credits it. Anything not covered shows on the page as a marked **Placeholder**.
+**Contents:** [Still open](#still-open) · [Overview](#overview) · [Lessons 1–12](#lesson-1-decomposing-problems) · [Deviations from the plan](#deviations-from-the-programme-plan) · [Background](#background)
 
-**How coverage is judged (agreed 19 Nov):** by concept, not by wording. Curriculum documents use teacher language. Student material uses our own phrasing. A curriculum element is met when its idea is taught, even if its exact words don't appear.
+---
 
-**Key:** ✅ from Techquity · ✏️ written by Claude (check it) · 🧑‍🏫 reviewed with teacher · ⬜ placeholder · ⚠️ check against the programme plan · ✔️ resolved
+## Still open
 
-| # | Title | Status | Do now | I do | We do | You do | Challenge | Exit pass |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Decomposing problems | 🧑‍🏫 In review, worksheet made | Entry routine (teacher) | 🧑‍🏫 | 🧑‍🏫 | 🧑‍🏫 | 🧑‍🏫 | 🧑‍🏫 |
-| 2 | Exact instructions | 🧑‍🏫 In review, restructured | Write the algorithm in pairs (teacher) | 🧑‍🏫 | 🧑‍🏫 | 🧑‍🏫 | 🧑‍🏫 flowchart only | 🧑‍🏫 reflection |
-| 3 | Bubble sort | 🧑‍🏫 In review, worksheet made | Order 5 numbers by swapping, counting swaps (teacher) | 🧑‍🏫 Search race | 🧑‍🏫 scale + demo | 🧑‍🏫 Sorting Lab | 🧑‍🏫 faster way (teacher) | ✏️ 2 questions |
-| 4 | Comparing algorithms | 🧑‍🏫 Sequence agreed, worksheet made | 🧑‍🏫 bubble sort recap + link to Lesson 3 | 🧑‍🏫 selection sort + demo | 🧑‍🏫 quicksort demo | 🧑‍🏫 Sorting Lab | 🧑‍🏫 quicksort on sorted weights | ✏️ 2 questions |
-| 5 | Binary place value | 🧑‍🏫 Flow agreed 26 Nov, workbook page | ✏️ decimal place value | ✏️ teacher's binary cards | CS Field Guide cards | 🧑‍🏫 workbook box A | ✅ Binary Boxing | ✏️ |
-| 6 | Binary conversion | 🧑‍🏫 Flow agreed 26 Nov, workbook page | ✏️ convert without cards | ✏️ written method + bytes | ✏️ 45 together | 🧑‍🏫 workbook box A + quiz (tool not chosen) | ✏️ binary fingers | ✏️ |
-| 7 | Encoding text | Not reviewed | ✅ Binary refresh link | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 8 | Representing images (moved from 9) | ✏️ Drafted 27 Nov, workbook pages | ✏️ zoomed picture hook | ✏️ Pixel Viewer + 4 key points | ✏️ mystery picture (house) + Pixel grid | ✏️ make and swap + Pixel grid | ✏️ run-length counting | ✏️ |
-| 9 | Image size and storage (renamed) | ✏️ Drafted 27 Nov, workbook page | ✏️ bits recap | ✏️ image sizes tool + 4 points | ✏️ table rows 4×4, 8×8 | ✏️ table + choose a size | ✏️ phone photo | ✏️ |
-| 10 | Hexadecimal colour (new) | ✏️ Drafted 27 Nov, workbook page | 🧑‍🏫 own image in Pixel Viewer | ✏️ Colour mixer + 4 points | ✏️ predict 3 codes | ✏️ predict 6 codes + make a colour | ✏️ school navy | ✏️ |
-| 11 | How AI learns and makes predictions | Not reviewed | ⬜ | ⬜ | Quick, Draw! link (plan) | Teachable Machine link + safety note (plan) | ⬜ | ⬜ |
-| 12 | AI-assisted and source-based research | Not reviewed | ⬜ | Traffic light link + safety note (plan) | ⬜ | ⬜ | ⬜ | ⬜ |
+### To write
+- [ ] Lesson 7: Challenge, exit pass and workbook page.
+- [ ] Lessons 11 and 12: almost everything (see each lesson's "Plan requires").
 
-**Learning intentions:**
-- **Lessons 1–7, 9, 11 and 12:** from Techquity's lesson pages or unit plan, reworded for students.
-- **Lesson 4:** the second half ("compare… by counting comparisons") is from the programme plan.
-- **Lessons 9 and 10:** Techquity's single Lesson 10 intention was split between them.
-- **Lesson 8:** no intention yet.
+### For the teacher to review
+- [ ] The Lesson 7–10 drafts.
+- [ ] Lesson 9's title, "Image size and storage" (proposed by Claude).
+- [ ] The exit passes for Lessons 3–6 (written by Claude).
 
-**Printables (26 Nov):** the only printable is the A4 **Computer Science workbook** (`cs-workbook.pdf`, built by `tools/make_workbook.py`). It holds all the lesson pages below: Lesson 1 pages 2–3, Lesson 2 pages 4–5, Lesson 3 page 6, Lesson 4 page 7, plus the cover and a Notes page (8 pages). The separate worksheet PDFs were removed. Lesson pages link to the unit workbook. **Since 26 Nov (teacher):** workbook sections have no letters, the site has no "Workbook box" tags or page references, and every workbook page except the cover has a faint page number at the bottom. Letters mentioned in the notes below are historical. In the notes below, "worksheet" means that lesson's workbook pages.
+### Questions
+- [ ] **Lesson 2, You do:** should it say the teacher tests *some* algorithms, not every pair's?
+- [ ] **Lesson 3:** the Sorting Lab's own text starts with "Challenge:". Could students confuse it with the lesson's Challenge box?
+- [ ] **Lesson 3:** should the exit pass be handed in, or is the workbook enough?
+- [ ] **Lesson 6:** does the Cisco Binary Game open on a school Chromebook without a login?
+- [ ] **Lessons 5–6:** do students need physical binary cards? (A printable would have to go in the workbook.)
+- [ ] **Lessons 11–12:** neither has a Do now yet. Should they retrieve from the previous lesson, as the others do?
 
-## Lesson 1 decisions (19–20 Nov)
-- **Worksheet:** a double-sided A4 worksheet, `worksheets/cs-lesson-01.html` → PDF.
-  - Boxes: A (brushing your teeth), B (task map), C (precise instructions + partner fix), D (counting flowchart + Challenge, one shared space), E (exit pass).
-  - No learning intention strip, no phase labels, no keys and no tick boxes. Box B has a "My task:" line instead.
-  - Wording: "This part achieves", "what each job does", "Break the job down into actions", "Challenge".
-- **Lesson page:** rewritten to match the worksheet's wording and order. Each section shows its box letter, and there's a download button under the learning intention.
+### Later
+- [ ] An alternative Lesson 2 using props and a video, for teachers who won't use real food.
+- [ ] Lessons 7 and 12 still send students to Techquity's full pages, with its own menus. Fine for now; we could build our own versions later.
+
+---
+
+## Overview
+
+| # | Lesson | Status | Workbook |
+|---|---|---|---|
+| 1 | Decomposing problems | 🧑‍🏫 Reviewed | 2 pages |
+| 2 | Exact instructions | 🧑‍🏫 Reviewed | 2 pages |
+| 3 | Bubble sort | 🧑‍🏫 Reviewed (exit pass ✏️) | 1 page |
+| 4 | Comparing algorithms | 🧑‍🏫 Reviewed (exit pass ✏️) | 1 page |
+| 5 | Binary place value | 🧑‍🏫 Flow agreed (some ✏️) | 1 page |
+| 6 | Binary conversion | 🧑‍🏫 Flow agreed (exit pass ✏️) | 1 page |
+| 7 | Encoding text | ✏️ Partly drafted | none yet |
+| 8 | Representing images | ✏️ Drafted | 2 pages |
+| 9 | Image size and storage | ✏️ Drafted | 1 page |
+| 10 | Hexadecimal colour | ✏️ Drafted | 1 page |
+| 11 | How AI learns and makes predictions | ⬜ Links only | none yet |
+| 12 | AI-assisted and source-based research | ⬜ Links only | none yet |
+
+---
+
+## Lesson 1: Decomposing problems
+**Status:** 🧑‍🏫 reviewed
+
 - **Do now:** the class entry routine. Come in quietly, find your seat, get a pencil or pen ready.
-- **Next:** the teacher is editing the page wording directly in `lessons/computer-science.json`.
+- **I do:** break brushing your teeth into parts.
+- **We do:** pairs make a task map for a familiar task.
+- **You do:** draw a flowchart that counts from 1 to 5, then stops.
+- **Challenge:** change the flowchart so it counts to 1000.
+- **Exit pass:** 🧑‍🏫 jobs from the task map, what they output, and why decomposition helps.
+- **Workbook (2 pages):** brushing your teeth · task map (with a "My task:" line) · precise instructions with a partner fix · counting flowchart, with the Challenge in the same space · exit pass.
 
-## Things to check against the programme plan
+**Decisions**
+- Workbook rules set here: no learning intention strip, no phase labels, no keys, no tick boxes.
+- Agreed wording: "This part achieves", "what each job does", "Break the job down into actions", "Challenge".
 
-**Lesson 1 (CS1)**
-- ✔️ **DT-P2 is resolved (19 Nov).** Lessons 1–2 cover it conceptually:
-  - outputs and key steps (task maps)
-  - users (pairs follow each other's actions)
-  - purpose (what each part achieves, what each job does)
-  - inputs (jobs that need another job's output).
-- ✔️ Constraints and context are met across the other units.
+**Curriculum**
+- DT-P2 (resolved 19 Nov) is covered across Lessons 1–2:
+  - outputs and key steps: task maps
+  - users: pairs follow each other's actions
+  - purpose: what each part achieves
+  - inputs: jobs that need another job's output.
+- Constraints and context are met in the other units.
 
-**Lesson 2 (CS1)**: restructured with the teacher, 20 Nov
+---
+
+## Lesson 2: Exact instructions
+**Status:** 🧑‍🏫 reviewed (restructured with the teacher, 20 Nov)
+
 - **Do now:** pairs write an algorithm for the teacher to make a sandwich (5 minutes). This recaps Lesson 1.
-- **I do:** the teacher follows it literally, and students find the step that caused the problem.
-- **We do:** pairs rewrite (removing unneeded detail, replacing same steps with one that repeats, adding a choice if it helps), then test with each other.
+- **I do:** the teacher follows it literally. Students find the step that caused the problem.
+- **We do:** pairs rewrite it, then test it with each other. They:
+  - remove unneeded detail
+  - replace repeated steps with one step that repeats
+  - add a choice if it helps.
 - **You do:** the teacher tests the perfected algorithm.
-- **Challenge:** a flowchart, with a diamond for the choice. The toast game was removed.
+- **Challenge:** turn the algorithm into a flowchart, with a diamond for the choice. (The toast game was removed.)
 - **Exit pass:** a reflection on how well the algorithm worked.
-- **Plain language:** no IF/REPEAT keywords. "Algorithm" is kept (the teacher's word).
-- **Curriculum elements:** all five CS1 elements are covered.
-  - DMI-K4: the whole arc.
-  - DMI-P3: exit question 3 ("Was it a good test?").
-  - DT-K1: decomposition, abstraction, pattern recognition and algorithms, with evaluation in the exit pass.
-  - DT-P2: Lesson 1, plus the user and key steps here.
-  - DT-P5: design, test, debug and refine. Flowcharts are in Lesson 1 and this Challenge. Trace tables are in Programming.
-- **Food (decided 20 Nov):** the teacher demo uses a **real sandwich, at the teacher's discretion**. Students use paper props for peer testing.
-  - ⚠️ The plan's CS1 row says to model "without preparing food". Update the plan wording after the pilot.
-  - Do an allergy check, and follow school food rules.
-- **Later:** an alternative version of this lesson using props and a video, for teachers who won't use real food.
-- ⚠️ **Open:** should You do say that the teacher tests *some* algorithms (not every pair)?
-- ✔️ **Worksheet:** made (boxes A–E), and in the unit booklet.
+- **Workbook:** 2 pages.
 
-**Lesson 3 decisions (20–23 Nov)**
-- **Techquity links dropped.** All three tools are our own and embedded in the page (each also opens on its own page):
-  - **Search race** (I do): the same face-down numbers in a jumbled list and a list in order; count flips to find a target. List length 10–100. Teaches *why* we sort (added 23 Nov at the teacher's request).
-  - **Bubble sort demo** (We do): staged step-by-step animation, after the teacher's physical-scale demo. Simplified 23 Nov: lesson set only, always stops early, no intro text or setup options. The "same steps repeat" list stays as a support, even though it answers exit question 2 (teacher, 23 Nov).
-  - **Sorting Lab** (You do): the rebuilt Gemini tool, lightest to heaviest, with Extra memory.
-- **Do now (teacher):** order 42, 17, 88, 5, 63 by swapping two numbers at a time, counting swaps (changed from "move one number" on 23 Nov). Fewest possible is 3 swaps; bubble sort needs 5, a lead-in to the Challenge and selection sort.
-- **Challenge (teacher):** think of a faster way to sort; show the teacher or a classmate. Leads into quicksort.
-- **Exit pass (Claude, check):** why keep data in order (one example); the steps bubble sort repeats (names the pattern, for DT-K1 pattern recognition).
-- **Worksheet (simplified 23 Nov):** `worksheets/cs-lesson-03.html` → `cs-lesson-03-bubble-sort.pdf`, one A4 page: A My notes (lined), B Exit pass. Only the exit pass is tagged with a box on the lesson page. Booklet: a two-sided worksheet now always starts on a left page (a Notes page is added before it if needed); still 8 pages.
-- ⚠️ **Open:** the Sorting Lab's own text starts with "Challenge:", which could be confused with the lesson's Challenge box.
-- ⚠️ **Open:** hand-in for the exit pass (none set; the booklet may be enough).
+**Decisions**
+- A real sandwich for the teacher demo, at the teacher's discretion. Students use paper props. Do an allergy check and follow school food rules. (This is a deviation from the plan; see below.)
+- Plain language: no IF or REPEAT keywords. "Algorithm" is kept (the teacher's word).
 
-**Lesson 4 decisions (23 Nov)**
-- **Focus (teacher):** compare selection sort with quicksort, which is notably faster. Selection sort is still taught (named in CS2). Quicksort is watched in the We do (the plan calls it an extension to observe); students try it in the You do and Challenge.
-- **Complexity:** taught as how much more work (comparisons) a sort takes as the list grows. No formal notation (plan: "use counts rather than formal complexity notation").
-- **Tools (ours, embedded):** Selection sort demo (I do), Quicksort demo (We do; first weight of each group is the chosen weight), Sorting Lab (You do). Techquity links dropped.
-- **Lesson set counts (42, 17, 88, 5, 63, 29):** bubble sort 14 comparisons / 8 swaps; selection sort 15 / 2; quicksort 8 comparisons. With 10 weights selection sort always takes 45; quicksort usually about 20–25, but 45 on weights already in order.
-- **Title (23 Nov pm):** renamed "Comparing algorithms" (teacher).
-- **Challenge (fair test, reworded 23 Nov pm):** a paper task, because the Sorting Lab can't start with the weights in order: "Write 5 numbers that are already in order. Use quicksort on them and count the comparisons. Is it still faster? Why?" (Answer: 10 comparisons, the same as selection sort.) Covers "does one test prove an algorithm is always faster?".
-- **Extra memory:** not mentioned on the page; students find it themselves (teacher).
-- **Page density:** each section cut to one or two sentences; all three demos made more compact. Collapsible "open demo here" buttons are on hold (teacher, 23 Nov).
-- **Do now (teacher):** bubble sort recap, with a link back to Lesson 3 for anyone stuck.
-- **Exit pass (Claude, check):** what happened to comparisons for selection sort and quicksort with more weights (complexity, in counts); is quicksort always faster (fair test).
-- **Worksheet:** `worksheets/cs-lesson-04.html` → `cs-lesson-04-comparing-algorithms.pdf`, one A4 page: A Do now (5 numbered lines), B Count the comparisons (You do: a row each for bubble sort, selection sort and quicksort; columns for 4, 6, 8 and 10 weights). The bubble sort row is pre-filled with the most it can take (6, 15, 28, 45), to save time; with stopping early, its real count depends on the starting order, C Exit pass. Booklet: cover, Lessons 1–2 (two pages each), Lessons 3–4 (one page each), one Notes page = 8 pages.
+**Curriculum:** all five CS1 elements are covered.
+- **DMI-K4:** the whole arc.
+- **DMI-P3:** exit question 3, "Was it a good test?"
+- **DT-K1:** decomposition, abstraction, pattern recognition and algorithms, with evaluation in the exit pass.
+- **DT-P2:** Lesson 1, plus users and key steps here.
+- **DT-P5:** design, test, debug and refine. Flowcharts are here and in Lesson 1; trace tables are in Programming.
 
-**Lessons 3–4 (CS2)**
-- ⚠️ The plan's **fair-test comparison** is only partly covered: Lesson 3 records comparison counts. Lesson 4 covers the rest: more weights and new starting orders in the Sorting Lab, and the quicksort Challenge for "is one algorithm always faster?".
+---
 
-**Lessons 5–6 (CS3), drafted 26 Nov**
-- Covers the plan's CS3 row, plus the parts of **DT-K2** (bits limit the range a number can be stored in) and **DT-P3** (use and interpret numbers in binary) that belong here. Text, true/false, image and colour representations stay in Lessons 7–10 and Programming Lesson 3.
-- **Lesson 5:** Do now = decimal place value recap; I do = teacher's binary cards (16, 8, 4, 2, 1); We do = CS Field Guide cards; You do = workbook page (7 numbers to binary, 6 binary to numbers, "more bits" range questions: 31, 32, 63); Challenge = Binary Boxing; exit = 10110 (22) and why one more bit stores bigger numbers.
-- **Lesson 6:** Do now = convert without the cards (the plan's "revisit without the model"); I do = written method, check by converting back, 8 bits = a byte (0–255); We do = 45 (00101101); You do = workbook page (6 numbers to 8-bit binary with a Check column, 5 binary to numbers, quiz score and one correction); Challenge = binary on ten fingers (to 1023); exit = 77 (01001101) and why bigger numbers need more bits.
-- All workbook answers checked by code.
-- **Lesson 6 rework, 26 Nov (teacher):** intention "convert decimal numbers into binary, and check by converting back". A combined **I do, We do** uses our **Decimal to binary demo** (8 places, 0–255: type a number or pick a random one, step forward and back through "does it fit? write 1 and take it away / write 0", then check by adding the place values marked 1), plus the byte note (0–255). **You do** = the Cisco Binary Game, embedded. **No Challenge.** Workbook page 9 holds only the Do now answers and the exit pass (binary test). Demo tested on 36 numbers including 0, 128 and 255 against Python.
-- **Update 26 Nov (teacher):** Lesson 5 is **binary → decimal only**; decimal → binary is first taught in Lesson 6. Lesson 5 workbook page: 12 binary numbers to turn into decimal (3–31), "More bits", and the exit pass in box B (11001 = 25; why one more bit stores bigger numbers). Lesson 6 Do now changed to binary → decimal recap (01011 = 11). Lesson 5's I do, We do example now reads binary → decimal (0 0 1 0 1 = 5).
-- **Changes 26 Nov (teacher):**
-  - Our own **Binary cards** tool (3–8 cards, click to show/hide, binary and number shown, "biggest with these cards") is embedded in Lesson 5, where I do and We do are now one "I do, We do" box.
-  - Lesson 6 You do links the **Cisco Binary Game** (learningnetwork.cisco.com/s/binary-game). ⚠️ Check it opens on a school Chromebook without a login.
-  - Lesson 6 exit pass is a **written binary test** (8 questions) on a second workbook page (box B). Answers: 00001001; 10010110; 51; 197; 63; 255; 300 is more than 255, so it can't be stored in 8 bits (use more bits); bigger numbers need more place values. Lesson 6 is now workbook pages 10–11 (a Notes page sits at page 9 so its two sides face each other).
-- ⚠️ **Open:** whether students need physical binary cards (a printable would have to go in the workbook).
+## Lesson 3: Bubble sort
+**Status:** 🧑‍🏫 reviewed · exit pass ✏️
 
-**Lesson 7 (CS4)**
-- ✔️ **Caesar cipher (decided 26 Nov, teacher):** not taught; students may not know it and it costs lesson time. ⚠️ The plan's CS4 row says to "distinguish character encoding from a Caesar cipher", so this is a deliberate change: update the plan wording after the pilot. The underlying idea (a character code is a shared, public agreement, not a way to hide a message) can still be said in one sentence without naming the cipher.
-- Techquity's unit plan suggests local place names with macrons, such as Ōtautahi, to show why ASCII can't represent every name. Worth considering, with a check on spelling and cultural appropriateness.
+- **Do now (teacher):** order 42, 17, 88, 5, 63 by swapping two numbers at a time, and count the swaps. The fewest possible is 3. Bubble sort needs 5, which leads into the Challenge and selection sort.
+- **I do:** our **Search race**. The same face-down numbers in a jumbled list and in a list in order; count the flips to find a target. List length 10–100. Teaches *why* we sort.
+- **We do:** the teacher sorts weights on a real scale, then the class steps through our **Bubble sort demo** (lesson set only, always stops early).
+- **You do:** our **Sorting Lab**: lightest to heaviest, with Extra memory.
+- **Challenge (teacher):** think of a faster way to sort, and show the teacher or a classmate. Leads into quicksort.
+- **Exit pass ✏️:** why keep data in order (one example); the steps bubble sort repeats (names the pattern, for DT-K1 pattern recognition).
+- **Workbook (1 page):** My notes (lined) and the exit pass.
 
-**Lessons 8–10 reordered (26 Nov, teacher):** the planned Lesson 8 "Text, numbers and true/false values" lacked focus and was dropped. Lesson 8 is now "Representing images" (black-and-white pixels as bits), Lesson 9 is "Image size and storage" (pixel dimensions, effect on storage and display; title proposed by Claude, to confirm), and Lesson 10 is a new "Hexadecimal colour" lesson (RGB values in decimal and hex). (Lessons 9 and 10 swapped on 26 Nov, teacher.) ✔️ **Text, number and Boolean values (decided 27 Nov, teacher):** covered by teaching binary (Lessons 5–6: numbers; a bit is 1 or 0) and ASCII (Lesson 7: text). Programming Lesson 3 (`str`, `int`, `bool`) reinforces.
+**Decisions**
+- All three tools are our own and embedded. Each also opens on its own page.
+- The demo's "same steps repeat" list stays as a support, even though it answers exit question 2 (teacher).
 
-**Lesson 8 draft (27 Nov, Claude; teacher to review):** Do now = zoomed-in picture guess; I do = Pixel Viewer (CS Field Guide; desktop/projector) and four key points (pixels, numbers, 1 bit for black-and-white, rows of bits); We do = decode a mystery picture (a house) with our new **Pixel grid** tool (click or drag to paint, binary per row, type binary to draw, grid 4×4 to 16×16, Hide picture, bit count); You do = draw an 8×8 picture, write its binary, swap and draw a classmate's, check with the Pixel grid; Challenge = run-length counting ("2 white, 4 black, 2 white"); exit = shade 00111100, why 1 bit per pixel. Workbook pages 10–11. Elements: DT-P3, DT-K2.
+---
 
-**Lesson 9 draft (27 Nov, Claude; teacher to review):** I do = our **Same picture, different sizes** tool (smiley, heart or K at 4×4 to 64×64, each with pixels, bits and bytes) and four key points; We do = table rows 4×4 and 8×8 together, and the smallest recognisable size; You do = finish the table (16×16, 32×32) and choose a size for an app icon and a poster (DMI-P2 design choice); Challenge = 4000×3000 phone photo in black and white (12,000,000 bits = 1,500,000 bytes); exit = doubling width and height gives 4 times the bits, and one reason each for fewer and more pixels. Workbook page 12. Elements: DT-K2, DMI-K3, DMI-P2.
+## Lesson 4: Comparing algorithms
+**Status:** 🧑‍🏫 reviewed · exit pass ✏️
 
-**Lesson 10 draft (27 Nov):** teacher decisions: Do now = students find and save a picture and load it into the Pixel Viewer; **intuition for colour codes only, no hexadecimal maths**. I do = our **Colour mixer** (red, green and blue sliders; #RRGGBB code with each pair described as none, a little, about half, a lot or full; type a code to see it; Hide colour for predictions) and four points; note that a colour pixel stores three amounts so needs more storage (DT-K2). We do = predict #00FF00, #808080, #800000; You do = predict six codes (#FFFF00 yellow, #00FFFF light blue, #FF00FF pink/purple, #000000 black, #FFFFFF white, #FF8000 orange) and "make a colour" (the plan's "explain an RGB colour"); Challenge = why school navy #202657 is dark blue; exit = #0000FF, why colour pixels need more storage. Workbook page 13; workbook now 16 pages (cover, 12 lesson pages, Notes). Elements: DT-P3, DT-K2.
+- **Do now (teacher):** bubble sort recap, with a link back to Lesson 3.
+- **I do:** our **Selection sort demo**.
+- **We do:** our **Quicksort demo** (the first weight of each group is the chosen weight). Count the comparisons.
+- **You do:** our **Sorting Lab**. Sort each way, write the comparisons, try more weights.
+- **Challenge:** a fair test on paper (the Sorting Lab can't start in order). "Write 5 numbers that are already in order. Use quicksort on them and count the comparisons. Is it still faster? Why?" Answer: 10 comparisons, the same as selection sort.
+- **Exit pass ✏️:** what happened to comparisons with more weights (complexity, in counts); is quicksort always faster (fair test).
+- **Workbook (1 page):**
+  - Do now: 5 numbered lines.
+  - Count the comparisons: a row each for bubble, selection and quicksort, with columns for 4, 6, 8 and 10 weights. The bubble sort row is pre-filled with the most it can take (6, 15, 28, 45), to save time.
+  - Exit pass.
 
-**Lessons 8–10 (CS4)**
-- ⚠️ The plan requires:
-  - text, numeric and Boolean values
-  - pixels, and the same image at different pixel dimensions
-  - RGB and hexadecimal colour values
-  - the effect on storage or display.
-- None of this is written yet.
+**Decisions**
+- Focus (teacher): compare selection sort with quicksort, which is notably faster.
+  - Selection sort is still taught, because CS2 names it.
+  - Quicksort is watched in the We do (the plan calls it an extension to observe), and tried in the You do and Challenge.
+- Complexity is taught as how much more work (comparisons) a sort takes as the list grows. No formal notation (plan: "use counts rather than formal complexity notation").
+- Extra memory isn't mentioned on the page; students find it themselves (teacher).
+- Each section is one or two sentences, and the demos are compact. Collapsible "open demo here" buttons are on hold (teacher).
 
-**Lesson 11 (CS5)**
-- ⚠️ The plan requires a **before/after results table**, comparing limited data with improved data, and testing new angles or lighting.
+**Counts for checking**
 
-**Lesson 12 (CS6)**
-- ⚠️ The plan requires:
-  - the existing research worksheet
-  - comparing an earlier practice with a current one
-  - intended and unintended impacts on people, places and environments
-  - a reasoned recommendation about AI use.
+| Lesson set: 42, 17, 88, 5, 63, 29 | Comparisons | Swaps |
+|---|---|---|
+| Bubble sort | 14 | 8 |
+| Selection sort | 15 | 2 |
+| Quicksort | 8 | |
 
-## General decisions still open
-1. **Do now:** only Lessons 1, 2 and 7 have one. Should later lessons retrieve from the previous lesson (plan: "revisit without the model next lesson")?
-2. **Exit pass:** only Lessons 1–3 have one.
-3. **Links to Techquity pages:** students land on Techquity's full page, with its own menus and other lessons. That's acceptable for now. Later we could build our own versions of the key activities (binary, sorting).
-4. **Techquity's own errors**, noted for teachers:
-   - Its Lessons 7 and 8 have swapped labels.
-   - Its Lesson 7 resource link points to the quicksort document.
-   - Its Lesson 10 page is titled "CS Lesson 5".
+With 10 weights, selection sort always takes 45 comparisons. Quicksort usually takes about 20–25, but 45 on weights already in order.
+
+**Curriculum:** the plan's fair-test comparison is covered across Lessons 3–4: comparison counts in Lesson 3; more weights, new starting orders and "is one algorithm always faster?" in Lesson 4.
+
+---
+
+## Lesson 5: Binary place value
+**Status:** 🧑‍🏫 flow agreed, 26 Nov · some parts ✏️
+
+This lesson is **binary → decimal only**. Decimal → binary starts in Lesson 6.
+
+- **Do now ✏️:** decimal place value.
+- **I do, We do (one box):** our **Binary cards** tool (3–8 cards, click to show or hide, binary and number shown, "biggest with these cards"). Worked example: 0 0 1 0 1 = 5.
+- **You do:** the workbook page. 12 binary numbers to turn into decimal (3–31), then "More bits".
+- **Challenge:** Binary Boxing.
+- **Exit pass ✏️:** 11001 = 25; why one more bit stores bigger numbers.
+- **Workbook:** 1 page.
+
+---
+
+## Lesson 6: Binary conversion
+**Status:** 🧑‍🏫 flow agreed, 26 Nov · exit pass ✏️
+
+**Intention:** convert decimal numbers into binary, and check by converting back.
+
+- **Do now:** binary → decimal recap (01011 = 11).
+- **I do, We do (one box):** our **Decimal to binary demo**, plus the byte note (8 bits = a byte, 0–255). The demo:
+  - has 8 places (0–255): type a number or pick a random one
+  - steps through "does it fit? write 1 and take it away / write 0"
+  - checks by adding the place values marked 1.
+- **You do:** the Cisco Binary Game, embedded.
+- **Challenge:** none.
+- **Exit pass ✏️:** a written binary test of 8 questions. Answers:
+  1. 00001001
+  2. 10010110
+  3. 51
+  4. 197
+  5. 63
+  6. 255
+  7. 300 is more than 255, so it can't be stored in 8 bits (use more bits)
+  8. bigger numbers need more place values.
+- **Workbook (1 page):** the Do now answers and the binary test.
+
+**Checks:** all Lesson 5–6 workbook answers were checked by code. The demo was tested on 36 numbers, including 0, 128 and 255.
+
+**Curriculum (Lessons 5–6):** the plan's CS3 row, plus the parts of DT-K2 (bits limit the range a number can be stored in) and DT-P3 (use and interpret numbers in binary) that belong here.
+
+---
+
+## Lesson 7: Encoding text
+**Status:** ✏️ partly drafted, not reviewed
+
+- **Do now:** Techquity's binary refresh.
+- **I do ✏️:** the teacher introduces ASCII.
+- **We do ✏️:** our **Character codes** tool.
+- **You do ✏️:** convert a message to binary by hand (8 bits per character) and swap, checking with our **Binary to text converter**.
+- **Challenge:** ⬜
+- **Exit pass:** ⬜
+- **Workbook:** ⬜
+
+**Decisions**
+- The Caesar cipher is not taught (a deviation from the plan; see below).
+
+**Idea to consider:** Techquity's unit plan suggests local place names with macrons, such as Ōtautahi, to show why ASCII can't represent every name. Check spelling and cultural appropriateness first.
+
+---
+
+## Lesson 8: Representing images
+**Status:** ✏️ drafted 27 Nov
+
+- **Do now:** guess a zoomed-in picture.
+- **I do:** the Pixel Viewer (CS Field Guide; desktop or projector), with four key points: pixels, numbers, 1 bit for black and white, rows of bits.
+- **We do:** decode a mystery picture (a house) with our **Pixel grid**. The tool lets you click or drag to paint, shows the binary for each row, draws from typed binary, goes from 4×4 to 16×16, can hide the picture, and counts the bits.
+- **You do:** draw an 8×8 picture and write its binary. Swap and draw a classmate's, then check with the Pixel grid.
+- **Challenge:** run-length counting ("2 white, 4 black, 2 white").
+- **Exit pass:** shade 00111100; why does a black-and-white pixel need only 1 bit?
+- **Workbook:** 2 pages.
+
+**Curriculum:** DT-P3, DT-K2.
+
+---
+
+## Lesson 9: Image size and storage
+**Status:** ✏️ drafted 27 Nov · title to confirm
+
+- **Do now:** bits recap.
+- **I do:** our **Same picture, different sizes** tool (smiley, heart or K, at 4×4 to 64×64, each with pixels, bits and bytes), with four key points.
+- **We do:** fill in the 4×4 and 8×8 table rows together. What's the smallest size you can still recognise?
+- **You do:** finish the table (16×16, 32×32). Choose a size for an app icon and for a poster (DMI-P2 design choice).
+- **Challenge:** a 4000×3000 phone photo in black and white. Answer: 12,000,000 bits = 1,500,000 bytes.
+- **Exit pass:** doubling the width and height gives 4 times the bits; one reason each for fewer and more pixels.
+- **Workbook:** 1 page.
+
+**Curriculum:** DT-K2, DMI-K3, DMI-P2.
+
+---
+
+## Lesson 10: Hexadecimal colour
+**Status:** ✏️ drafted 27 Nov
+
+- **Do now (teacher):** students find and save a picture and load it into the Pixel Viewer.
+- **I do:** our **Colour mixer**, with four key points. These include that a colour pixel stores three amounts, so it needs more storage (DT-K2). The mixer:
+  - has red, green and blue sliders
+  - shows the #RRGGBB code, with each pair described as none, a little, about half, a lot or full
+  - shows the colour for a typed code
+  - can hide the colour, for predictions.
+- **We do:** predict #00FF00, #808080 and #800000.
+- **You do:** predict six codes, then make a colour (the plan's "explain an RGB colour"). Answers: #FFFF00 yellow · #00FFFF light blue · #FF00FF pink or purple · #000000 black · #FFFFFF white · #FF8000 orange.
+- **Challenge:** colour code games (Hexcodle, Colour Guess).
+- **Exit pass:** #0000FF; why colour pixels need more storage; why school navy #202657 is dark blue.
+- **Workbook:** 1 page.
+
+**Decisions (teacher):** intuition for colour codes only, **no hexadecimal maths**.
+
+**Curriculum:** DT-P3, DT-K2.
+
+---
+
+## Lesson 11: How AI learns and makes predictions
+**Status:** ⬜ links only
+
+- **We do:** Quick, Draw! link.
+- **You do:** Teachable Machine link, with a safety note (classroom objects, not faces; no names or personal photos).
+- Everything else ⬜.
+
+**Plan requires (CS5):** a **before/after results table** comparing limited data with improved data, and testing new angles or lighting.
+
+---
+
+## Lesson 12: AI-assisted and source-based research
+**Status:** ⬜ links only
+
+- **I do:** the AI traffic light link (Techquity), with a safety note (no personal information; say when you've used AI).
+- Everything else ⬜.
+
+**Plan requires (CS6):**
+- the existing research worksheet
+- comparing an earlier practice with a current one
+- intended and unintended impacts on people, places and environments
+- a reasoned recommendation about AI use.
+
+---
+
+## Deviations from the programme plan
+Deliberate changes. Update the plan wording after the pilot.
+
+1. **Lesson 2 uses a real sandwich** for the teacher demo, at the teacher's discretion. The plan's CS1 row says "without preparing food".
+2. **The Caesar cipher is not taught** (26 Nov). The plan's CS4 row says to "distinguish character encoding from a Caesar cipher". Students may not know the cipher, and it costs lesson time. The idea behind it can still be said in one sentence without naming the cipher: a character code is a shared, public agreement, not a way to hide a message.
+3. **No separate lesson on text, number and true/false values** (27 Nov). Numbers and true/false are covered by binary (Lessons 5–6: a bit is 1 or 0), and text by ASCII (Lesson 7). Programming Lesson 3 (`str`, `int`, `bool`) reinforces. The planned lesson lacked focus, so Lessons 8–10 became images, image size, and colour.
+
+---
+
+## Background
+
+**Coverage (agreed 19 Nov):** judged by concept, not by wording. A curriculum element is met when its idea is taught, even if its exact words don't appear.
+
+**The plan's CS4 requirements** are all drafted:
+- pixels, and the same image at different sizes: Lessons 8–9
+- RGB and hexadecimal colour: Lesson 10
+- the effect on storage or display: Lesson 9, plus the colour storage point in Lesson 10.
+
+**Learning intentions:** from Techquity's lesson pages or unit plan, reworded for students.
+- Lesson 4's second half ("compare… by counting comparisons") is from the programme plan.
+- Techquity's single image-size intention was split between Lessons 9 and 10.
+
+**Sources:** Techquity material is paraphrased, never copied, and credited on the page. Lessons 3, 4, 6 and 9 no longer use Techquity, because their tools are our own.
+
+**Workbook:** one A4 PDF for the unit (`cs-workbook.pdf`, made by `tools/make_workbook.py`), 16 pages as of 27 Nov.
+- Order: the cover, the lesson pages in lesson order, then Notes pages.
+- A two-page lesson always starts on a left page.
+- Lesson pages link to the workbook.
+- No section letters and no page references anywhere. Every page except the cover has a faint page number.
+
+**Techquity's own errors** (to tell teachers):
+- Its Lessons 7 and 8 have swapped labels.
+- Its Lesson 7 resource link points to the quicksort document.
+- Its Lesson 10 page is titled "CS Lesson 5".

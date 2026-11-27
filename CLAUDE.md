@@ -12,8 +12,8 @@ This repository builds the Kaiapoi High School (KHS) Year 9 Digital Technology *
 - Keep pages simple and not dense.
 
 ## Source of truth and accuracy
-- The **programme plan** is the authority. It will be revised after the pilot. The teacher keeps it in `private/` (not uploaded): `private/Y9 Technology Programme Plan - Digital Technology.docx`.
-- The curriculum is *Technology Years 0–10, November 2026*: Design, Make and Innovate is on p. 19 and Digital Technology on p. 24. It's in `private/` too.
+- The **programme plan** is the authority. It will be revised after the pilot. The teacher keeps it in `private/` (not uploaded): `private/programme-plan/`.
+- The curriculum is *Technology Years 0–10, November 2026*: Design, Make and Innovate is on p. 19 and Digital Technology on p. 24. It's in `private/curriculum/`. The brand guide and logo originals are in `private/brand/`. `private/README.md` lists what's there.
 - If `private/` isn't there, ask the teacher for the document rather than guessing what it says.
 - **Nothing in the plan or curriculum may be dropped.** Check coverage **by concept, not by wording**. An element is met when its idea is taught.
 - Deliberate deviations are recorded in `docs/cs-lesson-review.md`, so the plan can be updated after the pilot. So far:

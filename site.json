@@ -169,8 +169,7 @@
   "interactives": [
     {
       "slug": "sorting-lab",
-      "title": "Sorting lab",
-      "intro": "Use the balance scale to compare weights, and sort them from heaviest to lightest."
+      "title": "Sorting lab"
     },
     {
       "slug": "sorting-demo",

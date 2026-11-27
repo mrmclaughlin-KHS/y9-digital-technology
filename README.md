@@ -108,6 +108,8 @@ python3 -m http.server -d dist 8000
 
 Then open http://localhost:8000 in your browser. `build.py` checks the lesson files first. If something's wrong, it tells you the unit, lesson and part, and doesn't build.
 
+**Live preview (rebuilds by itself):** run `python tools/preview.py` instead, and open http://localhost:8000. Each time you save a file, the site rebuilds, so you only need to refresh the browser. If a lesson file has a mistake, it tells you what's wrong and keeps showing the last version that worked. Press Ctrl+C to stop it.
+
 To make the workbook PDF on your own computer (also optional, because GitHub makes it when publishing):
 
 ```
@@ -135,9 +137,9 @@ The workbook appears in `worksheets/`. If a page is too tall for A4, it says whi
 - `build.py`, `site.css`: the page layout and style.
 - `interactives/`: the interactive tools.
 - `worksheets/`: the workbook pages, plus `tools/make_workbook.py`, which assembles them.
-- `tools/check_content.py`: the content check. `schemas/` holds the rules VS Code uses to check the lesson files.
+- `tools/check_content.py`: the content check. `tools/preview.py`: the live preview. `schemas/` holds the rules VS Code uses to check the lesson files.
 - `assets/`: logos for the web. `fonts/`: Montserrat and Gelasio (free fonts under the SIL Open Font License), used for the workbook PDFs.
-- `docs/`: decisions and the lesson review.
+- `docs/`: `requirements-v1-draft.md` (what the sites must do, and the plan check) and `cs-lesson-review.md` (where each Computer Science lesson is up to).
 - `.github/workflows/publish.yml`: the automatic publishing steps.
-- `private/`: your local copies of the programme plan, curriculum, brand guide and logo originals. Never uploaded.
+- `private/`: your local copies of the programme plan, curriculum, brand guide and logo originals, in folders listed in `private/README.md`. Never uploaded.
 - `CLAUDE.md`: the working rules Claude follows in this project.

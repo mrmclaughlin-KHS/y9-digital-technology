@@ -13,12 +13,12 @@ from pathlib import Path
 
 SRC = Path(__file__).parent
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else SRC / "dist")
-data = json.loads((SRC / "site.json").read_text())
+data = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
 # Merge lesson content (lessons/<unit-slug>.json: a list, one object per lesson, in order)
 for _u in data["units"]:
     _f = SRC / "lessons" / f"{_u['slug']}.json"
     if _f.exists():
-        for _l, _extra in zip(_u["lessons"], json.loads(_f.read_text())):
+        for _l, _extra in zip(_u["lessons"], json.loads(_f.read_text(encoding="utf-8"))):
             _l.update({k: v for k, v in _extra.items() if not k.startswith("_")})
 e = html.escape
 
@@ -33,18 +33,6 @@ ICONS = {
     "vector-character": """<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 38 C 14 14, 34 34, 40 10" fill="none" stroke="#202657" stroke-width="3" stroke-linecap="round"/><g stroke="#69b3e3" stroke-width="2"><line x1="8" y1="38" x2="14" y2="22"/><line x1="40" y1="10" x2="34" y2="26"/></g><g fill="#ffffff" stroke="#202657" stroke-width="2.5"><rect x="5" y="35" width="6" height="6"/><rect x="37" y="7" width="6" height="6"/></g><g fill="#69b3e3"><circle cx="14" cy="22" r="3"/><circle cx="34" cy="26" r="3"/></g></svg>""",
 }
 
-# Topic icons for lesson cards, keyed by internal plan code (not shown to students).
-# Turned off 18 Nov 2026 (grid felt too busy). Set to True to bring them back.
-SHOW_TOPIC_ICONS = False
-TOPIC_ICONS = {
-    "CS1": """<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="#202657" stroke-width="2" stroke-linejoin="round"><rect x="10" y="2.5" width="12" height="6"/><polygon points="16,12 21,16 16,20 11,16" fill="#69b3e3"/><rect x="10" y="23.5" width="12" height="6"/><line x1="16" y1="8.5" x2="16" y2="12"/><line x1="16" y1="20" x2="16" y2="23.5"/></g></svg>""",
-    "CS2": """<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="#202657" stroke-width="2"><rect x="4" y="20" width="5" height="8"/><rect x="11" y="15" width="5" height="13"/><rect x="18" y="10" width="5" height="18"/><rect x="25" y="4" width="4" height="24"/></g><rect x="11" y="15" width="5" height="13" fill="#69b3e3"/><rect x="11" y="15" width="5" height="13" fill="none" stroke="#202657" stroke-width="2"/></svg>""",
-    "CS3": """<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g stroke="#202657" stroke-width="2"><rect x="3" y="5" width="26" height="9" rx="4.5" fill="#69b3e3"/><circle cx="24.5" cy="9.5" r="3" fill="#ffffff"/><rect x="3" y="18" width="26" height="9" rx="4.5" fill="none"/><circle cx="7.5" cy="22.5" r="3" fill="#ffffff"/></g></svg>""",
-    "CS4": """<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="#202657" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,27 9,6 15,27"/><line x1="5.5" y1="20" x2="12.5" y2="20"/></g><rect x="18" y="13" width="6" height="6" fill="#69b3e3"/><rect x="24" y="19" width="6" height="6" fill="#69b3e3"/><g fill="none" stroke="#202657" stroke-width="1.8"><rect x="18" y="13" width="12" height="12"/><line x1="24" y1="13" x2="24" y2="25"/><line x1="18" y1="19" x2="30" y2="19"/></g></svg>""",
-    "CS5": """<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g stroke="#202657" stroke-width="1.6"><line x1="6" y1="7" x2="16" y2="12"/><line x1="6" y1="7" x2="16" y2="22"/><line x1="6" y1="16" x2="16" y2="12"/><line x1="6" y1="16" x2="16" y2="22"/><line x1="6" y1="25" x2="16" y2="12"/><line x1="6" y1="25" x2="16" y2="22"/><line x1="16" y1="12" x2="26" y2="16"/><line x1="16" y1="22" x2="26" y2="16"/></g><g stroke="#202657" stroke-width="2" fill="#ffffff"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="16" r="3"/><circle cx="6" cy="25" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="16" cy="22" r="3"/></g><circle cx="26" cy="16" r="3.5" fill="#69b3e3" stroke="#202657" stroke-width="2"/></svg>""",
-    "CS6": """<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="#202657" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="16" height="22"/><line x1="7" y1="9" x2="15" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></g><circle cx="20" cy="19" r="6" fill="#69b3e3" stroke="#202657" stroke-width="2"/><line x1="24.5" y1="23.5" x2="29" y2="28" stroke="#202657" stroke-width="2.6" stroke-linecap="round"/></svg>""",
-}
-
 
 def lesson_title(lesson):
     return lesson["title"] or "Title to be added"
@@ -52,7 +40,7 @@ def lesson_title(lesson):
 
 # ---------- Lesson page sections (science of learning structure) ----------
 # Do now -> one or more cycles of I do / We do / You do -> Exit pass.
-# Lesson content lives in lessons/<unit-slug>.json (see README section in that file).
+# Lesson content lives in lessons/<unit-slug>.json.
 # A phase can be a plain string, or an object:
 #   {"text": "...", "steps": ["..."], "prompts": ["..."], "tools": [{"label": "...", "url": "..."}],
 #    "note": "safety or reminder text"}
@@ -323,13 +311,26 @@ def page(title, root, crumbs, body):
 """
 
 
+def clear(folder):
+    """Empty the output folder. OneDrive can stop a synced folder being deleted, so a folder
+    that won't go is left (empty) and reused."""
+    for p in sorted(folder.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+        if p.is_dir():
+            try:
+                p.rmdir()
+            except OSError:
+                pass
+        else:
+            p.unlink()
+
+
 def build():
     if OUT.exists():
-        shutil.rmtree(OUT)
-    (OUT / "css").mkdir(parents=True)
+        clear(OUT)
+    (OUT / "css").mkdir(parents=True, exist_ok=True)
     shutil.copy(SRC / "site.css", OUT / "css" / "site.css")
-    shutil.copytree(SRC / "assets", OUT / "assets")
-    (OUT / "worksheets").mkdir()
+    shutil.copytree(SRC / "assets", OUT / "assets", dirs_exist_ok=True)
+    (OUT / "worksheets").mkdir(exist_ok=True)
     # The unit workbooks are the only printables.
     for pdf in (SRC / "worksheets").glob("*-workbook.pdf"):
         shutil.copy(pdf, OUT / "worksheets" / pdf.name)
@@ -344,17 +345,16 @@ def build():
     body = (f'<div class="page-head"><h1>Welcome to Year 9 Digital Technology</h1>'
             f'<p>Kia ora! This is where you will find the activities and tools for each lesson. Choose a unit to get started.</p></div>'
             f'<section class="units" aria-label="Units">{cards}</section>')
-    (OUT / "index.html").write_text(page(data["siteName"], "", [home], body))
+    (OUT / "index.html").write_text(page(data["siteName"], "", [home], body), encoding="utf-8")
 
     for u in data["units"]:
         d = OUT / u["slug"]
-        d.mkdir()
+        d.mkdir(exist_ok=True)
         n = len(u["lessons"])
         unit_crumb = (u["name"], "index.html")
 
         cards = "".join(
             f'<li><a class="lesson-card" href="lesson-{i:02d}.html"><span class="card-top">'
-            f'{("<span class=\"topic-icon\">" + TOPIC_ICONS[l["code"]] + "</span>") if SHOW_TOPIC_ICONS and l["code"] in TOPIC_ICONS else ""}'
             f'<span class="num">Lesson {i}</span></span>'
             f'<span class="t">{e(lesson_title(l))}</span></a></li>'
             for i, l in enumerate(u["lessons"], 1))
@@ -371,7 +371,7 @@ def build():
                 f'{booklet}'
                 f'<section aria-labelledby="lessons-h"><h2 id="lessons-h" class="section-h">Lessons</h2>'
                 f'<ol class="lesson-grid">{cards}</ol></section>')
-        (d / "index.html").write_text(page(u["name"], "../", [("Home", "../index.html"), unit_crumb], body))
+        (d / "index.html").write_text(page(u["name"], "../", [("Home", "../index.html"), unit_crumb], body), encoding="utf-8")
 
         for i, l in enumerate(u["lessons"], 1):
             if u.get("workbook") and l.get("workbook"):
@@ -387,7 +387,7 @@ def build():
                     f'<nav class="pager" aria-label="Lesson navigation">{prev}{nxt}</nav>')
             # l["code"] is internal only and is not shown to students.
             (d / f"lesson-{i:02d}.html").write_text(
-                page(f"Lesson {i}: {t}", "../", [("Home", "../index.html"), (u["name"], "index.html"), (f"Lesson {i}", "")], body))
+                page(f"Lesson {i}: {t}", "../", [("Home", "../index.html"), (u["name"], "index.html"), (f"Lesson {i}", "")], body), encoding="utf-8")
 
 
 
@@ -399,10 +399,10 @@ def build_interactives():
     d = OUT / "interactives"
     d.mkdir(exist_ok=True)
     for it in items:
-        tool = (SRC / "interactives" / f"{it['slug']}.html").read_text()
+        tool = (SRC / "interactives" / f"{it['slug']}.html").read_text(encoding="utf-8")
         body = (f'<div class="page-head"><h1>{e(it["title"])}</h1></div>{tool}')
         (d / f"{it['slug']}.html").write_text(
-            page(it["title"], "../", [("Home", "../index.html"), (it["title"], "")], body))
+            page(it["title"], "../", [("Home", "../index.html"), (it["title"], "")], body), encoding="utf-8")
         embed = f"""<!DOCTYPE html>
 <html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(it['title'])}</title>{FONTS}
@@ -412,9 +412,10 @@ p{{margin:0;max-width:66ch}}</style></head><body>
 {EMBED_REPORT}
 </body></html>
 """
-        (d / f"{it['slug']}-embed.html").write_text(embed)
+        (d / f"{it['slug']}-embed.html").write_text(embed, encoding="utf-8")
 
 if __name__ == "__main__":
+    sys.dont_write_bytecode = True   # no __pycache__ folder in tools/
     sys.path.insert(0, str(SRC / "tools"))
     from check_content import check
     problems = check()

@@ -16,7 +16,7 @@ First drafted 18 November 2026; updated 27 November 2026. Based on the requireme
 - **The teacher signs off** all content before it is shared.
 - **Lesson order:** student pages follow the plan's lessons, not Techquity's numbering.
 - **Lesson codes** (CS1–CS6, PR1–PR4, V1–V5) are for internal planning and coordination only. Each lesson has its own title, and students see the title, not the code.
-- **Open:** the plan's coverage map and its lesson rows disagree on about 18 curriculum codes (DMI and DT; see `plan-code-discrepancies.md`). This affects only the teacher site's curriculum page, not version 1. Suggestion: use the lesson-row codes and fix the plan after the pilot.
+- **Open:** the plan's coverage map and its lesson rows disagree on about 18 curriculum codes (DMI and DT; see section 10). This affects only the teacher site's curriculum page, not version 1. Suggestion: use the lesson-row codes and fix the plan after the pilot.
 
 ## 3. Teacher content (after version 1)
 - Each lesson includes:
@@ -29,7 +29,7 @@ First drafted 18 November 2026; updated 27 November 2026. Based on the requireme
 
 ## 4. Student site (version 1)
 - **Tools:** reuse good existing tools, as Techquity does (for example CS Field Guide binary cards and web-based Python tools). We build our own only where nothing suitable exists, and check every external tool works on school Chromebooks without a login.
-  - Built so far (no outside libraries; each has a site page and a Google Sites copy, and can be embedded in a lesson): Search race, Sorting Lab, Bubble sort demo, Selection sort demo, Quicksort demo.
+  - Built so far (no outside libraries; each has a site page and a Google Sites copy, and can be embedded in a lesson): Search race, Sorting Lab, Bubble sort demo, Selection sort demo, Quicksort demo, Binary cards, Decimal to binary demo, Character codes, Binary to text converter, Pixel grid, Same picture, different sizes, Colour mixer.
 - **Workbook** (agreed 19 Nov; updated 26 Nov): each unit has **one printable, an A4 unit workbook** (PDF), which the school printers fold into a booklet. It holds every lesson's pages (one page or double-sided), plus a cover and Notes pages. There are no separate worksheet downloads: each lesson page links to the unit workbook.
   - Each lesson's pages are split into titled sections. There are no section letters, and the site doesn't refer to letters or page numbers (26 Nov). Every page except the cover has a faint page number at the bottom.
   - Headings and structure are pre-printed.
@@ -126,7 +126,7 @@ Each item the plan (CS1–CS6) and the Y9 DT/DMI statements require for this uni
 | Comparison counts, fair testing, evaluating algorithms | CS2; DT-K1 (evaluation); DMI-K4, DMI-P2, DMI-P3 | 3–4 |
 | Binary place value and range of bits | CS3; DT-K2, DT-P3 | 5 |
 | Binary encode and decode | CS3 | 6 |
-| Character encoding (and how it differs from a Caesar cipher) | CS4 | 7 |
+| Character encoding (the plan also asks how it differs from a Caesar cipher: not taught, a deliberate deviation, 26 Nov) | CS4 | 7 |
 | Text, numeric and Boolean values | CS4; DT-K2, DT-P3 | Numbers and Boolean values: CS 5–6 (binary; a bit is 1 or 0). Text: CS 7 (ASCII). Teacher's judgement, 27 Nov. Programming 3 (`str`, `int`, `bool`) reinforces. |
 | Pixels; same image at different pixel dimensions | CS4 | 8 (pixels), 9 (pixel dimensions) |
 | RGB and hexadecimal colour values | CS4; DT-P3 | 10 |
@@ -140,6 +140,44 @@ Each item the plan (CS1–CS6) and the Y9 DT/DMI statements require for this uni
 
 (Lesson 1's counting-to-1000 Challenge also uses repetition.)
 
+## 10. Programme plan: curriculum code check (18 November 2026)
+
+Checked the Y9 Technology Programme Plan (Digital Technology) against Te Mātaiaho Technology Years 0–10 (Nov 2026), pp. 19 and 24. Only Unit 1 (CS), Unit 2 (PR) and Unit 3A (Vector) were checked.
+
+**Strand statements**
+Every DMI and DT statement in the plan matches the curriculum word for word. (The curriculum adds an example sentence to DMI-K1 about AI systems, which the plan leaves out.)
+
+**Typos**
+- CS6 lists its DT codes as "K7; P9". These should be DT-K7 and DT-P9.
+- The overview calls Unit 2 "Python Programming" but its heading says "Programming".
+
+**Coverage map vs lesson rows**
+In these places the "Where taught and evidenced" column names a lesson whose row does not list that code:
+- DMI-K4: PR4
+- DMI-K8: V4. V5 lists it instead.
+- DMI-P3: PR4
+- DT-K1: PR3
+- DT-P1: V3, V4
+- DT-P4: PR1
+
+In these places a lesson row lists a code that the coverage map does not mention:
+- DMI-K4: CS1
+- DMI-K5: CS6
+- DMI-K7: V1
+- DMI-P3: CS1
+- DMI-P7: PR4, V1
+- DMI-P9: PR4
+- DT-K1: CS5
+- DT-K5: V1
+- DT-K7: PR4
+- DT-P2: CS5
+- DT-P6: PR1
+- DT-P7: V1
+
+DMI-P4 / V1 is conditional in the plan ("include V1 too if…"), so it was not counted.
+
+These affect the future teacher site's curriculum page, not the student site.
+
 ## Still open
 1. Whether school approval is needed.
-2. How to handle the code mismatches in the plan (section 2).
+2. How to handle the code mismatches in the plan (sections 2 and 10).
