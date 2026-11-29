@@ -25,6 +25,8 @@ This repository builds the Kaiapoi High School (KHS) Year 9 Digital Technology *
 - The Programming Lessons 1–3 material was prepared by another KHS teacher. Credit them by name if the teacher provides it.
 
 ## Lesson pages
+Each lesson is one file, `lessons/<unit>/lesson-NN.json`, holding its title, plan code and content. The number in the file name sets the lesson order (no gaps). `site.json` holds only unit details and the interactives list.
+
 Every lesson follows the same structure. Don't change it without asking.
 1. **Do now:** either retrieval questions with a "Show answers" toggle, or a short task.
 2. **I do · Watch**, **We do · Try together** and **You do · Your turn**. I do and We do can be combined into one box (`iWeDo`). Several rounds of all three are allowed.

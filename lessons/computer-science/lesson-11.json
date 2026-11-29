@@ -1,0 +1,29 @@
+{
+  "title": "How AI learns and makes predictions",
+  "code": "CS5",
+  "_source": "Techquity CS Lesson 11 page has no task content yet. Intention from Techquity unit plan. Tools and safety note from programme plan CS5.",
+  "intention": "test Quick, Draw! and a small classifier, and explain how training data and input conditions change predictions.",
+  "cycles": [
+    {
+      "weDo": {
+        "toolPlaceholder": "Task to be added.",
+        "tools": [
+          {
+            "label": "Quick, Draw!",
+            "url": "https://quickdraw.withgoogle.com/"
+          }
+        ]
+      },
+      "youDo": {
+        "tools": [
+          {
+            "label": "Teachable Machine",
+            "url": "https://teachablemachine.withgoogle.com/"
+          }
+        ],
+        "note": "Train with classroom objects, not faces. Don't use names or personal photos."
+      }
+    }
+  ],
+  "credit": ""
+}

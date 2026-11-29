@@ -1,0 +1,48 @@
+{
+  "title": "Binary place value",
+  "code": "CS3",
+  "_source": "Lesson 5 drafted 26 Nov from the plan (CS3) and the flow agreed with the teacher. You do is workbook box A (teacher). Do now, examples, exit pass by Claude (check). Binary Boxing from Techquity. Covers DT-K2 (bits limit the range that can be stored) and DT-P3 (numbers in binary). 26 Nov: our own Binary cards tool embedded; I do and We do combined (teacher). Binary Boxing embedded from monteiths.github.io/binary_boxing_nz (address supplied by the teacher from Techquity's page). 26 Nov: Lesson 5 is binary to decimal only; decimal to binary is taught in Lesson 6 (teacher). Exit pass in workbook box B; Q1 answer 25.",
+  "intention": "explain how binary place values double, and use bits to show numbers.",
+  "doNow": [
+    {
+      "q": "In the number 352, what is the 5 worth?",
+      "a": "50 (5 tens)."
+    },
+    {
+      "q": "In a normal (decimal) number, what happens to a place's value each time you move one place to the left?",
+      "a": "It is worth 10 times more."
+    }
+  ],
+  "cycles": [
+    {
+      "youDo": {
+        "text": "In your workbooks find the value of each binary number."
+      },
+      "stretch": {
+        "text": "Binary Boxing: read each binary number and find its decimal value to land a punch. The rounds get harder.",
+        "frame": {
+          "url": "https://monteiths.github.io/binary_boxing_nz/",
+          "title": "Binary Boxing game",
+          "ratio": "4/3"
+        }
+      },
+      "iWeDo": {
+        "text": "Watch your teacher use the binary cards, then make some numbers together.",
+        "steps": [
+          "Each card is worth double the card on its right: 16, 8, 4, 2, 1.",
+          "A card is either visible (1) or hidden (0).",
+          "For example, in 0 0 1 0 1 the 4 card and the 1 card are visible. 4 + 1 = 5, so 0 0 1 0 1 is 5 in decimal."
+        ],
+        "embed": "binary-cards"
+      }
+    }
+  ],
+  "exitPass": {
+    "questions": [
+      "What decimal number does the binary 11001 show?",
+      "Why does adding one more bit let you store bigger numbers?"
+    ]
+  },
+  "workbook": true,
+  "credit": "Binary cards based on the CS Unplugged and CS Field Guide binary cards. Binary Boxing NZ (monteiths.github.io), as used by Techquity (techquity.co.nz)."
+}

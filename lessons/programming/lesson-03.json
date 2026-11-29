@@ -1,0 +1,62 @@
+{
+  "title": "Running and changing code",
+  "code": "PR1",
+  "_source": "MOCK-UP for review, 26 Nov. Fills PR1 gaps not in the supplied material: input/output, text/number/Boolean types, Run-Investigate-Modify-Make (PRIMM), students explain an output. All content by Claude except Quiz Set 4 (Do now).",
+  "intention": "run and change Python programs that use input and different types of data.",
+  "doNow": {
+    "text": "Do Quiz Set 4. It checks what you learned about loops.",
+    "toolPlaceholder": "Quiz Set 4 (10 questions, instant feedback): interactive quiz to be built."
+  },
+  "cycles": [
+    {
+      "iDo": {
+        "text": "Watch your teacher run programs that ask the user for input. Notice the three types of data: text (str), whole numbers (int) and True or False (bool).",
+        "code": [
+          "name = input(\"What is your name? \")\nprint(\"Kia ora \" + name)",
+          "age = int(input(\"How old are you? \"))\nprint(age > 13)"
+        ],
+        "tools": [
+          {
+            "label": "Python playground",
+            "url": "https://steverodkiss.github.io/Python-Embed-Playground/"
+          }
+        ]
+      },
+      "weDo": {
+        "text": "Work through this program together: predict, run, investigate, then change it.",
+        "steps": [
+          "Predict: what will it output if the user types 15?",
+          "Run it and check.",
+          "Investigate: what happens if the user types 12? What does int() do?",
+          "Change it so it prints a different message for younger users."
+        ],
+        "code": [
+          "age = int(input(\"How old are you? \"))\nif age >= 13:\n    print(\"You can join the club.\")"
+        ],
+        "tools": [
+          {
+            "label": "Python playground",
+            "url": "https://steverodkiss.github.io/Python-Embed-Playground/"
+          }
+        ]
+      },
+      "youDo": {
+        "text": "Write a program that asks for a number and prints double that number. Test it with three different numbers.",
+        "tools": [
+          {
+            "label": "Python playground",
+            "url": "https://steverodkiss.github.io/Python-Embed-Playground/"
+          }
+        ]
+      },
+      "stretch": "Change your program so it keeps asking for numbers until the user types 0."
+    }
+  ],
+  "exitPass": {
+    "questions": [
+      "A user types 5 into x = input(\"Number? \"). What does print(x + x) output, and why?",
+      "Is True text, a number or a Boolean?"
+    ]
+  },
+  "credit": "Some Do now material prepared by a KHS teacher."
+}

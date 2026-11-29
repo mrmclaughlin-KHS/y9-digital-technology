@@ -1,0 +1,40 @@
+{
+  "title": "Image size and storage",
+  "code": "CS4",
+  "_source": "Lesson 9 implemented 27 Nov by Claude from the agreed ideas (teacher: 'implement this lesson'). Elements: DT-K2 (format choice affects storage and display), DMI-K3 and DMI-P2 (design choice of image size and its effect). Plan CS4: same image at different pixel dimensions; explain one effect of representation on storage or display. Our 'Same picture, different sizes' tool. Answers: 4x4 16/16/2, 8x8 64/64/8, 16x16 256/256/32, 32x32 1024/1024/128; doubling width and height = 4 times the bits; phone photo 4000x3000 = 12,000,000 bits = 1,500,000 bytes.",
+  "intention": "compare the same image at different pixel sizes, and explain how size affects storage and display.",
+  "doNow": [
+    {
+      "q": "How many bits does one row of an 8 × 8 black-and-white picture need?",
+      "a": "8 bits, one for each pixel."
+    },
+    {
+      "q": "How many bits does the whole picture need?",
+      "a": "64 bits (8 rows × 8 bits)."
+    }
+  ],
+  "cycles": [
+    {
+      "iDo": {
+        "text": "Watch your teacher show the same picture at different sizes.",
+        "steps": [
+          "The same picture can be stored with more pixels or fewer pixels.",
+          "Number of pixels = width × height.",
+          "A black-and-white picture uses 1 bit for each pixel. 8 bits make 1 byte.",
+          "More pixels show more detail, but they take more space to store."
+        ],
+        "embed": "image-sizes"
+      },
+      "weDo": "Fill in the 4 × 4 and 8 × 8 rows of the table in your workbook together. What is the smallest size where you can still tell what the picture is?",
+      "youDo": "Finish the table for 16 × 16 and 32 × 32. Then choose a size for a tiny app icon and for a school poster, and explain why.",
+      "stretch": "A phone photo is 4000 × 3000 pixels. If it were black and white, how many bits would it need? How many bytes?"
+    }
+  ],
+  "exitPass": {
+    "questions": [
+      "You double the width and height of a picture. What happens to the number of bits?",
+      "Give one reason to use fewer pixels, and one reason to use more."
+    ]
+  },
+  "workbook": true
+}

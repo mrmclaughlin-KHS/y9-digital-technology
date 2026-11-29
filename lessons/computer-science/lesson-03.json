@@ -1,0 +1,37 @@
+{
+  "title": "Bubble sort",
+  "code": "CS2",
+  "_source": "Lesson 3 rebuilt with the teacher, Nov 2026. Do now from the teacher. Techquity links dropped. Teacher demonstrates with a physical scale; students use the site interactives. Rest of flow pending teacher review. 23 Nov: I do changed to a searching activity (why we sort); old I do and We do combined into We do. 23 Nov: Do now changed from moving one number to swapping two numbers (fewest possible 3 swaps; bubble sort needs 5).",
+  "intention": "trace bubble sort by comparing neighbours and swapping pairs that are in the wrong order.",
+  "doNow": {
+    "text": "Put these numbers in order, smallest to largest: 42, 17, 88, 5, 63.",
+    "steps": [
+      "You can only swap two numbers at a time.",
+      "Count how many swaps it takes."
+    ]
+  },
+  "cycles": [
+    {
+      "iDo": {
+        "text": "Watch your teacher find a number in a jumbled list, then in a list that is in order. Which is faster, and why?",
+        "embed": "search-race"
+      },
+      "weDo": {
+        "text": "Watch your teacher sort weights with a real scale. Then step through the bubble sort demo together. Say what happens at each step before it happens.",
+        "embed": "sorting-demo"
+      },
+      "youDo": {
+        "text": "Use bubble sort to put the weights in order. Count your comparisons. Try again with a different number of weights.",
+        "embed": "sorting-lab"
+      },
+      "stretch": "Think of a faster way to sort the weights. Show your teacher or a classmate how it works."
+    }
+  ],
+  "exitPass": {
+    "questions": [
+      "Why is it useful to keep data in order? Give one example.",
+      "Bubble sort repeats the same steps. What are they?"
+    ]
+  },
+  "workbook": true
+}

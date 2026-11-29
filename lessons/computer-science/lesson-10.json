@@ -1,0 +1,124 @@
+{
+  "title": "Hexadecimal colour",
+  "code": "CS4",
+  "_source": "Lesson 10 drafted 27 Nov. Teacher: Do now = find and save an image and load it into the Pixel Viewer; intuition for colour codes only, no hexadecimal maths. Elements: DT-P3 (colour values), DT-K2 (colour codes as a format; colour pixels take more storage). Plan feedback: explain an RGB colour ('Make a colour'). Our Colour mixer tool. Answers: #FFFF00 yellow, #00FFFF light blue (cyan), #FF00FF pink/purple (magenta), #000000 black, #FFFFFF white, #FF8000 orange; exit #0000FF blue. 27 Nov pm (teacher): navy question moved into the exit pass; Challenge = colour code games (Hexcodle, Colour Guess). Check both open on school Chromebooks. 27 Nov pm (teacher): Remember note moved into the Do now; own picture is now an optional extra at the end.",
+  "intention": "read a colour code and predict what colour it makes.",
+  "doNow": {
+    "text": "Open the Pixel Viewer and zoom in until you can see the numbers on each pixel. What do you notice about the numbers? Write it in your workbook.",
+    "tools": [
+      {
+        "label": "Pixel Viewer (CS Field Guide)",
+        "url": "https://www.csfieldguide.org.nz/en/interactives/pixel-viewer/"
+      }
+    ],
+    "after": "Finished? Try it with your own picture. Save a small picture of a place, animal or object (not a person), then load it into the Pixel Viewer.",
+    "prompts": [
+      "Each colour pixel stores three amounts: red, green and blue. So a colour pixel takes much more storage than a black-and-white pixel."
+    ]
+  },
+  "cycles": [
+    {
+      "iDo": {
+        "text": "Watch your teacher mix colours with light.",
+        "steps": [
+          "Every pixel on a screen mixes red, green and blue light.",
+          "A colour code shows how much of each light there is: #, then two characters for red, two for green and two for blue.",
+          "00 means none of that light. FF means full. In between means some.",
+          "#FF0000 is full red, no green and no blue, so it is red. #000000 is no light at all, so it is black. #FFFFFF is full of every light, so it is white."
+        ],
+        "embed": "colour-mixer",
+        "more": {
+          "title": "What does hexadecimal mean?",
+          "text": [
+            "Decimal is base 10. It uses 10 digits: 0 to 9.",
+            "Binary is base 2. It uses 2 digits: 0 and 1.",
+            "Hexadecimal is base 16. It uses 16 digits: 0 to 9, then the letters A to F for the values 10 to 15."
+          ],
+          "table": [
+            [
+              "Hexadecimal",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            [
+              "Decimal",
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15"
+            ],
+            [
+              "Binary",
+              "0000",
+              "0001",
+              "0010",
+              "0011",
+              "0100",
+              "0101",
+              "0110",
+              "0111",
+              "1000",
+              "1001",
+              "1010",
+              "1011",
+              "1100",
+              "1101",
+              "1110",
+              "1111"
+            ]
+          ]
+        }
+      },
+      "weDo": "Predict the colour of each code together, then check it in the colour mixer: #00FF00, #808080, #800000.",
+      "youDo": "In your workbook, predict the colour each code makes, then check it in the colour mixer. Then make a colour you like and describe how much red, green and blue light it has.",
+      "stretch": {
+        "text": "Play a colour code game. Use what you know about red, green and blue to guess the code for a colour.",
+        "tools": [
+          {
+            "label": "Hexcodle (guess the colour code in five tries)",
+            "url": "https://hexcodle.com/"
+          },
+          {
+            "label": "Colour Guess (pick the colour that matches a code)",
+            "url": "https://colorguess.tech/"
+          }
+        ]
+      }
+    }
+  ],
+  "exitPass": {
+    "questions": [
+      "What colour is #0000FF?",
+      "Why does a colour pixel need more storage than a black-and-white pixel?",
+      "The school's navy is #202657. Why is it a dark blue?"
+    ]
+  },
+  "workbook": true,
+  "credit": "Pixel Viewer from the CS Field Guide (csfieldguide.org.nz)."
+}

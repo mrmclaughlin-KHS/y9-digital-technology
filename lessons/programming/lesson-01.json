@@ -1,0 +1,101 @@
+{
+  "title": "Reading Python code",
+  "code": "PR1",
+  "_source": "MOCK-UP for review, 26 Nov. Material: other teacher's slideshow (8 video sections, teacher notes + questions) and Quiz Sets 1-4; Techquity 'Reading Code' page. Do now, We do examples, exit pass and Challenge wording by Claude (check). Video timings from the teacher, 26 Nov: 0:00, 1:22, 3:09, 4:22, 4:50, 6:46, 8:27, 11:10.",
+  "intention": "read short Python programs and predict what they output.",
+  "doNow": [
+    {
+      "q": "What is an algorithm?",
+      "a": "A precise set of steps to solve a problem or complete a task."
+    },
+    {
+      "q": "Why must instructions for a computer be precise?",
+      "a": "A computer follows instructions exactly, like your teacher did with the sandwich in Computer Science."
+    }
+  ],
+  "cycles": [
+    {
+      "iDo": {
+        "text": "Watch the first six sections of the video. Your teacher will stop after each one to talk about it.",
+        "video": {
+          "id": "rF8koRi4kok",
+          "title": "Reading Code",
+          "sections": [
+            {
+              "title": "Functions",
+              "start": 0,
+              "end": 82
+            },
+            {
+              "title": "Variables",
+              "start": 82,
+              "end": 189
+            },
+            {
+              "title": "Arithmetic",
+              "start": 189,
+              "end": 262
+            },
+            {
+              "title": "Lists",
+              "start": 262,
+              "end": 290
+            },
+            {
+              "title": "Conditions",
+              "start": 290,
+              "end": 406
+            },
+            {
+              "title": "Selection (if, elif, else)",
+              "start": 406,
+              "end": 507
+            }
+          ],
+          "start": 0,
+          "end": 507
+        }
+      },
+      "weDo": {
+        "text": "Predict what each program outputs. Then run it in the Python playground to check.",
+        "code": [
+          "score = 10\nscore = 20\nprint(score)",
+          "total = 5 + 2 * 3\nprint(total)",
+          "age = 14\nprint(age > 15)"
+        ],
+        "tools": [
+          {
+            "label": "Python playground",
+            "url": "https://steverodkiss.github.io/Python-Embed-Playground/"
+          }
+        ]
+      },
+      "youDo": {
+        "text": "Do Quiz Set 1. Read each program line by line before you choose an answer.",
+        "toolPlaceholder": "Quiz Set 1 (10 questions, instant feedback): interactive quiz to be built.",
+        "tools": [
+          {
+            "label": "Blooket: Reading Python (25 questions, about 5 minutes)",
+            "url": "https://dashboard.blooket.com/set/6adaafde2cf065980ea12cc7"
+          }
+        ]
+      },
+      "stretch": {
+        "text": "Already know Scratch? Try EduBlocks: build with blocks and see the Python code it makes.",
+        "tools": [
+          {
+            "label": "EduBlocks",
+            "url": "https://edublocks.org/"
+          }
+        ]
+      }
+    }
+  ],
+  "exitPass": {
+    "questions": [
+      "What is the difference between = and == in Python?",
+      "Pick one quiz question you got wrong. Explain what the code does, line by line."
+    ]
+  },
+  "credit": "Video, Blooket quiz and extension links from Techquity. Slides, teacher notes and quizzes prepared by a KHS teacher."
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Decomposing problems",
+  "code": "CS1",
+  "_source": "Techquity CS Lesson 1 (full content). Do now not provided (first lesson).",
+  "intention": "break a familiar task into smaller jobs, and explain how the jobs work together.",
+  "cycles": [
+    {
+      "iDo": {
+        "text": "Help your teacher break brushing your teeth into parts.",
+        "steps": [
+          "Write the steps for each part: Preparation, Cleaning and Finishing.",
+          "Write what each part achieves.",
+          "Pick two steps that must be in order. Say why.",
+          "Rewrite \"clean your teeth\" so it is clearer."
+        ]
+      },
+      "weDo": {
+        "text": "With a partner, choose a familiar task, such as tying shoelaces, packing sports gear, or organising a desk.",
+        "steps": [
+          "In your task map, write your task at the top.",
+          "Draw a box for each job.",
+          "Write what each job does beside it.",
+          "Draw arrows between jobs that need each other.",
+          "Pick two jobs that must be in order. Say why.",
+          "Pick one job. Break the job down into actions.",
+          "Swap with another pair. Follow their actions exactly.",
+          "Write the problem they found, then how you fixed it."
+        ]
+      },
+      "youDo": {
+        "text": "Draw a flowchart that counts from 1 to 5, then stops.",
+        "steps": [
+          "Use an oval for Start and for Stop.",
+          "Use a parallelogram each time it says a number.",
+          "Join the shapes with arrows.",
+          "Follow your flowchart. Write the numbers it says."
+        ]
+      },
+      "stretch": {
+        "text": "Change your flowchart so it counts to 1000.",
+        "steps": [
+          "Use a rectangle to set or change the number.",
+          "Use a diamond to ask a question. Label its arrows Yes and No.",
+          "Follow it. Does it stop at 1000?"
+        ]
+      }
+    }
+  ],
+  "exitPass": {
+    "questions": [
+      "Two smaller jobs from your task map.",
+      "What one of those jobs does (its output).",
+      "A job that needs that output, and why.",
+      "Decomposition helps because…"
+    ],
+    "handIn": "your workbook."
+  },
+  "credit": "Some activities adapted from Techquity (techquity.co.nz).",
+  "doNow": {
+    "text": "Start of class routine.",
+    "steps": [
+      "Come in quietly.",
+      "Find your seat.",
+      "Get a pencil or pen ready."
+    ]
+  },
+  "workbook": true
+}

@@ -20,6 +20,8 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.dont_write_bytecode = True
+from check_content import load_lessons   # lessons/<unit>/lesson-NN.json, in order
 WS = ROOT / "worksheets"
 PREFIX = {"computer-science": "cs", "programming": "pr", "vector-character": "vc"}
 
@@ -67,7 +69,7 @@ def number_stamp(n, w, h):
 
 def make(unit):
     prefix = PREFIX[unit]
-    lessons = json.loads((ROOT / "lessons" / f"{unit}.json").read_text(encoding="utf-8"))
+    lessons = load_lessons(unit)
     # Each lesson with "workbook": true has its pages in worksheets/<prefix>-lesson-NN.html
     sources = [(n, WS / f"{prefix}-lesson-{n:02d}.html")
                for n, l in enumerate(lessons, 1) if l.get("workbook")]

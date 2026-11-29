@@ -1,0 +1,43 @@
+{
+  "title": "Comparing algorithms",
+  "code": "CS2",
+  "_source": "Lesson 4 rebuilt with the teacher, 23 Nov 2026. Focus: compare selection sort with quicksort (teacher). Selection sort still taught (CS2). Quicksort observed in We do (plan: extension to observe); students try it in You do and Challenge. Complexity = how comparisons grow with list length; plan says counts, not formal notation. Lesson set comparisons: bubble 14, selection 15, quicksort 8. Do now (bubble sort recap, link to Lesson 3) confirmed by the teacher. Exit pass questions by Claude (check). Worksheet: Do now, comparisons table (You do; rows bubble/selection/quick, columns 4/6/8/10 weights) and exit pass (teacher). 23 Nov pm: title changed to 'Comparing algorithms' (teacher). Challenge reworded to a paper task (Sorting Lab cannot start in order); 5 sorted numbers take 10 comparisons with quicksort, the same as selection sort. Bubble sort row of the worksheet table pre-filled with the most it can take (6, 15, 28, 45), because with stopping early its count depends on the starting order.",
+  "intention": "trace selection sort, and compare sorting algorithms by counting comparisons.",
+  "doNow": {
+    "text": "Bubble sort repeats the same steps. What are they?",
+    "steps": [
+      "Write the steps in your workbook.",
+      "Stuck? Look back at Lesson 3."
+    ],
+    "tools": [
+      {
+        "label": "Lesson 3: Bubble sort",
+        "url": "lesson-03.html"
+      }
+    ]
+  },
+  "cycles": [
+    {
+      "iDo": {
+        "text": "Watch your teacher use selection sort. Then watch the demo.",
+        "embed": "selection-demo"
+      },
+      "weDo": {
+        "text": "Watch quicksort and count the comparisons. Which way needed the fewest?",
+        "embed": "quick-demo"
+      },
+      "youDo": {
+        "text": "Sort the weights each way. Write how many comparisons it took. Try again with more weights.",
+        "embed": "sorting-lab"
+      },
+      "stretch": "Write 5 numbers that are already in order. Use quicksort on them and count the comparisons. Is it still faster? Why?"
+    }
+  ],
+  "exitPass": {
+    "questions": [
+      "You tried more weights. What happened to the number of comparisons for selection sort and for quicksort?",
+      "Is quicksort always faster? Explain using what you found."
+    ]
+  },
+  "workbook": true
+}

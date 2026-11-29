@@ -31,7 +31,7 @@ GitHub publishes the site automatically every time a change is synced to the `ma
 ## Making changes
 
 ### Change lesson wording
-1. Open the unit's lesson file: `lessons/computer-science.json`, `lessons/programming.json` or `lessons/vector-character.json`. Lessons are listed in order, one block each.
+1. Open the lesson's file. Each lesson has its own, in its unit's folder: for example `lessons/computer-science/lesson-07.json` is Computer Science Lesson 7. Lessons with nothing written yet have every part ready and empty, to fill in.
 2. Change the words between the quote marks.
 3. Save.
 4. In Source Control, write a short note (for example "Lesson 10: reword exit pass"), then choose **Commit** and **Sync Changes**.
@@ -52,8 +52,9 @@ When editing:
 
 | To change… | Edit this |
 |---|---|
-| Wording on a lesson page | `lessons/<unit>.json` |
-| Lesson titles, lesson order, unit introductions, site name | `site.json` |
+| Anything on a lesson page, including its title | `lessons/<unit>/lesson-NN.json` |
+| Lesson order | the numbers in the lesson file names (see below) |
+| Unit introductions and goals, site name, the list of interactives | `site.json` |
 | A workbook page | `worksheets/<cs/pr/vc>-lesson-NN.html` (ask Claude for anything beyond small wording changes) |
 | Colours, fonts, spacing | `site.css` |
 | Page layout (what every page contains) | `build.py` |
@@ -64,6 +65,8 @@ When editing:
 
 ```json
 {
+  "title": "Hexadecimal colour",
+  "code": "CS4",
   "intention": "read a colour code and predict what colour it makes.",
   "workbook": true,
   "doNow": { "text": "...", "prompts": ["..."], "tools": [{ "label": "...", "url": "https://..." }] },
@@ -77,6 +80,8 @@ When editing:
 }
 ```
 
+- **`title`** is what students see. Leave it as `""` until it's decided.
+- **`code`** is the programme plan code, such as CS4. It's for planning only and never appears on the site.
 - **`intention`** finishes the sentence "We are learning to…".
 - **`doNow`** is either a task, written as above, or a list of retrieval questions: `[{"q": "Question?", "a": "Answer."}]`.
 - **`iWeDo`** replaces `iDo` and `weDo` with one combined box.
@@ -94,6 +99,12 @@ When editing:
   - `note`: shown as "Remember: …"
   - `after`: a quiet extra for early finishers.
 - **`workbook: true`** means the lesson has pages in the unit workbook, and the page shows the workbook button.
+- An empty part (`""` or `[]`) shows on the site as a marked placeholder.
+
+### Adding, removing or reordering lessons
+The number in a lesson's file name is its place in the unit: `lesson-01.json` is Lesson 1. The numbers must run 01, 02, 03 and so on with no gaps, or the check stops and says which number is missing.
+- **To add a lesson at the end,** copy an empty lesson file and give it the next number.
+- **To reorder or remove lessons,** rename the files so the numbers still run in order. If a lesson has workbook pages, rename its `worksheets/` page to match. Claude can do this for you.
 
 ---
 
@@ -133,7 +144,7 @@ The workbook appears in `worksheets/`. If a page is too tall for A4, it says whi
 
 ## What's in this folder
 
-- `lessons/`, `site.json`: the content.
+- `lessons/`: one file per lesson, in a folder for each unit. `site.json`: the units and interactives.
 - `build.py`, `site.css`: the page layout and style.
 - `interactives/`: the interactive tools.
 - `worksheets/`: the workbook pages, plus `tools/make_workbook.py`, which assembles them.

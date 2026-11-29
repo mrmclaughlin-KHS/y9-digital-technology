@@ -1,0 +1,45 @@
+{
+  "title": "Representing images",
+  "code": "CS4",
+  "_source": "Lesson 8 drafted 27 Nov by Claude from the agreed ideas (teacher: 'have a crack at it'). Elements: DT-P3 (use and read an image representation), DT-K2 (images stored as data). Pixel Viewer from the CS Field Guide (works best on desktop: teacher's screen). Our Pixel grid tool in We do and You do. Mystery picture = house (00011000 00111100 01111110 11111111 01000010 01011010 01011010 01111110). Exit Q1 row 00111100.",
+  "intention": "rebuild a black-and-white image from a grid of bits.",
+  "doNow": {
+    "text": "Your teacher will show a picture zoomed right in. What do you think it is? What do you notice? Write your answer in your workbook."
+  },
+  "cycles": [
+    {
+      "iDo": {
+        "text": "Watch your teacher zoom into a photo until you can see its pixels.",
+        "steps": [
+          "A digital picture is a grid of tiny squares called pixels.",
+          "Each pixel is stored as a number.",
+          "In a black-and-white picture, each pixel needs only one bit: 1 for black, 0 for white.",
+          "Each row of the picture becomes a row of bits."
+        ],
+        "tools": [
+          {
+            "label": "Pixel Viewer (CS Field Guide)",
+            "url": "https://www.csfieldguide.org.nz/en/interactives/pixel-viewer/"
+          }
+        ]
+      },
+      "weDo": {
+        "text": "Decode the mystery picture together. In your workbook, shade a square for each 1 and leave a square white for each 0.",
+        "embed": "pixel-grid?mode=copy"
+      },
+      "youDo": {
+        "text": "Draw a picture by shading squares in your workbook, and write the binary for each row. Swap binary with a classmate and draw their picture. To check, paste their binary into the box below.",
+        "embed": "pixel-grid?mode=paste"
+      },
+      "stretch": "Describe each row of your picture by counting instead. For example, 00111100 is \"2 white, 4 black, 2 white\". Is that shorter than the binary for every row?"
+    }
+  ],
+  "exitPass": {
+    "questions": [
+      "Shade this row: 00111100",
+      "Why does a black-and-white pixel only need 1 bit?"
+    ]
+  },
+  "workbook": true,
+  "credit": "Pixel Viewer from the CS Field Guide (csfieldguide.org.nz)."
+}

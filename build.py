@@ -13,14 +13,20 @@ from pathlib import Path
 
 SRC = Path(__file__).parent
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else SRC / "dist")
-data = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
-# Merge lesson content (lessons/<unit-slug>.json: a list, one object per lesson, in order)
-for _u in data["units"]:
-    _f = SRC / "lessons" / f"{_u['slug']}.json"
-    if _f.exists():
-        for _l, _extra in zip(_u["lessons"], json.loads(_f.read_text(encoding="utf-8"))):
-            _l.update({k: v for k, v in _extra.items() if not k.startswith("_")})
+sys.dont_write_bytecode = True   # no __pycache__ folder in tools/
+sys.path.insert(0, str(SRC / "tools"))
+from check_content import check, load_lessons
+
+data = None   # site.json plus every unit's lessons: loaded in load_site(), after the check
 e = html.escape
+
+
+def load_site():
+    """site.json, with each unit's lessons read from lessons/<unit>/lesson-NN.json, in order."""
+    site = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
+    for u in site["units"]:
+        u["lessons"] = [{k: v for k, v in l.items() if not k.startswith("_")} for l in load_lessons(u["slug"])]
+    return site
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -35,12 +41,12 @@ ICONS = {
 
 
 def lesson_title(lesson):
-    return lesson["title"] or "Title to be added"
+    return lesson.get("title") or "Title to be added"
 
 
 # ---------- Lesson page sections (science of learning structure) ----------
 # Do now -> one or more cycles of I do / We do / You do -> Exit pass.
-# Lesson content lives in lessons/<unit-slug>.json.
+# Each lesson lives in its own file: lessons/<unit>/lesson-NN.json.
 # A phase can be a plain string, or an object:
 #   {"text": "...", "steps": ["..."], "prompts": ["..."], "tools": [{"label": "...", "url": "..."}],
 #    "note": "safety or reminder text"}
@@ -415,15 +421,13 @@ p{{margin:0;max-width:66ch}}</style></head><body>
         (d / f"{it['slug']}-embed.html").write_text(embed, encoding="utf-8")
 
 if __name__ == "__main__":
-    sys.dont_write_bytecode = True   # no __pycache__ folder in tools/
-    sys.path.insert(0, str(SRC / "tools"))
-    from check_content import check
     problems = check()
     if problems:
         print(f"Not built. Found {len(problems)} problem(s) in the content:")
         for p in problems:
             print(" -", p)
         sys.exit(1)
+    data = load_site()
     build()
     build_interactives()
     print("Built", sum(1 for _ in OUT.rglob("*.html")), "pages in", OUT)
