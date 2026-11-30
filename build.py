@@ -154,11 +154,27 @@ def frame_block(f):
     """Another site's page shown inside the lesson (only where that site allows it), with a link fallback."""
     url, title = f["url"], f.get("title", "Activity")
     ratio = f.get("ratio", "4/3")
+    fit, attrs, script = f.get("fit"), "", ""
+    if fit:     # show the site at the size it needs, scaled to the page (see FRAME_FIT)
+        ratio = f'{fit["width"]}/{fit["height"]}'
+        attrs = f' data-w="{int(fit["width"])}" data-h="{int(fit["height"])}" data-phone="{int(fit["phoneHeight"])}"'
+        script = FRAME_FIT
     return (f'{VIDEO_DETECT}<div class="xframe">'
             f'<p class="vblocked"><a href="{e(url)}" target="_blank" rel="noopener">Open the {e(title)} ↗</a></p>'
-            f'<div class="xframe-box" style="aspect-ratio:{e(ratio)}"><iframe src="{e(url)}" title="{e(title)}" loading="lazy" '
+            f'<div class="xframe-box" style="aspect-ratio:{e(ratio)}"{attrs}><iframe src="{e(url)}" title="{e(title)}" loading="lazy" '
             f'allow="fullscreen" allowfullscreen></iframe></div>'
-            f'<a class="embed-open" href="{e(url)}" target="_blank" rel="noopener">Open the {e(title)} ↗</a></div>')
+            f'<a class="embed-open" href="{e(url)}" target="_blank" rel="noopener">Open the {e(title)} ↗</a></div>{script}')
+
+
+# A frame with "fit" is drawn at the size the outside site needs, then scaled to the page's width, so it
+# never scrolls inside the page. On phones it isn't scaled (the buttons would be too small): it's just taller.
+FRAME_FIT = """<script>document.querySelectorAll(".xframe-box[data-w]").forEach(function(b){if(b.dataset.fit)return;b.dataset.fit=1;
+var f=b.querySelector("iframe"),w=+b.dataset.w,h=+b.dataset.h;
+function fit(){var r=b.clientWidth;if(!r)return;
+if(r<480){b.style.aspectRatio="auto";b.style.height=b.dataset.phone+"px";f.style.cssText="";}
+else{var s=Math.min(1,r/w);b.style.aspectRatio="auto";b.style.height=Math.ceil(h*s)+"px";
+f.style.cssText="width:"+w+"px;height:"+h+"px;transform-origin:0 0;transform:scale("+s+");left:"+Math.max(0,(r-w)/2)+"px";}}
+new ResizeObserver(fit).observe(b);fit();});</script>"""
 
 
 def embed_block(slug):

@@ -42,6 +42,27 @@
         "ratio": {
           "type": "string",
           "description": "Width/height, for example \"4/3\" or \"16/9\"."
+        },
+        "fit": {
+          "type": "object",
+          "description": "Use instead of ratio when the site scrolls inside the frame: the size in pixels it needs. It is scaled to fit the page. phoneHeight is its height on a phone, where it isn't scaled.",
+          "required": [
+            "width",
+            "height",
+            "phoneHeight"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "phoneHeight": {
+              "type": "number"
+            }
+          }
         }
       }
     },

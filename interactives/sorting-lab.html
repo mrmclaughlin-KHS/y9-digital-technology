@@ -14,7 +14,6 @@
 <style>
 .lab{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;display:flex;flex-direction:column;gap:20px;max-width:1000px}
 .lab *{box-sizing:border-box}
-.lab-intro{display:flex;flex-direction:column;gap:6px}
 .lab-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .lab-btn{font:inherit;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
 .lab-btn:hover{background:var(--lb)}
@@ -70,7 +69,6 @@
 .counter{flex:1 1 220px;max-width:100%;border:2px solid var(--lb);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:6px}
 .counter small{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .counter b{font-family:ui-monospace,Consolas,monospace;font-size:3.6rem;color:var(--navy);line-height:1}
-.lab-help{font-size:.9rem}
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (max-width:900px){.slots{gap:6px}.slot{width:64px;padding:2px}.slot-label{letter-spacing:.03em}}
 @media (max-width:700px){.foot{width:120px}.scale-area{min-height:380px}.pan{width:100px}.pan .slot{width:92px;height:100px}}
@@ -78,10 +76,7 @@
 </style>
 
 <div class="lab" id="sorting-lab">
-  <div class="lab-intro">
-    <p>Sort the weights from lightest (left) to heaviest (right). You can only find out which is heavier by putting two on the scale.</p>
-    <p class="lab-help">Drag a weight to move it. On a touch screen, drag with your finger. Or tap a weight, then tap where it should go. With a keyboard, press Enter on a weight, then Enter on a space.</p>
-  </div>
+  <p class="sr">With a keyboard, press Enter on a weight, then Enter on a space.</p>
 
   <div class="lab-bar">
     <button class="lab-btn" type="button" data-act="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Reveal all</button>

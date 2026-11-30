@@ -18,14 +18,15 @@ Updated 30 Nov 2026.
 ### For the teacher to review
 - [ ] The Lesson 7–10 drafts.
 - [ ] Lesson 9's title, "Image size and storage" (proposed by Claude).
-- [ ] The exit passes for Lessons 5–6 (written by Claude).
+- [ ] The exit pass for Lesson 6 (written by Claude).
 
 ### Questions
 - [x] **Lesson 2:** the teacher tests only one or two algorithms, and the We do onward builds on those (teacher, 30 Nov).
 - [x] **Lesson 3:** the Sorting Lab's own text no longer starts with "Challenge:" (30 Nov).
 - [x] **Exit pass hand-in:** every lesson now shows "Hand in: your workbook." (teacher, 30 Nov). This replaced Lesson 2's "your first algorithm and your perfected algorithm", which are both in the workbook.
 - [ ] **Lesson 6:** does the Cisco Binary Game open on a school Chromebook without a login?
-- [ ] **Lessons 5–6:** do students need physical binary cards? (A printable would have to go in the workbook.)
+- [x] **Lessons 5–6:** no physical binary cards (teacher, 1 Dec).
+- [x] **Lesson 5:** the plan's "how does an extra bit change the range?" is covered by the workbook's "More bits" questions and exit question 2, with no extra We do step (teacher, 1 Dec).
 - [ ] **Lessons 11–12:** neither has a Do now yet. Should they retrieve from the previous lesson, as the others do?
 
 ### Later
@@ -42,7 +43,7 @@ Updated 30 Nov 2026.
 | 2 | Exact instructions | 🧑‍🏫 Final review done | 2 pages |
 | 3 | Bubble sort | 🧑‍🏫 Final review done | 1 page |
 | 4 | Comparing algorithms | 🧑‍🏫 Final review done | 1 page |
-| 5 | Binary place value | 🧑‍🏫 Flow agreed (some ✏️) | 1 page |
+| 5 | Binary place value | 🧑‍🏫 Final review done | 1 page |
 | 6 | Binary conversion | 🧑‍🏫 Flow agreed (exit pass ✏️) | 1 page |
 | 7 | Encoding text | ✏️ Partly drafted | none yet |
 | 8 | Representing images | ✏️ Drafted | 2 pages |
@@ -138,7 +139,7 @@ Updated 30 Nov 2026.
 - The demo's "The same steps repeat" box was removed (teacher, 30 Nov), replacing the 23 Nov decision to keep it. Students work out the pattern as they step through, and put it in their own words in exit question 2.
 - Comparison counts are recorded in Lesson 4, so there is no count table here (teacher, 30 Nov).
 - The weights' colours are an accepted exception to the brand colours (teacher, 30 Nov).
-- The demo now fits phones, and says "Show weights" instead of "Show masses". The Sorting Lab's own text no longer starts with "Challenge:".
+- The demo now fits phones, and says "Show weights" instead of "Show masses". The Sorting Lab has no instructions on screen (teacher, 1 Dec). Screen readers still get one line on using the keyboard.
 
 ---
 
@@ -183,16 +184,19 @@ With 10 weights, selection sort always takes 45 comparisons. Quicksort usually t
 ---
 
 ## Lesson 5: Binary place value
-**Status:** 🧑‍🏫 flow agreed, 26 Nov · some parts ✏️
+**Status:** 🧑‍🏫 final review done, 1 Dec
 
 This lesson is **binary → decimal only**. Decimal → binary starts in Lesson 6.
 
-- **Do now ✏️:** decimal place value.
-- **I do, We do (one box):** our **Binary cards** tool (3–8 cards, click to show or hide, binary and number shown, "biggest with these cards"). Worked example: 0 0 1 0 1 = 5.
+- **Learning box (1 Dec):** the intention, plus what a bit is and that each place is worth double the one on its right.
+- **Do now:** decimal place value, with a small space in the workbook.
+- **I do, We do (one box):** our **Binary cards** tool (3–8 cards, click to show or hide, binary and decimal shown). Worked example: 0 0 1 0 1 = 5.
 - **You do:** the workbook page. 12 binary numbers to turn into decimal (3–31), then "More bits".
 - **Challenge:** Binary Boxing.
-- **Exit pass ✏️:** 11001 = 25; why one more bit stores bigger numbers.
+- **Exit pass:** 11001 = 25; why one more bit stores bigger numbers.
 - **Workbook:** 1 page.
+
+**Decisions (teacher, 1 Dec):** no physical binary cards. Binary Boxing stays inside the page, scaled so it doesn't scroll. The page's You do doesn't mention the "More bits" questions.
 
 ---
 
@@ -342,6 +346,8 @@ Deliberate changes. Update the plan wording after the pilot.
 - Techquity's single image-size intention was split between Lessons 9 and 10.
 
 **Sources:** Techquity material is paraphrased, never copied, and credited on the page. Lessons 3, 4, 6 and 9 no longer use Techquity, because their tools are our own.
+
+**Page layout (teacher, 1 Dec):** lesson boxes fill the page width, text lines keep their length, and outside games and videos are capped and centred.
 
 **Workbook:** one A4 PDF for the unit (`cs-workbook.pdf`, made by `tools/make_workbook.py`), 16 pages as of 27 Nov.
 - Order: the cover, the lesson pages in lesson order, then Notes pages.
