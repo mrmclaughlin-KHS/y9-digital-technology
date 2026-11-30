@@ -18,7 +18,6 @@ Updated 30 Nov 2026.
 ### For the teacher to review
 - [ ] The Lesson 7–10 drafts.
 - [ ] Lesson 9's title, "Image size and storage" (proposed by Claude).
-- [ ] The exit pass for Lesson 6 (written by Claude).
 
 ### Questions
 - [x] **Lesson 2:** the teacher tests only one or two algorithms, and the We do onward builds on those (teacher, 30 Nov).
@@ -44,7 +43,7 @@ Updated 30 Nov 2026.
 | 3 | Bubble sort | 🧑‍🏫 Final review done | 1 page |
 | 4 | Comparing algorithms | 🧑‍🏫 Final review done | 1 page |
 | 5 | Binary place value | 🧑‍🏫 Final review done | 1 page |
-| 6 | Binary conversion | 🧑‍🏫 Flow agreed (exit pass ✏️) | 1 page |
+| 6 | Binary conversion | 🧑‍🏫 Final review done | 1 page |
 | 7 | Encoding text | ✏️ Partly drafted | none yet |
 | 8 | Representing images | ✏️ Drafted | 2 pages |
 | 9 | Image size and storage | ✏️ Drafted | 1 page |
@@ -201,27 +200,29 @@ This lesson is **binary → decimal only**. Decimal → binary starts in Lesson 
 ---
 
 ## Lesson 6: Binary conversion
-**Status:** 🧑‍🏫 flow agreed, 26 Nov · exit pass ✏️
+**Status:** 🧑‍🏫 final review done, 1 Dec
 
-**Intention:** convert decimal numbers into binary, and check by converting back.
+**Intention:** convert decimal numbers into binary, and check by converting back. The learning box also says that 8 bits make a byte, which can store 0 to 255.
 
-- **Do now:** binary → decimal recap (01011 = 11).
-- **I do, We do (one box):** our **Decimal to binary demo**, plus the byte note (8 bits = a byte, 0–255). The demo:
+- **Do now:** none. It was redundant for this lesson (teacher, 1 Dec).
+- **I do, We do (one box):** our **Decimal to binary demo**. The demo:
   - has 8 places (0–255): type a number or pick a random one
   - steps through "does it fit? write 1 and take it away / write 0"
   - checks by adding the place values marked 1.
 - **You do:** the Cisco Binary Game, embedded.
 - **Challenge:** none.
-- **Exit pass ✏️:** a written binary test of 8 questions. Answers:
+- **Binary test (the exit pass, retitled by the teacher 1 Dec):** 8 questions. Students can use a calculator. Answers:
   1. 00001001
   2. 10010110
   3. 51
   4. 197
-  5. 63
+  5. 7
   6. 255
   7. 300 is more than 255, so it can't be stored in 8 bits (use more bits)
   8. bigger numbers need more place values.
-- **Workbook (1 page):** the Do now answers and the binary test.
+- **Workbook (1 page):** the binary test.
+
+**Decisions (teacher, 1 Dec):** "The same steps repeat" stays in the demo, as it is the only written method. No Challenge. The plan's "revisit without the model" is covered by test questions 3 and 4.
 
 **Checks:** all Lesson 5–6 workbook answers were checked by code. The demo was tested on 36 numbers, including 0, 128 and 255.
 

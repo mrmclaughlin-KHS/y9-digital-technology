@@ -281,8 +281,11 @@
           "description": "true if this lesson has pages in the unit workbook (worksheets/<unit>-lesson-NN.html)."
         },
         "doNow": {
-          "description": "The starter: either retrieval questions with answers, or a task.",
+          "description": "The starter: either retrieval questions with answers, or a task. Use false for no Do now.",
           "anyOf": [
+            {
+              "const": false
+            },
             {
               "type": "array",
               "items": {
@@ -352,6 +355,14 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "title": {
+              "type": "string",
+              "description": "Optional. A heading to use instead of \"Exit pass\"."
+            },
+            "text": {
+              "type": "string",
+              "description": "Optional. One instruction above the questions."
+            },
             "questions": {
               "type": "array",
               "items": {

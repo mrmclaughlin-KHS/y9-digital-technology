@@ -28,7 +28,7 @@ This repository builds the Kaiapoi High School (KHS) Year 9 Digital Technology *
 Each lesson is one file, `lessons/<unit>/lesson-NN.json`, holding its title, plan code and content. The number in the file name sets the lesson order (no gaps). `site.json` holds only unit details and the interactives list.
 
 Every lesson follows the same structure. Don't change it without asking.
-1. **Do now:** either retrieval questions with a "Show answers" toggle, or a short task.
+1. **Do now:** either retrieval questions with a "Show answers" toggle, or a short task. Use `"doNow": false` only where the teacher has asked for no Do now (Computer Science Lesson 6).
 2. **I do · Watch**, **We do · Try together** and **You do · Your turn**. I do and We do can be combined into one box (`iWeDo`). Several rounds of all three are allowed.
 3. **Challenge:** an optional extra in a dashed box. Call it "Challenge", never "Stretch". Use `"stretch": false` for no Challenge.
 4. **Exit pass:** short questions.

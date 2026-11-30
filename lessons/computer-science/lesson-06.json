@@ -3,45 +3,38 @@
   "code": "CS3",
   "_source": "Lesson 6 drafted 26 Nov from the plan (CS3): revisit without the cards, written method, check by converting back, bits and stored data (byte 0-255), binary quiz with explanation and correction. You do is workbook box A (teacher). Quiz tool not yet chosen. Do now, examples, Challenge and exit pass by Claude (check). 26 Nov: You do links the Cisco Binary Game (teacher: 'link to the binary game'); exit pass is a written binary test in workbook box B (teacher). Answers: 00001001, 10010110, 51, 197, 63, 255, 300 is more than 255 so it can't be stored (use more bits). Binary game embedded from learningcontent.cisco.com (as Techquity does). 26 Nov rework (teacher): Decimal to binary demo (ours) in a combined I do, We do; You do = Cisco Binary Game embedded; no Challenge; workbook holds only the Do now answers and the exit pass (binary test).",
   "intention": "convert decimal numbers into binary, and check by converting back.",
-  "doNow": [
-    {
-      "q": "Without the cards, what decimal number does 01011 show?",
-      "a": "11 (8 + 2 + 1)."
-    },
-    {
-      "q": "What decimal number does 10011 show?",
-      "a": "19 (16 + 2 + 1)."
-    },
-    {
-      "q": "What is the biggest number you can make with 4 bits?",
-      "a": "15 (8 + 4 + 2 + 1)."
-    }
-  ],
+  "explanation": "Computers store everything as bits. 8 bits make a byte, which can store any number from 0 to 255.",
+  "doNow": false,
   "cycles": [
     {
       "iWeDo": {
         "text": "Watch your teacher convert decimal numbers into binary, then convert some together.",
-        "embed": "decimal-to-binary",
-        "note": "Computers store everything as bits. 8 bits make a byte, which can store any number from 0 to 255."
+        "embed": "decimal-to-binary"
       },
       "youDo": {
         "text": "Play the Cisco Binary Game.",
         "frame": {
           "url": "https://learningcontent.cisco.com/games/binary/index.html",
           "title": "Cisco Binary Game",
-          "ratio": "4/3"
+          "fit": {
+            "width": 802,
+            "height": 601,
+            "phoneHeight": 480
+          }
         }
       },
       "stretch": false
     }
   ],
   "exitPass": {
+    "title": "Binary test",
+    "text": "You can use a calculator.",
     "questions": [
       "Write 9 in 8-bit binary.",
       "Write 150 in 8-bit binary.",
       "What decimal number does 00110011 show?",
       "What decimal number does 11000101 show?",
-      "What is the biggest number you can store with 6 bits?",
+      "What is the biggest number you can store with 3 bits?",
       "What is the biggest number you can store with 8 bits?",
       "A game stores each score in 8 bits. A player scores 300. What goes wrong, and how could it be fixed?",
       "Why does a computer need more bits to store bigger numbers?"

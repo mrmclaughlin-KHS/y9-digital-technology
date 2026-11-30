@@ -213,7 +213,8 @@ pre.code .cl{padding:0 16px;white-space:pre;color:#000}
 
 /* Lesson boxes fill the page, but lines of text stay a comfortable length to read */
 .phase .steps{max-width:var(--measure)}
-.phase .answers,.bookend>.note{max-width:none}
+.phase .answers,.phase .note{max-width:none}
+.phase .note{padding-right:max(12px,calc(100% - var(--measure)))}
 /* Outside games and videos stop here and sit in the centre, so they aren't too tall for a Chromebook screen */
 .xframe-box{max-width:806px;align-self:center}
 .xframe-box[data-w]{max-width:766px}

@@ -84,7 +84,8 @@ When editing:
 - **`code`** is the programme plan code, such as CS4. It's for planning only and never appears on the site.
 - **`intention`** finishes the sentence "We are learning to…".
 - **`explanation`** (optional) is a short explanation of the key idea, shown in the same box under the intention.
-- **`doNow`** is either a task, written as above, or a list of retrieval questions: `[{"q": "Question?", "a": "Answer."}]`.
+- **`doNow`** is either a task, written as above, or a list of retrieval questions: `[{"q": "Question?", "a": "Answer."}]`. Use `"doNow": false` for no Do now.
+- **`exitPass`** can also have a `title` (instead of "Exit pass") and a `text` (one instruction above the questions).
 - **`iWeDo`** replaces `iDo` and `weDo` with one combined box.
 - **`stretch`** appears on the page as **Challenge**. Use `"stretch": false` for no Challenge.
 - **Inside a box** you can use:

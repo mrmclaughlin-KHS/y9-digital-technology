@@ -72,11 +72,9 @@ def learning_intention(l):
     wb = l.get("_wb")   # set in build(): the unit workbook file
     btn = (f'<a class="btn ws-btn" href="../worksheets/{e(wb)}" target="_blank" rel="noopener">'
            f'<small>Download (PDF, A4)</small>Unit workbook</a>') if wb else ""
-    if not l.get("explanation"):
-        return f'<p class="intention"><strong>We are learning to:</strong> {text}</p>{btn}'
     # An optional short explanation of the lesson's key idea, inside the same box.
-    return (f'<div class="intention"><p><strong>We are learning to:</strong> {text}</p>'
-            f'<p class="explanation">{e(l["explanation"])}</p></div>{btn}')
+    more = f'<p class="explanation">{e(l["explanation"])}</p>' if l.get("explanation") else ""
+    return f'<div class="intention"><p><strong>We are learning to:</strong> {text}</p>{more}</div>{btn}'
 
 
 def tool_links(tools):
@@ -275,7 +273,7 @@ def cycle_phase(key, content, n_cycle, extra=""):
 
 def lesson_sections(l):
     cycles = l.get("cycles") or [{}]
-    out = [do_now(l)]
+    out = [] if l.get("doNow") is False else [do_now(l)]     # "doNow": false means no Do now
     for c_i, c in enumerate(cycles, 1):
         if len(cycles) > 1:
             out.append(f'<p class="cycle-label">Part {c_i} of {len(cycles)}</p>')
@@ -292,12 +290,14 @@ def lesson_sections(l):
     ep = l.get("exitPass") or {}
     qs = "".join(f"<li>{e(q)}</li>" for q in ep.get("questions", [])) or \
          "".join(f'<li>{PH(f"Exit question {k} to be added.")}</li>' for k in (1, 2))
+    intro = f'<p class="lead">{e(ep["text"])}</p>' if ep.get("text") else ""
     hand_in = f'<p class="note"><strong>Hand in:</strong> {e(ep["handIn"])}</p>' if ep.get("handIn") else ""
     link = (f'<a class="btn" href="{e(ep["link"])}" target="_blank" rel="noopener">Hand in your exit pass</a>' if ep.get("link")
             else ("" if ep.get("handIn") else f'<p class="small-note">{PH("Hand-in link goes here, if used.")}</p>'))
     out.append(f"""
 <section class="phase bookend" aria-labelledby="exit-pass">
-  <div class="phase-head"><h2 id="exit-pass">Exit pass</h2><span class="sub">Before you go</span></div>
+  <div class="phase-head"><h2 id="exit-pass">{e(ep.get("title") or "Exit pass")}</h2><span class="sub">Before you go</span></div>
+  {intro}
   <ol class="qs">{qs}</ol>
   {hand_in}{link}
 </section>""")
