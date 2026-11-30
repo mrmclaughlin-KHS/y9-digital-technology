@@ -34,6 +34,11 @@
 .d-slot.out{opacity:.35}
 .d-weight.dim{opacity:.35}
 .d-slot.done{background:var(--lb);border-color:var(--navy);border-style:solid}
+.narrow .d-weight .val{font-size:.85rem}
+.narrow .d-weight{border-radius:6px 6px 2px 2px}
+/* On phones the Lighter and Heavier tags are arrows: lighter goes left, heavier goes right. */
+.narrow .d-weight.tag-lighter::before{content:"◀";bottom:-17px;background:none;padding:0}
+.narrow .d-weight.tag-heavier::before{content:"▶";bottom:-17px;background:none;padding:0}
 .rail{height:8px;background:var(--lb)}
 .commentary{background:#fff;border:2px solid var(--navy);border-left-width:8px;padding:8px 14px;font-weight:600;min-height:3.2em;max-width:none}
 
@@ -41,10 +46,6 @@
 .d-stat{flex:1 1 120px;border:2px solid var(--lb);background:#fff;padding:6px 12px;display:flex;flex-direction:column;gap:2px}
 .d-stat small{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .d-stat b{font-family:ui-monospace,Consolas,monospace;font-size:1.4rem;color:var(--navy);line-height:1.1}
-.pattern{border:2px solid var(--lb);background:#fff;padding:10px 14px;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
-.pattern ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:2px}
-.pattern li.now{font-weight:700;color:var(--navy)}
-.pattern li.now::marker{color:var(--navy)}
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.d-weight,.d-slot{transition:none}}
 </style>
@@ -59,7 +60,7 @@
       <select id="demo-speed" data-ref="speed"><option value="2200">Slow</option><option value="1300" selected>Medium</option><option value="600">Fast</option></select>
     </label>
     <button class="d-btn" type="button" data-act="restart">↺ Restart</button>
-    <label class="d-check"><input type="checkbox" data-ref="showVals"> Show masses</label>
+    <label class="d-check"><input type="checkbox" data-ref="showVals"> Show weights</label>
   </div>
 
 
@@ -75,15 +76,6 @@
     <div class="d-stat"><small>Step</small><b data-ref="step">0</b></div>
   </div>
 
-  <div class="pattern" aria-label="The repeating pattern">
-    <strong>The same steps repeat:</strong>
-    <ol data-ref="pattern">
-      <li>Pick the first weight in the group. This is the chosen weight.</li>
-      <li>Compare each other weight in the group with the chosen weight.</li>
-      <li>Put lighter weights to its left and heavier weights to its right. The chosen weight is now in its place.</li>
-      <li>Do the same with each side, until every group has one weight.</li>
-    </ol>
-  </div>
 </div>
 
 <script>
@@ -94,7 +86,7 @@
   var COLORS = ["#c2384f", "#b86a00", "#1f8a5b", "#1f6fb2", "#6b46c1", "#a3307e", "#c4561c", "#127a72"];
   // The fixed set used in class, so Lesson 3 and Lesson 4 can compare sorts on the same weights.
   var LESSON_SET = [42, 17, 88, 5, 63, 29];
-  var SLOT_W = 76;
+  var SLOT_MAX = 76, SLOT_W = SLOT_MAX;   // slots shrink to fit narrow screens (see layout)
 
   var weights = {}, currentVals = [], frames = [], idx = 0, timer = null;
 
@@ -117,7 +109,7 @@
     var out = [], order = ids.slice(), n = order.length, comps = 0, done = [];
     var L = function (id) { return weights[id].letter; };
     var push = function (f) {
-      out.push(Object.assign({ order: order.slice(), done: done.slice(), comps: comps, pair: [], pivot: null, tags: {}, lift: false, active: null, pattern: -1 }, f));
+      out.push(Object.assign({ order: order.slice(), done: done.slice(), comps: comps, pair: [], pivot: null, tags: {}, lift: false, active: null }, f));
     };
     push({ msg: "Press Next step to start. Quicksort splits the weights into lighter and heavier groups." });
     var stack = [[0, n - 1]];
@@ -126,38 +118,38 @@
       if (lo > hi) continue;
       if (lo === hi) {
         done.push(order[lo]);
-        push({ active: [lo, hi], pattern: 3, msg: "This group has only " + L(order[lo]) + ", so it is already in its place." });
+        push({ active: [lo, hi], msg: "This group has only " + L(order[lo]) + ", so it is already in its place." });
         continue;
       }
       var piv = order[lo], tags = {};
-      push({ active: [lo, hi], pivot: piv, pattern: 0,
+      push({ active: [lo, hi], pivot: piv,
              msg: "Pick the first weight in this group, " + L(piv) + ". This is the chosen weight." });
       var lighter = [], heavier = [];
       for (var j = lo + 1; j <= hi; j++) {
         var w = order[j]; comps++;
-        push({ active: [lo, hi], pivot: piv, pair: [piv, w], lift: true, tags: Object.assign({}, tags), pattern: 1,
+        push({ active: [lo, hi], pivot: piv, pair: [piv, w], lift: true, tags: Object.assign({}, tags),
                msg: "Compare " + L(w) + " with " + L(piv) + "." });
         if (val[w] < val[piv]) { lighter.push(w); tags[w] = "lighter"; }
         else { heavier.push(w); tags[w] = "heavier"; }
-        push({ active: [lo, hi], pivot: piv, pair: [piv, w], lift: true, tags: Object.assign({}, tags), pattern: 1,
+        push({ active: [lo, hi], pivot: piv, pair: [piv, w], lift: true, tags: Object.assign({}, tags),
                msg: L(w) + " is " + (tags[w] === "lighter" ? "lighter" : "heavier") + " than " + L(piv) + "." });
       }
       var seg = lighter.concat([piv], heavier);
       for (var k = 0; k < seg.length; k++) order[lo + k] = seg[k];
       var p = lo + lighter.length;
       done.push(piv);
-      push({ active: [lo, hi], pivot: piv, tags: Object.assign({}, tags), pattern: 2,
+      push({ active: [lo, hi], pivot: piv, tags: Object.assign({}, tags),
              msg: "Lighter weights go to the left of " + L(piv) + " and heavier weights to the right. " + L(piv) + " is now in its place." });
       stack.push([p + 1, hi]);   // heavier side waits
       stack.push([lo, p - 1]);   // lighter side goes next
     }
-    push({ pattern: -1, finished: true,
+    push({ finished: true,
            msg: "Sorted, lightest to heaviest, in " + comps + " comparisons." });
     return out;
   }
 
   // ---------- view ----------
-  var els = {}, slotEls = [];
+  var els = {}, slotEls = [], labelEls = [];
   function setup(newValues) {
     stop();
     var vals = newValues || currentVals;
@@ -171,16 +163,13 @@
     frames = quickFrames(ids, valMap);
     idx = 0;
     // build track
-    var track = $("track"); track.innerHTML = ""; els = {}; slotEls = [];
-    track.style.width = (ids.length * SLOT_W) + "px";
+    var track = $("track"); track.innerHTML = ""; els = {}; slotEls = []; labelEls = [];
     for (var s = 0; s < ids.length; s++) {
       var sl = document.createElement("div"); sl.className = "d-slot";
-      sl.style.left = (s * SLOT_W + (SLOT_W - 66) / 2) + "px";
       track.appendChild(sl); slotEls.push(sl);
       var lb = document.createElement("span"); lb.className = "d-label";
-      lb.style.left = sl.style.left;
       lb.textContent = s === 0 ? "Lightest" : s === ids.length - 1 ? "Heaviest" : "";
-      track.appendChild(lb);
+      track.appendChild(lb); labelEls.push(lb);
     }
     ids.forEach(function (id) {
       var w = weights[id], d = document.createElement("div");
@@ -188,6 +177,26 @@
       d.innerHTML = '<span class="letter">' + w.letter + '</span><span class="val"></span>';
       track.appendChild(d); els[id] = d;
     });
+    layout();
+  }
+
+  // Fit every slot into the space there is: full size on laptops, narrower on phones.
+  function layout() {
+    var track = $("track"), st = track.parentNode, cs = getComputedStyle(st), n = slotEls.length;
+    var room = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    SLOT_W = room > 0 ? Math.min(SLOT_MAX, Math.floor(room / n)) : SLOT_MAX;
+    var slotW = Math.round(SLOT_W * 66 / SLOT_MAX);
+    track.style.width = (n * SLOT_W) + "px";
+    track.classList.toggle("narrow", SLOT_W < 60);
+    slotEls.forEach(function (sl, i) {
+      sl.style.width = slotW + "px";
+      sl.style.left = (i * SLOT_W + (SLOT_W - slotW) / 2) + "px";
+    });
+    labelEls.forEach(function (lb, i) {
+      var left = i * SLOT_W + (SLOT_W - 66) / 2;   // keep the end labels inside the track
+      lb.style.left = Math.max(0, Math.min(n * SLOT_W - 66, left)) + "px";
+    });
+    Object.keys(els).forEach(function (id) { els[id].style.width = Math.round(SLOT_W * 56 / SLOT_MAX) + "px"; });
     show();
   }
 
@@ -195,7 +204,7 @@
     var f = frames[idx], showVals = $("showVals").checked;
     f.order.forEach(function (id, pos) {
       var d = els[id];
-      d.style.left = (pos * SLOT_W + (SLOT_W - 56) / 2) + "px";
+      d.style.left = (pos * SLOT_W + (SLOT_W - Math.round(SLOT_W * 56 / SLOT_MAX)) / 2) + "px";
       d.classList.toggle("lift", f.lift && f.pair.indexOf(id) >= 0);
       d.classList.toggle("minw", f.pivot === id);
       d.classList.toggle("tag-lighter", f.tags[id] === "lighter");
@@ -211,7 +220,6 @@
     $("commentary").textContent = f.msg;
     $("comps").textContent = f.comps;
     $("step").textContent = idx + " / " + (frames.length - 1);
-    root.querySelectorAll('[data-ref="pattern"] li').forEach(function (li, i) { li.classList.toggle("now", i === f.pattern); });
     root.querySelector('[data-act="back"]').disabled = idx === 0;
     root.querySelector('[data-act="next"]').disabled = idx >= frames.length - 1;
     if (idx >= frames.length - 1) stop();
@@ -252,5 +260,10 @@
   });
 
   setup(makeValues("lesson"));
+  var lastRoom = 0;
+  new ResizeObserver(function (entries) {
+    var w = Math.round(entries[0].contentRect.width);
+    if (w !== lastRoom) { lastRoom = w; layout(); }
+  }).observe($("track").parentNode);
 })();
 </script>

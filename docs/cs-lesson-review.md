@@ -18,7 +18,7 @@ Updated 30 Nov 2026.
 ### For the teacher to review
 - [ ] The Lesson 7–10 drafts.
 - [ ] Lesson 9's title, "Image size and storage" (proposed by Claude).
-- [ ] The exit passes for Lessons 4–6 (written by Claude).
+- [ ] The exit passes for Lessons 5–6 (written by Claude).
 
 ### Questions
 - [x] **Lesson 2:** the teacher tests only one or two algorithms, and the We do onward builds on those (teacher, 30 Nov).
@@ -41,7 +41,7 @@ Updated 30 Nov 2026.
 | 1 | Decomposing problems | 🧑‍🏫 Final review done | 2 pages |
 | 2 | Exact instructions | 🧑‍🏫 Final review done | 2 pages |
 | 3 | Bubble sort | 🧑‍🏫 Final review done | 1 page |
-| 4 | Comparing algorithms | 🧑‍🏫 Reviewed (exit pass ✏️) | 1 page |
+| 4 | Comparing algorithms | 🧑‍🏫 Final review done | 1 page |
 | 5 | Binary place value | 🧑‍🏫 Flow agreed (some ✏️) | 1 page |
 | 6 | Binary conversion | 🧑‍🏫 Flow agreed (exit pass ✏️) | 1 page |
 | 7 | Encoding text | ✏️ Partly drafted | none yet |
@@ -143,17 +143,17 @@ Updated 30 Nov 2026.
 ---
 
 ## Lesson 4: Comparing algorithms
-**Status:** 🧑‍🏫 reviewed · exit pass ✏️
+**Status:** 🧑‍🏫 final review done, 30 Nov
 
-- **Do now (teacher):** bubble sort recap, with a link back to Lesson 3.
+- **Learning box:** the intention, plus why needing fewer comparisons is useful.
+- **Do now (teacher, 30 Nov):** practise bubble sort, with links to the Bubble sort demo and the Sorting lab. Nothing to write.
 - **I do:** our **Selection sort demo**.
 - **We do:** our **Quicksort demo** (the first weight of each group is the chosen weight). Count the comparisons.
-- **You do:** our **Sorting Lab**. Sort each way, write the comparisons, try more weights.
+- **You do:** our **Sorting Lab**. Sort 4 weights each way, write the comparisons, then try 6 and 8 (10 and up are filled in).
 - **Challenge:** a fair test on paper (the Sorting Lab can't start in order). "Write 5 numbers that are already in order. Use quicksort on them and count the comparisons. Is it still faster? Why?" Answer: 10 comparisons, the same as selection sort.
-- **Exit pass ✏️:** what happened to comparisons with more weights (complexity, in counts); is quicksort always faster (fair test).
+- **Exit pass ✏️:** what happened to comparisons with more weights (complexity, in counts); is quicksort always faster than the other algorithms.
 - **Workbook (1 page):**
-  - Do now: 5 numbered lines.
-  - Count the comparisons: a row each for bubble, selection and quicksort, with columns for 4, 6, 8 and 10 weights. The bubble sort row is pre-filled with the most it can take (6, 15, 28, 45), to save time.
+  - Count the comparisons: a row each for bubble, selection and quicksort, with columns for 4, 6, 8, 10, 20, 50 and 100 weights (teacher, 30 Nov). Students fill in selection sort and quicksort for 4, 6 and 8. Pre-filled: bubble sort, the most it can take (6, 15, 28, 45, 190, 1,225, 4,950); selection sort (45, 190, 1,225, 4,950); quicksort's average on jumbled lists (24, 71, 259, 648).
   - Exit pass.
 
 **Decisions**
@@ -162,6 +162,7 @@ Updated 30 Nov 2026.
   - Quicksort is watched in the We do (the plan calls it an extension to observe), and tried in the You do and Challenge.
 - Complexity is taught as how much more work (comparisons) a sort takes as the list grows. No formal notation (plan: "use counts rather than formal complexity notation").
 - Extra memory isn't mentioned on the page; students find it themselves (teacher).
+- "The same steps repeat" was removed from both demos (teacher, 30 Nov). They now fit phones and say "Show weights".
 - Each section is one or two sentences, and the demos are compact. Collapsible "open demo here" buttons are on hold (teacher).
 
 **Counts for checking**
@@ -172,9 +173,12 @@ Updated 30 Nov 2026.
 | Selection sort | 15 | 2 |
 | Quicksort | 8 | |
 
-With 10 weights, selection sort always takes 45 comparisons. Quicksort usually takes about 20–25, but 45 on weights already in order.
+With 10 weights, selection sort always takes 45 comparisons. Quicksort usually takes about 20–30 (24 on average), but 45 on weights already in order.
 
-**Curriculum:** the plan's fair-test comparison is covered across Lessons 3–4: comparison counts in Lesson 3; more weights, new starting orders and "is one algorithm always faster?" in Lesson 4.
+**Curriculum**
+- "Compare algorithms for the same result" (CS1 and CS2): covered, all three sorts end in the same order.
+- The plan's CS2 row asks "is the comparison fair?" and "repeat with a different starting order": the Challenge covers this (teacher, 30 Nov). The Challenge is optional.
+- DMI-P3 (judging the quality of a test) relies on the same Challenge and on exit question 2.
 
 ---
 
