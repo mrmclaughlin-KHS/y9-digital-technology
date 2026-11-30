@@ -2,7 +2,8 @@
   "title": "Bubble sort",
   "code": "CS2",
   "_source": "Lesson 3 rebuilt with the teacher, Nov 2026. Do now from the teacher. Techquity links dropped. Teacher demonstrates with a physical scale; students use the site interactives. Rest of flow pending teacher review. 23 Nov: I do changed to a searching activity (why we sort); old I do and We do combined into We do. 23 Nov: Do now changed from moving one number to swapping two numbers (fewest possible 3 swaps; bubble sort needs 5).",
-  "intention": "trace bubble sort by comparing neighbours and swapping pairs that are in the wrong order.",
+  "intention": "sort data, to make it easier to search.",
+  "explanation": "This is useful because computers store huge amounts of data. Finding one thing is much faster when the data is in order.",
   "doNow": {
     "text": "Put these numbers in order, smallest to largest: 42, 17, 88, 5, 63.",
     "steps": [
@@ -17,7 +18,7 @@
         "embed": "search-race"
       },
       "weDo": {
-        "text": "Watch your teacher sort weights with a real scale. Then step through the bubble sort demo together. Say what happens at each step before it happens.",
+        "text": "Watch your teacher sort weights on a real scale. Then predict each step of the bubble sort demo.",
         "embed": "sorting-demo"
       },
       "youDo": {

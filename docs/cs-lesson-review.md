@@ -18,11 +18,11 @@ Updated 30 Nov 2026.
 ### For the teacher to review
 - [ ] The Lesson 7–10 drafts.
 - [ ] Lesson 9's title, "Image size and storage" (proposed by Claude).
-- [ ] The exit passes for Lessons 3–6 (written by Claude).
+- [ ] The exit passes for Lessons 4–6 (written by Claude).
 
 ### Questions
 - [x] **Lesson 2:** the teacher tests only one or two algorithms, and the We do onward builds on those (teacher, 30 Nov).
-- [ ] **Lesson 3:** the Sorting Lab's own text starts with "Challenge:". Could students confuse it with the lesson's Challenge box?
+- [x] **Lesson 3:** the Sorting Lab's own text no longer starts with "Challenge:" (30 Nov).
 - [x] **Exit pass hand-in:** every lesson now shows "Hand in: your workbook." (teacher, 30 Nov). This replaced Lesson 2's "your first algorithm and your perfected algorithm", which are both in the workbook.
 - [ ] **Lesson 6:** does the Cisco Binary Game open on a school Chromebook without a login?
 - [ ] **Lessons 5–6:** do students need physical binary cards? (A printable would have to go in the workbook.)
@@ -40,7 +40,7 @@ Updated 30 Nov 2026.
 |---|---|---|---|
 | 1 | Decomposing problems | 🧑‍🏫 Final review done | 2 pages |
 | 2 | Exact instructions | 🧑‍🏫 Final review done | 2 pages |
-| 3 | Bubble sort | 🧑‍🏫 Reviewed (exit pass ✏️) | 1 page |
+| 3 | Bubble sort | 🧑‍🏫 Final review done | 1 page |
 | 4 | Comparing algorithms | 🧑‍🏫 Reviewed (exit pass ✏️) | 1 page |
 | 5 | Binary place value | 🧑‍🏫 Flow agreed (some ✏️) | 1 page |
 | 6 | Binary conversion | 🧑‍🏫 Flow agreed (exit pass ✏️) | 1 page |
@@ -122,19 +122,23 @@ Updated 30 Nov 2026.
 ---
 
 ## Lesson 3: Bubble sort
-**Status:** 🧑‍🏫 reviewed · exit pass ✏️
+**Status:** 🧑‍🏫 final review done, 30 Nov
 
+- **Learning box (teacher, 30 Nov):** "sort data, to make it easier to search", plus why that is useful. It replaced "trace bubble sort by comparing neighbours and swapping pairs that are in the wrong order".
 - **Do now (teacher):** order 42, 17, 88, 5, 63 by swapping two numbers at a time, and count the swaps. The fewest possible is 3. Bubble sort needs 5, which leads into the Challenge and selection sort.
 - **I do:** our **Search race**. The same face-down numbers in a jumbled list and in a list in order; count the flips to find a target. List length 10–100. Teaches *why* we sort.
-- **We do:** the teacher sorts weights on a real scale, then the class steps through our **Bubble sort demo** (lesson set only, always stops early).
+- **We do:** the teacher sorts weights on a real scale, then the class predicts each step of our **Bubble sort demo** (lesson set only, always stops early).
 - **You do:** our **Sorting Lab**: lightest to heaviest, with Extra memory.
 - **Challenge (teacher):** think of a faster way to sort, and show the teacher or a classmate. Leads into quicksort.
 - **Exit pass ✏️:** why keep data in order (one example); the steps bubble sort repeats (names the pattern, for DT-K1 pattern recognition).
-- **Workbook (1 page):** My notes (lined) and the exit pass.
+- **Workbook (1 page):** My notes (lined) and the exit pass, with five numbered spaces for question 2.
 
 **Decisions**
 - All three tools are our own and embedded. Each also opens on its own page.
-- The demo's "same steps repeat" list stays as a support, even though it answers exit question 2 (teacher).
+- The demo's "The same steps repeat" box was removed (teacher, 30 Nov), replacing the 23 Nov decision to keep it. Students work out the pattern as they step through, and put it in their own words in exit question 2.
+- Comparison counts are recorded in Lesson 4, so there is no count table here (teacher, 30 Nov).
+- The weights' colours are an accepted exception to the brand colours (teacher, 30 Nov).
+- The demo now fits phones, and says "Show weights" instead of "Show masses". The Sorting Lab's own text no longer starts with "Challenge:".
 
 ---
 
