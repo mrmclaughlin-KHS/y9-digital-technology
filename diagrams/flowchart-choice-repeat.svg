@@ -1,0 +1,18 @@
+<svg viewBox="0 0 430 610" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<g fill="none" stroke="#202657" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="160" cy="36" rx="70" ry="30"/>
+<polygon points="160,106 265,172 160,238 55,172"/>
+<rect x="95" y="282" width="130" height="56"/>
+<rect x="290" y="282" width="130" height="56"/>
+<polygon points="160,394 265,460 160,526 55,460"/>
+<ellipse cx="160" cy="574" rx="70" ry="30"/>
+<path d="M160 66V104M153 94l7 10 7-10M160 238V280M153 270l7 10 7-10M160 338V392M153 382l7 10 7-10M160 526V542M153 533l7 10 7-10"/>
+<path d="M265 172H355V280M348 270l7 10 7-10M355 338V362H162M172 355l-10 7 10 7M55 460H18V172H53M43 165l10 7-10 7"/>
+</g>
+<g fill="#202657" font-size="20" font-weight="600" text-anchor="middle">
+<text x="160" y="43">Start</text><text x="160" y="168">Choice:</text><text x="160" y="194">yes or no?</text>
+<text x="160" y="317">Action</text><text x="355" y="317">Action</text>
+<text x="160" y="456">Check:</text><text x="160" y="482">yes or no?</text><text x="160" y="581">Stop</text>
+<text x="188" y="266">Yes</text><text x="310" y="160">No</text><text x="38" y="448">No</text><text x="200" y="534">Yes</text>
+</g>
+</svg>

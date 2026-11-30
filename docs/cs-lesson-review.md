@@ -21,7 +21,7 @@ Updated 30 Nov 2026.
 - [ ] The exit passes for Lessons 3–6 (written by Claude).
 
 ### Questions
-- [ ] **Lesson 2, You do:** should it say the teacher tests *some* algorithms, not every pair's?
+- [x] **Lesson 2:** the teacher tests only one or two algorithms, and the We do onward builds on those (teacher, 30 Nov).
 - [ ] **Lesson 3:** the Sorting Lab's own text starts with "Challenge:". Could students confuse it with the lesson's Challenge box?
 - [x] **Exit pass hand-in:** every lesson now shows "Hand in: your workbook." (teacher, 30 Nov). This replaced Lesson 2's "your first algorithm and your perfected algorithm", which are both in the workbook.
 - [ ] **Lesson 6:** does the Cisco Binary Game open on a school Chromebook without a login?
@@ -39,7 +39,7 @@ Updated 30 Nov 2026.
 | # | Lesson | Status | Workbook |
 |---|---|---|---|
 | 1 | Decomposing problems | 🧑‍🏫 Final review done | 2 pages |
-| 2 | Exact instructions | 🧑‍🏫 Reviewed | 2 pages |
+| 2 | Exact instructions | 🧑‍🏫 Final review done | 2 pages |
 | 3 | Bubble sort | 🧑‍🏫 Reviewed (exit pass ✏️) | 1 page |
 | 4 | Comparing algorithms | 🧑‍🏫 Reviewed (exit pass ✏️) | 1 page |
 | 5 | Binary place value | 🧑‍🏫 Flow agreed (some ✏️) | 1 page |
@@ -87,28 +87,36 @@ Updated 30 Nov 2026.
 ---
 
 ## Lesson 2: Exact instructions
-**Status:** 🧑‍🏫 reviewed (restructured with the teacher, 20 Nov)
+**Status:** 🧑‍🏫 final review done, 30 Nov
 
+- **Learning box:** the intention, plus "An algorithm is a set of precise steps. A computer follows them exactly."
 - **Do now:** pairs write an algorithm for the teacher to make a sandwich (5 minutes). This recaps Lesson 1.
-- **I do:** the teacher follows it literally. Students find the step that caused the problem.
-- **We do:** pairs rewrite it, then test it with each other. They:
-  - remove unneeded detail
-  - replace repeated steps with one step that repeats
+- **I do:** the teacher follows **one or two** of the class's algorithms literally. Students find the step that caused each problem, and write it down.
+- **We do:** pairs rewrite the sandwich algorithm using what they learned from the demonstration (not necessarily their own), and are encouraged to act it out. They:
+  - fix the steps, with one clear action per step
+  - leave out details that don't matter
+  - replace steps that are the same with one that repeats
   - add a choice if it helps.
-- **You do:** the teacher tests the perfected algorithm.
-- **Challenge:** turn the algorithm into a flowchart, with a diamond for the choice. (The toast game was removed.)
-- **Exit pass:** a reflection on how well the algorithm worked.
-- **Workbook:** 2 pages.
+- **You do:** watch the teacher test one or two of the perfected algorithms.
+- **Challenge:** turn the algorithm into a flowchart, with a diamond for the choice. A diagram shows a choice with two paths, then a check that loops back.
+- **Exit pass:** how well the algorithm worked; which change made the biggest difference, and why; what they would still improve.
+- **Workbook (2 pages):** our first algorithm · what went wrong? · our perfected algorithm, with "Problem we found when testing" and "How we fixed it" · Challenge · exit pass.
 
-**Decisions**
-- A real sandwich for the teacher demo, at the teacher's discretion. Students use paper props. Do an allergy check and follow school food rules. (This is a deviation from the plan; see below.)
-- Plain language: no IF or REPEAT keywords. "Algorithm" is kept (the teacher's word).
+**Decisions (teacher, 30 Nov)**
+- You do is watching only.
+- Removed: the paper props step (with its "no real food" reminder), and the exit question "Was it a good test? Did your teacher follow the steps exactly?"
+- Constraints are inherent in what the teacher provides. They may vary, so the page doesn't specify them.
+- The plan's "compare algorithms for the same result" is covered by Lesson 4, where students compare sorting algorithms.
 
-**Curriculum:** all five CS1 elements are covered.
+**Earlier decisions**
+- A real sandwich for the teacher demo, at the teacher's discretion. Do an allergy check and follow school food rules. (This is a deviation from the plan; see below.)
+- Plain language: no IF or REPEAT keywords. "Algorithm" is kept (the teacher's word). The toast game was removed.
+
+**Curriculum**
 - **DMI-K4:** the whole arc.
-- **DMI-P3:** exit question 3, "Was it a good test?"
+- **DMI-P3:** ⚠️ no longer clearly covered here, since the "Was it a good test?" question was removed. The plan's CS1 row lists it, but its coverage map relies on CS2 (Lessons 3–4), CS5–CS6 and PR2–PR4. Check it when reviewing Lesson 4.
 - **DT-K1:** decomposition, abstraction, pattern recognition and algorithms, with evaluation in the exit pass.
-- **DT-P2:** Lesson 1, plus users and key steps here.
+- **DT-P2:** Lesson 1, plus users, key steps and constraints here.
 - **DT-P5:** design, test, debug and refine. Flowcharts are here and in Lesson 1; trace tables are in Programming.
 
 ---

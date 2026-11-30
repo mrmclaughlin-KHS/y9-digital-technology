@@ -3,6 +3,7 @@
   "code": "CS1",
   "_source": "Restructured by the teacher 20 Nov into three steps: Do now: pairs write the algorithm (recaps Lesson 1). (1) teacher follows it poorly, students find what went wrong; (2) pairs rewrite and test with each other; (3) teacher tests the perfected algorithm. Based on Techquity CS Lesson 2; Toast challenge removed 20 Nov (teacher). Plain language for choice and repeat. Do now answers and exit questions written by Claude for review. Exit pass changed to a reflection on how well the algorithm worked (teacher, 20 Nov): covers DMI-P3 and DT-K1 evaluation.",
   "intention": "write precise instructions (an algorithm), then test and fix them.",
+  "explanation": "An algorithm is a set of precise steps. A computer follows them exactly.",
   "doNow": {
     "text": "With a partner, write an algorithm for your teacher to make a sandwich.",
     "steps": [
@@ -14,49 +15,46 @@
   "cycles": [
     {
       "iDo": {
-        "text": "Watch your teacher follow your algorithm.",
+        "text": "Watch your teacher follow one or two of the class's algorithms.",
         "steps": [
-          "Watch your teacher follow it exactly as written.",
-          "What went wrong? Find the step that caused it."
-        ],
-        "prompts": [
-          "An algorithm is a set of precise steps. A computer follows them exactly, just like your teacher did."
+          "Watch your teacher follow each one exactly as written.",
+          "What went wrong? Find the step that caused it.",
+          "Write its number and what went wrong."
         ]
       },
       "weDo": {
-        "text": "Rewrite your algorithm, then test it with each other.",
+        "text": "With a partner, rewrite the sandwich algorithm. Use what you learned from the demonstration.",
         "steps": [
           "Fix the steps that went wrong. Use one clear action per step.",
           "Leave out details that don't matter.",
-          "Are any steps the same? Replace them with one step that repeats.",
-          "Add a step that makes a choice, if it helps.",
-          "Test it: one person reads, the other follows exactly.",
-          "Fix anything that goes wrong, then test again."
+          "Replace steps that are the same with one step that repeats, such as \"keep spreading until the bread is covered\".",
+          "Add a step that makes a choice, if it helps, such as \"if the butter is hard, soften it first\"."
         ],
         "prompts": [
-          "A step can make a choice: if the butter is hard, soften it first.",
-          "A step can repeat: keep spreading until the bread is covered."
-        ],
-        "note": "Use paper props when you test with each other. No real food."
+          "Try acting it out with your partner. Do exactly what each step says."
+        ]
       },
       "youDo": {
-        "text": "Test your perfected algorithm on your teacher.",
+        "text": "Watch your teacher test one or two of the perfected algorithms.",
         "steps": [
-          "Give your algorithm to your teacher.",
-          "Watch them follow it exactly.",
+          "Watch your teacher follow each one exactly.",
           "Did the sandwich come out right? If not, find the step that caused it."
         ]
       },
       "stretch": {
-        "text": "Turn your algorithm into a flowchart. Use a diamond for the step that makes a choice."
+        "text": "Turn your algorithm into a flowchart. Use a diamond for the step that makes a choice.",
+        "diagram": {
+          "name": "flowchart-choice-repeat",
+          "alt": "A flowchart with two diamonds. Start leads to a choice: yes or no? Yes leads to one action and No leads to a different action. Both actions lead to a check: yes or no? Yes leads to stop. No loops back to the choice.",
+          "side": "right"
+        }
       }
     }
   ],
   "exitPass": {
     "questions": [
-      "How well did your algorithm work in the final test?",
+      "How well did the algorithm work in the final test?",
       "Which change made the biggest difference? Why?",
-      "Was it a good test? Did your teacher follow your steps exactly?",
       "What would you still improve?"
     ],
     "handIn": "your workbook."
