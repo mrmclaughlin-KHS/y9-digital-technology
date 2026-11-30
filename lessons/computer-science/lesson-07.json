@@ -33,5 +33,9 @@
         "embed": "binary-to-text"
       }
     }
-  ]
+  ],
+  "exitPass": {
+    "questions": [],
+    "handIn": "your workbook."
+  }
 }

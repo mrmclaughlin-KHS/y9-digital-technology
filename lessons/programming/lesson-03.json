@@ -56,7 +56,8 @@
     "questions": [
       "A user types 5 into x = input(\"Number? \"). What does print(x + x) output, and why?",
       "Is True text, a number or a Boolean?"
-    ]
+    ],
+    "handIn": "your workbook."
   },
   "credit": "Some Do now material prepared by a KHS teacher."
 }

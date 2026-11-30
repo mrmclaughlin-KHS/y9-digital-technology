@@ -175,6 +175,29 @@
         "video": {
           "$ref": "#/definitions/video"
         },
+        "diagram": {
+          "type": "object",
+          "required": [
+            "name",
+            "alt"
+          ],
+          "additionalProperties": false,
+          "description": "A picture from the diagrams folder, shown under the steps (or beside them, with \"side\": \"right\").",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The file name in diagrams/, without .svg."
+            },
+            "alt": {
+              "type": "string",
+              "description": "What the diagram shows, in words, for screen readers."
+            },
+            "side": {
+              "const": "right",
+              "description": "Optional. Puts the diagram to the right of the instruction and steps."
+            }
+          }
+        },
         "embed": {
           "type": "string",
           "description": "An interactive from this site, by its slug in site.json (for example \"colour-mixer\"). Add ?mode=... for options."
@@ -227,6 +250,10 @@
         "intention": {
           "type": "string",
           "description": "Learning intention. Finishes the sentence \"We are learning to ...\"."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "Optional. A short explanation of the lesson's key idea and why it is useful, shown under the learning intention."
         },
         "workbook": {
           "type": "boolean",

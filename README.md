@@ -83,6 +83,7 @@ When editing:
 - **`title`** is what students see. Leave it as `""` until it's decided.
 - **`code`** is the programme plan code, such as CS4. It's for planning only and never appears on the site.
 - **`intention`** finishes the sentence "We are learning to…".
+- **`explanation`** (optional) is a short explanation of the key idea, shown in the same box under the intention.
 - **`doNow`** is either a task, written as above, or a list of retrieval questions: `[{"q": "Question?", "a": "Answer."}]`.
 - **`iWeDo`** replaces `iDo` and `weDo` with one combined box.
 - **`stretch`** appears on the page as **Challenge**. Use `"stretch": false` for no Challenge.
@@ -91,6 +92,7 @@ When editing:
   - `steps`: a numbered list
   - `prompts`: lines with a blue rule beside them
   - `code`: a code example with line numbers
+  - `diagram`: a picture from `diagrams/`, with a description for screen readers
   - `video`: a YouTube video with jump-to sections
   - `embed`: one of this site's interactives
   - `frame`: an outside website shown in the page
@@ -147,6 +149,7 @@ The workbook appears in `worksheets/`. If a page is too tall for A4, it says whi
 - `lessons/`: one file per lesson, in a folder for each unit. `site.json`: the units and interactives.
 - `build.py`, `site.css`: the page layout and style.
 - `interactives/`: the interactive tools.
+- `diagrams/`: pictures used on lesson pages.
 - `worksheets/`: the workbook pages, plus `tools/make_workbook.py`, which assembles them.
 - `tools/check_content.py`: the content check. `tools/preview.py`: the live preview. `schemas/` holds the rules VS Code uses to check the lesson files.
 - `assets/`: logos for the web. `fonts/`: Montserrat and Gelasio (free fonts under the SIL Open Font License), used for the workbook PDFs.

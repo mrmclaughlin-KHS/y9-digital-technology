@@ -1,0 +1,11 @@
+<svg viewBox="5 0 160 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<g fill="none" stroke="#202657" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="85" cy="40" rx="70" ry="30"/>
+<rect x="15" y="120" width="140" height="60"/>
+<ellipse cx="85" cy="260" rx="70" ry="30"/>
+<path d="M85 70V118M78 108l7 10 7-10M85 180V228M78 218l7 10 7-10"/>
+</g>
+<g fill="#202657" font-size="17" font-weight="600" text-anchor="middle">
+<text x="85" y="46">Start</text><text x="85" y="156">Action</text><text x="85" y="266">Stop</text>
+</g>
+</svg>

@@ -1,7 +1,7 @@
 # Computer Science lessons: review list
 
 Where each Computer Science lesson is up to, what was decided with the teacher, and what's still open.
-Updated 27 Nov 2026.
+Updated 30 Nov 2026.
 
 **Key:** 🧑‍🏫 reviewed with the teacher · ✏️ written by Claude, teacher to check · ⬜ not written yet
 
@@ -23,7 +23,7 @@ Updated 27 Nov 2026.
 ### Questions
 - [ ] **Lesson 2, You do:** should it say the teacher tests *some* algorithms, not every pair's?
 - [ ] **Lesson 3:** the Sorting Lab's own text starts with "Challenge:". Could students confuse it with the lesson's Challenge box?
-- [ ] **Lesson 3:** should the exit pass be handed in, or is the workbook enough?
+- [x] **Exit pass hand-in:** every lesson now shows "Hand in: your workbook." (teacher, 30 Nov). This replaced Lesson 2's "your first algorithm and your perfected algorithm", which are both in the workbook.
 - [ ] **Lesson 6:** does the Cisco Binary Game open on a school Chromebook without a login?
 - [ ] **Lessons 5–6:** do students need physical binary cards? (A printable would have to go in the workbook.)
 - [ ] **Lessons 11–12:** neither has a Do now yet. Should they retrieve from the previous lesson, as the others do?
@@ -38,7 +38,7 @@ Updated 27 Nov 2026.
 
 | # | Lesson | Status | Workbook |
 |---|---|---|---|
-| 1 | Decomposing problems | 🧑‍🏫 Reviewed | 2 pages |
+| 1 | Decomposing problems | 🧑‍🏫 Final review done | 2 pages |
 | 2 | Exact instructions | 🧑‍🏫 Reviewed | 2 pages |
 | 3 | Bubble sort | 🧑‍🏫 Reviewed (exit pass ✏️) | 1 page |
 | 4 | Comparing algorithms | 🧑‍🏫 Reviewed (exit pass ✏️) | 1 page |
@@ -54,26 +54,34 @@ Updated 27 Nov 2026.
 ---
 
 ## Lesson 1: Decomposing problems
-**Status:** 🧑‍🏫 reviewed
+**Status:** 🧑‍🏫 final review done, 30 Nov
 
+- **Learning box:** the intention, plus a short explanation of decomposition and why it is useful.
 - **Do now:** the class entry routine. Come in quietly, find your seat, get a pencil or pen ready.
-- **I do:** break brushing your teeth into parts.
-- **We do:** pairs make a task map for a familiar task.
-- **You do:** draw a flowchart that counts from 1 to 5, then stops.
+- **I do:** break brushing your teeth into parts (steps, what each part achieves, two steps that must be in order).
+- **We do:** pairs draw a box for each job in a familiar task, join them, complete "___ must happen before ___ because ___", then swap and follow another pair's flowchart. A Start, Action, Stop diagram sits beside the steps.
+- **You do:** draw a flowchart that counts from 1 to 5, then stops. A diagram introduces the diamond as a yes or no check, with No looping back to the action.
 - **Challenge:** change the flowchart so it counts to 1000.
-- **Exit pass:** 🧑‍🏫 jobs from the task map, what they output, and why decomposition helps.
-- **Workbook (2 pages):** brushing your teeth · task map (with a "My task:" line) · precise instructions with a partner fix · counting flowchart, with the Challenge in the same space · exit pass.
+- **Exit pass:** two smaller jobs from the task flowchart; the output of one; which job needs that output, and why; how decomposition helps solve the problem.
+- **Workbook (2 pages):** brushing your teeth · task flowchart (with a "My task:" line) · counting flowchart with a hint and the Challenge · exit pass.
 
-**Decisions**
+**Decisions (teacher, 30 Nov)**
+- Removed: "Rewrite 'clean your teeth'", "Precise instructions for one job" (workbook), and the step-by-step instructions in You do and the Challenge.
+- "Flowchart" is used everywhere, never "task map".
+- Flowchart shapes: ovals for start and stop, rectangles for actions, a diamond for a check. No parallelograms.
+- "Output" is not explained on the page; it is understandable in context. I do keeps its "Watch" label.
+- The task flowchart box has more than one instruction, to match the site.
+
+**Earlier decisions**
 - Workbook rules set here: no learning intention strip, no phase labels, no keys, no tick boxes.
-- Agreed wording: "This part achieves", "what each job does", "Break the job down into actions", "Challenge".
+- Agreed wording: "This part achieves", "Challenge".
 
 **Curriculum**
 - DT-P2 (resolved 19 Nov) is covered across Lessons 1–2:
-  - outputs and key steps: task maps
-  - users: pairs follow each other's actions
+  - outputs and key steps: task flowcharts, and exit question 2
+  - users: pairs follow each other's flowcharts
   - purpose: what each part achieves
-  - inputs: jobs that need another job's output.
+  - inputs: jobs that need another job's output (exit question 3).
 - Constraints and context are met in the other units.
 
 ---

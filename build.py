@@ -72,7 +72,11 @@ def learning_intention(l):
     wb = l.get("_wb")   # set in build(): the unit workbook file
     btn = (f'<a class="btn ws-btn" href="../worksheets/{e(wb)}" target="_blank" rel="noopener">'
            f'<small>Download (PDF, A4)</small>Unit workbook</a>') if wb else ""
-    return f'<p class="intention"><strong>We are learning to:</strong> {text}</p>{btn}'
+    if not l.get("explanation"):
+        return f'<p class="intention"><strong>We are learning to:</strong> {text}</p>{btn}'
+    # An optional short explanation of the lesson's key idea, inside the same box.
+    return (f'<div class="intention"><p><strong>We are learning to:</strong> {text}</p>'
+            f'<p class="explanation">{e(l["explanation"])}</p></div>{btn}')
 
 
 def tool_links(tools):
@@ -191,6 +195,14 @@ def rich(content, placeholder, want_tool_slot):
         out.append(f'<p class="lead">{e(content["text"])}</p>')
     if content.get("steps"):
         out.append('<ol class="steps">' + "".join(f"<li>{e(s)}</li>" for s in content["steps"]) + "</ol>")
+    if content.get("diagram"):
+        d = content["diagram"]
+        svg = (SRC / "diagrams" / f"{d['name']}.svg").read_text(encoding="utf-8")
+        pic = f'<div class="diagram" role="img" aria-label="{e(d["alt"])}">{svg}</div>'
+        if d.get("side") == "right":     # beside the instruction and steps (underneath on phones)
+            out = [f'<div class="beside"><div class="beside-text">{"".join(out)}</div>{pic}</div>']
+        else:
+            out.append(pic)
     for pr in content.get("prompts", []):
         out.append(f'<p class="prompt">{e(pr)}</p>')
     for code in content.get("code", []):

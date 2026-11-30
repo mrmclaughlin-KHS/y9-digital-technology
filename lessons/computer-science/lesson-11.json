@@ -25,5 +25,9 @@
       }
     }
   ],
-  "credit": ""
+  "credit": "",
+  "exitPass": {
+    "questions": [],
+    "handIn": "your workbook."
+  }
 }

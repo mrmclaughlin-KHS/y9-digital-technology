@@ -14,6 +14,7 @@ never block it. Nothing is published: this is only on your computer.
 import functools
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -24,7 +25,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-WORK = Path(tempfile.gettempdir()) / "y9-site-preview"
+WORK = Path(tempfile.gettempdir()) / f"y9-site-preview-{PORT}"
 SKIP_DIRS = {"dist", "_site", "private", ".git", "__pycache__", ".claude", ".vscode"}
 
 current = None  # folder of the last good build
@@ -75,14 +76,30 @@ class Handler(SimpleHTTPRequestHandler):
         pass  # keep the output to build messages only
 
 
+class Server(ThreadingHTTPServer):
+    """Refuses to start if the port is taken. (Windows otherwise lets two programs share one.)"""
+    allow_reuse_address = os.name != "nt"
+
+    def server_bind(self):
+        if os.name == "nt":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main():
+    # Claim the port first, so a second copy never touches the first one's files.
+    try:
+        server = Server(("localhost", PORT), Handler)
+    except OSError:
+        print(f"Port {PORT} is already in use: a preview is probably already running. "
+              f"Open http://localhost:{PORT}, or stop the other one and try again.")
+        sys.exit(1)
     shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir(parents=True)
     build()
     if current is None:
         print("The first build failed. Fix the problem above and run this again.")
         sys.exit(1)
-    server = ThreadingHTTPServer(("localhost", PORT), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     print(f"Preview running at http://localhost:{PORT}  (Ctrl+C to stop)", flush=True)
     seen = snapshot()

@@ -45,7 +45,8 @@
       "What is the biggest number you can store with 8 bits?",
       "A game stores each score in 8 bits. A player scores 300. What goes wrong, and how could it be fixed?",
       "Why does a computer need more bits to store bigger numbers?"
-    ]
+    ],
+    "handIn": "your workbook."
   },
   "workbook": true
 }

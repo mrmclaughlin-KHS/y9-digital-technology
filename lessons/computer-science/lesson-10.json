@@ -117,7 +117,8 @@
       "What colour is #0000FF?",
       "Why does a colour pixel need more storage than a black-and-white pixel?",
       "The school's navy is #202657. Why is it a dark blue?"
-    ]
+    ],
+    "handIn": "your workbook."
   },
   "workbook": true,
   "credit": "Pixel Viewer from the CS Field Guide (csfieldguide.org.nz)."

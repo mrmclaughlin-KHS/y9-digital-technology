@@ -97,6 +97,9 @@ def check():
                 problems.append(f"{label}: marked \"workbook\": true but worksheets/{prefix}-lesson-{n:02d}.html is missing.")
             for c_i, c in enumerate(l.get("cycles") or [], 1):
                 for phase, content in (c.items() if isinstance(c, dict) else []):
+                    diagram = content.get("diagram") if isinstance(content, dict) else None
+                    if isinstance(diagram, dict) and not (ROOT / "diagrams" / f"{diagram.get('name')}.svg").exists():
+                        problems.append(f"{label} > cycles > {c_i} > {phase}: there is no diagrams/{diagram.get('name')}.svg.")
                     if isinstance(content, dict) and content.get("embed"):
                         base = content["embed"].split("?")[0]
                         if base not in slugs:

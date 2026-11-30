@@ -95,7 +95,8 @@
     "questions": [
       "What is the difference between = and == in Python?",
       "Pick one quiz question you got wrong. Explain what the code does, line by line."
-    ]
+    ],
+    "handIn": "your workbook."
   },
   "credit": "Video, Blooket quiz and extension links from Techquity. Slides, teacher notes and quizzes prepared by a KHS teacher."
 }

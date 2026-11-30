@@ -1,0 +1,14 @@
+<svg viewBox="0 0 310 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<g fill="none" stroke="#202657" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="110" cy="40" rx="70" ry="30"/>
+<rect x="40" y="120" width="140" height="60"/>
+<polygon points="110,230 210,295 110,360 10,295"/>
+<ellipse cx="110" cy="425" rx="70" ry="30"/>
+<path d="M110 70V118M103 108l7 10 7-10M110 180V228M103 218l7 10 7-10M110 360V393M103 383l7 10 7-10M210 295H280V150H182M192 143l-10 7 10 7"/>
+</g>
+<g fill="#202657" font-size="17" font-weight="600" text-anchor="middle">
+<text x="110" y="46">Start</text><text x="110" y="156">Action</text>
+<text x="110" y="291">Check:</text><text x="110" y="313">yes or no?</text>
+<text x="110" y="431">Stop</text><text x="140" y="381">Yes</text><text x="243" y="285">No</text>
+</g>
+</svg>
