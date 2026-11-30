@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<title>Lesson 7 worksheet: Encoding text</title>
+<style>
+/* KHS brand, print version: navy + light blue on white. Gelasio stands in for Georgia (metric-compatible). */
+@page{size:A4;margin:0}
+:root{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;--ink:#000;--rule:#9aa3b5}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.35}
+.sheet{width:210mm;height:297mm;padding:11mm 12mm 10mm;display:flex;flex-direction:column;gap:4.5mm;page-break-after:always;overflow:hidden}
+.sheet:last-child{page-break-after:auto}
+h1,h2{font-family:Gelasio,Georgia,serif;font-weight:400;color:var(--navy);margin:0}
+h1{font-size:20pt;line-height:1.1}
+h2{font-size:12.5pt}
+p{margin:0}
+
+/* Header */
+.head{display:grid;grid-template-columns:auto 1fr;gap:6mm;align-items:center}
+.head img{height:15mm;display:block}
+.head .meta{font-size:8.5pt;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
+.who{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:5mm}
+.field{display:flex;align-items:flex-end;gap:2mm;font-weight:600;color:var(--navy);font-size:9.5pt}
+.field span.line{flex:1;border-bottom:1px solid var(--ink);height:6mm}
+
+/* Sections */
+.box{border:0.5mm solid var(--navy);border-left:2.5mm solid var(--navy);padding:3mm 4mm;display:flex;flex-direction:column;gap:2.5mm}
+.bhead{display:flex;align-items:center;gap:3mm}
+.grow{flex:1;display:flex;flex-direction:column}
+.instr{font-size:9.5pt;color:var(--navy);margin-top:-1mm}
+</style>
+<style>
+.ascii,.msg{width:100%;border-collapse:collapse;table-layout:fixed}
+.ascii th,.msg th{background:var(--lb);color:var(--navy);font-weight:600;font-size:9.5pt;padding:1.2mm 0;text-align:center}
+.ascii td{border:1px solid var(--rule);height:11.4mm;text-align:center;font-size:9.2pt}
+.ascii td.ch{background:#f3f6f8;border-left:0.5mm solid var(--navy);color:var(--navy);font-weight:600;font-size:9.8pt}
+.msg td{border:1px solid var(--rule);height:10.5mm;text-align:center}
+.msg td.ch{background:#f3f6f8;color:var(--navy);font-weight:600;font-size:11.5pt}
+.ascii th{font-size:8.5pt}
+.ascii td{padding:0}
+.ascii td.b{font-size:9.2pt}
+.ascii .sp{font-size:6.5pt}
+.letters{display:grid;grid-template-columns:repeat(8,14mm);gap:2mm}
+.letters i{border:1px solid var(--rule);height:13mm}
+.part{font-weight:600;font-size:10pt}
+.lines{display:flex;flex-direction:column}
+.lines i{display:block;border-bottom:1px solid var(--rule);height:7.5mm}
+</style>
+</head>
+<body>
+<!-- ================= SIDE 1 ================= -->
+<section class="sheet">
+  <div class="head">
+    <img src="../assets/khs-logo-dark-on-white.png" alt="Kaiapoi High School">
+    <div>
+      <div class="meta">Y9 Digital Technology · Computer Science · Lesson 7</div>
+      <h1>Encoding text</h1>
+    </div>
+  </div>
+  <div class="who">
+    <div class="field">Name <span class="line"></span></div>
+    <div class="field">Class <span class="line"></span></div>
+    <div class="field">Date <span class="line"></span></div>
+  </div>
+  <div class="box grow">
+    <div class="bhead"><h2>ASCII table</h2></div>
+    <p class="instr">Find the decimal and binary codes for each character.</p>
+    <table class="ascii"><colgroup><col style="width:7.6mm"><col style="width:8.8mm"><col><col style="width:7.6mm"><col style="width:8.8mm"><col><col style="width:7.6mm"><col style="width:8.8mm"><col><col style="width:7.6mm"><col style="width:8.8mm"><col><col style="width:7.6mm"><col style="width:8.8mm"><col></colgroup>
+<tr><th></th><th>Dec.</th><th>Binary</th><th></th><th>Dec.</th><th>Binary</th><th></th><th>Dec.</th><th>Binary</th><th></th><th>Dec.</th><th>Binary</th><th></th><th>Dec.</th><th>Binary</th></tr>
+<tr><td class="ch"><span class="sp">space</span></td><td>32</td><td class="b">00100000</td><td class="ch">3</td><td>51</td><td class="b">00110011</td><td class="ch">F</td><td>70</td><td class="b">01000110</td><td class="ch">Y</td><td>89</td><td class="b">01011001</td><td class="ch">l</td><td>108</td><td class="b">01101100</td></tr>
+<tr><td class="ch">!</td><td>33</td><td class="b">00100001</td><td class="ch">4</td><td>52</td><td class="b">00110100</td><td class="ch">G</td><td>71</td><td class="b">01000111</td><td class="ch">Z</td><td>90</td><td class="b">01011010</td><td class="ch">m</td><td>109</td><td class="b">01101101</td></tr>
+<tr><td class="ch">&quot;</td><td>34</td><td class="b">00100010</td><td class="ch">5</td><td>53</td><td class="b">00110101</td><td class="ch">H</td><td>72</td><td class="b">01001000</td><td class="ch">[</td><td>91</td><td class="b">01011011</td><td class="ch">n</td><td>110</td><td class="b">01101110</td></tr>
+<tr><td class="ch">#</td><td>35</td><td class="b">00100011</td><td class="ch">6</td><td>54</td><td class="b">00110110</td><td class="ch">I</td><td>73</td><td class="b">01001001</td><td class="ch">\</td><td>92</td><td class="b">01011100</td><td class="ch">o</td><td>111</td><td class="b">01101111</td></tr>
+<tr><td class="ch">$</td><td>36</td><td class="b">00100100</td><td class="ch">7</td><td>55</td><td class="b">00110111</td><td class="ch">J</td><td>74</td><td class="b">01001010</td><td class="ch">]</td><td>93</td><td class="b">01011101</td><td class="ch">p</td><td>112</td><td class="b">01110000</td></tr>
+<tr><td class="ch">%</td><td>37</td><td class="b">00100101</td><td class="ch">8</td><td>56</td><td class="b">00111000</td><td class="ch">K</td><td>75</td><td class="b">01001011</td><td class="ch">^</td><td>94</td><td class="b">01011110</td><td class="ch">q</td><td>113</td><td class="b">01110001</td></tr>
+<tr><td class="ch">&amp;</td><td>38</td><td class="b">00100110</td><td class="ch">9</td><td>57</td><td class="b">00111001</td><td class="ch">L</td><td>76</td><td class="b">01001100</td><td class="ch">_</td><td>95</td><td class="b">01011111</td><td class="ch">r</td><td>114</td><td class="b">01110010</td></tr>
+<tr><td class="ch">&#x27;</td><td>39</td><td class="b">00100111</td><td class="ch">:</td><td>58</td><td class="b">00111010</td><td class="ch">M</td><td>77</td><td class="b">01001101</td><td class="ch">`</td><td>96</td><td class="b">01100000</td><td class="ch">s</td><td>115</td><td class="b">01110011</td></tr>
+<tr><td class="ch">(</td><td>40</td><td class="b">00101000</td><td class="ch">;</td><td>59</td><td class="b">00111011</td><td class="ch">N</td><td>78</td><td class="b">01001110</td><td class="ch">a</td><td>97</td><td class="b">01100001</td><td class="ch">t</td><td>116</td><td class="b">01110100</td></tr>
+<tr><td class="ch">)</td><td>41</td><td class="b">00101001</td><td class="ch">&lt;</td><td>60</td><td class="b">00111100</td><td class="ch">O</td><td>79</td><td class="b">01001111</td><td class="ch">b</td><td>98</td><td class="b">01100010</td><td class="ch">u</td><td>117</td><td class="b">01110101</td></tr>
+<tr><td class="ch">*</td><td>42</td><td class="b">00101010</td><td class="ch">=</td><td>61</td><td class="b">00111101</td><td class="ch">P</td><td>80</td><td class="b">01010000</td><td class="ch">c</td><td>99</td><td class="b">01100011</td><td class="ch">v</td><td>118</td><td class="b">01110110</td></tr>
+<tr><td class="ch">+</td><td>43</td><td class="b">00101011</td><td class="ch">&gt;</td><td>62</td><td class="b">00111110</td><td class="ch">Q</td><td>81</td><td class="b">01010001</td><td class="ch">d</td><td>100</td><td class="b">01100100</td><td class="ch">w</td><td>119</td><td class="b">01110111</td></tr>
+<tr><td class="ch">,</td><td>44</td><td class="b">00101100</td><td class="ch">?</td><td>63</td><td class="b">00111111</td><td class="ch">R</td><td>82</td><td class="b">01010010</td><td class="ch">e</td><td>101</td><td class="b">01100101</td><td class="ch">x</td><td>120</td><td class="b">01111000</td></tr>
+<tr><td class="ch">-</td><td>45</td><td class="b">00101101</td><td class="ch">@</td><td>64</td><td class="b">01000000</td><td class="ch">S</td><td>83</td><td class="b">01010011</td><td class="ch">f</td><td>102</td><td class="b">01100110</td><td class="ch">y</td><td>121</td><td class="b">01111001</td></tr>
+<tr><td class="ch">.</td><td>46</td><td class="b">00101110</td><td class="ch">A</td><td>65</td><td class="b">01000001</td><td class="ch">T</td><td>84</td><td class="b">01010100</td><td class="ch">g</td><td>103</td><td class="b">01100111</td><td class="ch">z</td><td>122</td><td class="b">01111010</td></tr>
+<tr><td class="ch">/</td><td>47</td><td class="b">00101111</td><td class="ch">B</td><td>66</td><td class="b">01000010</td><td class="ch">U</td><td>85</td><td class="b">01010101</td><td class="ch">h</td><td>104</td><td class="b">01101000</td><td class="ch">{</td><td>123</td><td class="b">01111011</td></tr>
+<tr><td class="ch">0</td><td>48</td><td class="b">00110000</td><td class="ch">C</td><td>67</td><td class="b">01000011</td><td class="ch">V</td><td>86</td><td class="b">01010110</td><td class="ch">i</td><td>105</td><td class="b">01101001</td><td class="ch">|</td><td>124</td><td class="b">01111100</td></tr>
+<tr><td class="ch">1</td><td>49</td><td class="b">00110001</td><td class="ch">D</td><td>68</td><td class="b">01000100</td><td class="ch">W</td><td>87</td><td class="b">01010111</td><td class="ch">j</td><td>106</td><td class="b">01101010</td><td class="ch">}</td><td>125</td><td class="b">01111101</td></tr>
+<tr><td class="ch">2</td><td>50</td><td class="b">00110010</td><td class="ch">E</td><td>69</td><td class="b">01000101</td><td class="ch">X</td><td>88</td><td class="b">01011000</td><td class="ch">k</td><td>107</td><td class="b">01101011</td><td class="ch">~</td><td>126</td><td class="b">01111110</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= SIDE 2 ================= -->
+<section class="sheet">
+  <div class="box">
+    <div class="bhead"><h2>My message</h2></div>
+    <p class="instr">Convert a short message (up to 8 characters) into binary.</p>
+    <table class="msg"><colgroup><col style="width:24mm"><col style="width:24mm"><col><col><col><col><col><col><col><col></colgroup><tr><th>Character</th><th>Decimal</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+  </div>
+  <div class="box">
+    <div class="bhead"><h2>My classmate's message</h2></div>
+    <p class="instr">Swap with a classmate and decode their message. Check it with the converter.</p>
+    <div class="letters"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="box grow">
+    <div class="bhead"><h2>Exit pass</h2></div>
+    <p class="part">1. Write Hi in binary, using 8 bits for each character.</p>
+    <table class="msg"><colgroup><col style="width:24mm"><col style="width:24mm"><col><col><col><col><col><col><col><col></colgroup><tr><th>Character</th><th>Decimal</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td class="ch">H</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="ch">i</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+    <p class="part">2. Why must every computer use the same codes?</p>
+    <div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+</body>
+</html>

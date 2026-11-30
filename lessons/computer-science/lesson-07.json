@@ -2,21 +2,24 @@
   "title": "Encoding text",
   "code": "CS4",
   "_source": "Techquity CS Lesson 9: 'Binary refresh' (embedded) used as Do now. Intention from Techquity unit plan. Caesar cipher contrast (programme plan CS4) not in Techquity. 26 Nov: I do written from the teacher's points (binary storage, keyboard to CPU, codes, shared codes or emails get jumbled). No Caesar cipher (teacher). We do = teacher demo with the Character codes tool; You do = encode own message by hand, swap and decode, check with our Binary to text converter (teacher).",
-  "intention": "use a shared character code to show text as numbers, and explain why ASCII cannot show every name.",
+  "intention": "use a shared character code to show text as numbers.",
+  "explanation": "A character code gives every letter, digit and symbol its own number. It is a shared agreement, not a secret code.",
   "doNow": {
-    "text": "Binary refresh: warm up with the binary activities.",
-    "tools": [
-      {
-        "label": "Binary refresh (Techquity)",
-        "url": "https://www.secondary.techquity.co.nz/junior-courses/y9-digital-2027/y9-computer-science/cs-lesson-9"
+    "text": "Play the Cisco Binary Game.",
+    "frame": {
+      "url": "https://learningcontent.cisco.com/games/binary/index.html",
+      "title": "Cisco Binary Game",
+      "fit": {
+        "width": 802,
+        "height": 601,
+        "phoneHeight": 480
       }
-    ]
+    }
   },
-  "credit": "Some activities from Techquity (techquity.co.nz).",
   "cycles": [
     {
       "iDo": {
-        "text": "Listen as your teacher introduces ASCII, the code computers use for text.",
+        "text": "Listen as your teacher introduces ASCII, a code computers use for text.",
         "steps": [
           "Computers store everything in binary: numbers, text, pictures and sound.",
           "When you press a key, the keyboard sends a binary signal to the CPU (the computer's processor). The CPU then stores it or displays it.",
@@ -29,13 +32,18 @@
         "embed": "character-codes"
       },
       "youDo": {
-        "text": "Write a short message and convert it into binary by hand, using 8 bits for each character. Swap with a classmate and decode each other's message. Check your answer with the converter.",
+        "text": "Convert a short message (up to 8 characters) into binary. Swap with a classmate and decode their message. Check it with the converter.",
         "embed": "binary-to-text"
-      }
+      },
+      "stretch": "How many different characters can 8 bits store?"
     }
   ],
   "exitPass": {
-    "questions": [],
+    "questions": [
+      "Write Hi in binary, using 8 bits for each character.",
+      "Why must every computer use the same codes?"
+    ],
     "handIn": "your workbook."
-  }
+  },
+  "workbook": true
 }

@@ -12,11 +12,10 @@ Updated 30 Nov 2026.
 ## Still open
 
 ### To write
-- [ ] Lesson 7: Challenge, exit pass and workbook page.
 - [ ] Lessons 11 and 12: almost everything (see each lesson's "Plan requires").
 
 ### For the teacher to review
-- [ ] The Lesson 7–10 drafts.
+- [ ] The Lesson 8–10 drafts.
 - [ ] Lesson 9's title, "Image size and storage" (proposed by Claude).
 
 ### Questions
@@ -30,7 +29,7 @@ Updated 30 Nov 2026.
 
 ### Later
 - [ ] An alternative Lesson 2 using props and a video, for teachers who won't use real food.
-- [ ] Lessons 7 and 12 still send students to Techquity's full pages, with its own menus. Fine for now; we could build our own versions later.
+- [ ] Lesson 12 still sends students to Techquity's full pages, with its own menus. Fine for now; we could build our own versions later.
 
 ---
 
@@ -44,7 +43,7 @@ Updated 30 Nov 2026.
 | 4 | Comparing algorithms | 🧑‍🏫 Final review done | 1 page |
 | 5 | Binary place value | 🧑‍🏫 Final review done | 1 page |
 | 6 | Binary conversion | 🧑‍🏫 Final review done | 1 page |
-| 7 | Encoding text | ✏️ Partly drafted | none yet |
+| 7 | Encoding text | 🧑‍🏫 Final review done | 2 pages |
 | 8 | Representing images | ✏️ Drafted | 2 pages |
 | 9 | Image size and storage | ✏️ Drafted | 1 page |
 | 10 | Hexadecimal colour | ✏️ Drafted | 1 page |
@@ -231,20 +230,21 @@ This lesson is **binary → decimal only**. Decimal → binary starts in Lesson 
 ---
 
 ## Lesson 7: Encoding text
-**Status:** ✏️ partly drafted, not reviewed
+**Status:** 🧑‍🏫 final review done, 1 Dec
 
-- **Do now:** Techquity's binary refresh.
-- **I do ✏️:** the teacher introduces ASCII.
-- **We do ✏️:** our **Character codes** tool.
-- **You do ✏️:** convert a message to binary by hand (8 bits per character) and swap, checking with our **Binary to text converter**.
-- **Challenge:** ⬜
-- **Exit pass:** ⬜
-- **Workbook:** ⬜
+- **Learning box:** "use a shared character code to show text as numbers", plus what a character code is and that it is a shared agreement, not a secret code.
+- **Do now (teacher):** the Cisco Binary Game from Lesson 6.
+- **I do:** the teacher introduces ASCII, a code computers use for text.
+- **We do:** our **Character codes** tool.
+- **You do:** convert a short message (up to 8 characters) to binary, swap and decode, then check with our **Binary to text converter** (it opens empty).
+- **Challenge:** how many different characters can 8 bits store? Answer: 256.
+- **Exit pass:** write Hi in binary (01001000 01101001); why every computer must use the same codes.
+- **Workbook (2 facing pages):** an ASCII table (95 characters, decimal and binary) · my message · my classmate's message (a short space for the letters) · exit pass.
 
-**Decisions**
-- The Caesar cipher is not taught (a deviation from the plan; see below).
-
-**Idea to consider:** Techquity's unit plan suggests local place names with macrons, such as Ōtautahi, to show why ASCII can't represent every name. Check spelling and cultural appropriateness first.
+**Decisions (teacher, 1 Dec)**
+- "Explain why ASCII cannot show every name" was removed from the intention. The place names with macrons idea is not used.
+- Techquity's binary refresh is no longer used, so the page has no Techquity credit.
+- The Caesar cipher is not taught (a deviation from the plan; see below). "Not a secret code" covers the idea behind it.
 
 ---
 
