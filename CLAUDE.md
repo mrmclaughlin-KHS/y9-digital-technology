@@ -21,7 +21,7 @@ This repository builds the Kaiapoi High School (KHS) Year 9 Digital Technology *
   - A real sandwich is used in Lesson 2.
   - Text, number and Boolean values are covered by binary (Lessons 5–6) and ASCII (Lesson 7), and reinforced in Programming Lesson 3.
 - Lesson codes (CS1–CS6, PR1–PR4, V1–V5) are **internal only**. Students see lesson titles, never codes.
-- Techquity (techquity.co.nz) is a source of activities and videos. Paraphrase it, never copy it, and credit it on pages that use it. Our lesson order follows the plan, not Techquity's.
+- Techquity (techquity.co.nz) is a source of activities and videos. Paraphrase it, never copy it, and credit it on pages that use it. One exception (teacher, 1 Dec 2026): the four reading code quizzes in `quizzes/` use Techquity's questions (CC BY-NC-SA 4.0). The credit is kept in each quiz file but not shown for now: licensing is to be done for the whole site later (teacher, 2 Dec). Our lesson order follows the plan, not Techquity's.
 - The Programming Lessons 1–3 material was prepared by another KHS teacher. Credit them by name if the teacher provides it.
 
 ## Lesson pages
@@ -49,11 +49,12 @@ Other rules:
 - Tone: friendly and direct for students, professional for teachers.
 
 ## Workbook: the only printable
+- **The workbook is optional** (teacher, 2 Dec 2026): every lesson must work with or without it, as the teacher prefers. So the lesson page always has the whole task, and the workbook is another place to do it.
 - **One A4 workbook per unit**, which the school printers fold into a booklet. It's made from the cover, then every lesson marked `"workbook": true` in lesson order, then Notes pages, to a multiple of 4 pages.
 - Each lesson's pages are `worksheets/<prefix>-lesson-NN.html` (`cs`, `pr` or `vc`), and each lesson is one or two A4 sides.
 - A two-sided lesson always starts on an even (left) page.
 - Boxes have plain headings and no letters. Pre-print headings and structure, so students only write their thinking.
-- Each box has one short instruction. No keys or legends, and open fields rather than tick boxes.
+- Each box has one short instruction. No keys or legends, and open fields rather than tick boxes (except quizzes, which are multichoice).
 - Leave space for the Do now answer and the exit pass where the lesson uses them.
 - Every page except the cover has a faint page number. The site never refers to page numbers.
 

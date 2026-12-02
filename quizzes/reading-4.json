@@ -1,0 +1,222 @@
+{
+  "title": "Quiz Set 4: For loops",
+  "credit": {
+    "text": "Questions from Techquity",
+    "url": "https://www.techquity.co.nz/",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "changes": "Sorted by topic, and changed to fit this quiz tool."
+  },
+  "questions": [
+    {
+      "question": "What is the output of this code?",
+      "code": "for i in range(3):\n    print(\"Go\")",
+      "answer": "Go printed 3 times",
+      "output": "Go\nGo\nGo",
+      "options": [
+        "Go printed 3 times",
+        "Go printed 2 times",
+        "Go printed 1 time",
+        "Go 3"
+      ],
+      "why": "range(3) produces 3 numbers (0, 1, 2), so the indented print runs exactly 3 times.",
+      "feedback": {
+        "Go printed 2 times": "range(3) counts 0, 1, and 2, which is 3 total iterations rather than 2.",
+        "Go printed 1 time": "A loop repeats for every item in its sequence rather than only executing once.",
+        "Go 3": "The code prints the string \"Go\" on each repetition; it does not print the number 3."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 0\nfor i in range(4):\n    x = x + 2\nprint(x)",
+      "answer": "8",
+      "value": "x",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "2"
+      ],
+      "why": "range(4) executes 4 times; adding 2 on each iteration gives 4 * 2 = 8.",
+      "feedback": {
+        "4": "This confuses the number of iterations (4) with the final value of x.",
+        "6": "range(4) runs 4 full times, not 3.",
+        "2": "This only accounts for a single loop step instead of all 4."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "count = 0\nfor item in [\"a\", \"b\", \"c\", \"d\"]:\n    count = count + 1\nprint(count)",
+      "answer": "4",
+      "options": [
+        "3",
+        "1",
+        "abcd",
+        "4"
+      ],
+      "why": "The loop runs once per element in the 4-item list, so count increments from 0 to 4.",
+      "feedback": {
+        "3": "The list contains 4 elements, not 3.",
+        "1": "The loop repeats for all 4 items in the list, incrementing count 4 times.",
+        "abcd": "The loop increments a numeric counter rather than concatenating the letters."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "total = 0\nfor n in [1, 2, 3]:\n    total = total + n\nprint(total)",
+      "answer": "6",
+      "options": [
+        "3",
+        "6",
+        "123",
+        "0"
+      ],
+      "why": "The loop adds each item in order (0 + 1 + 2 + 3), yielding a final total of 6.",
+      "feedback": {
+        "3": "This selects the final element in the list instead of adding all elements together.",
+        "123": "Integers are combined using numeric addition, not text concatenation.",
+        "0": "This forgets to update the total accumulator inside the loop."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "word = \"\"\nfor letter in [\"P\", \"y\"]:\n    word = word + letter\nprint(word)",
+      "answer": "Py",
+      "options": [
+        "Py",
+        "P y",
+        "y",
+        "letter"
+      ],
+      "why": "word starts empty, appends \"P\", and then appends \"y\", producing \"Py\".",
+      "feedback": {
+        "P y": "String concatenation with + joins characters without automatic spaces.",
+        "y": "This overwrites the previous character rather than accumulating them.",
+        "letter": "Python adds the string values held by the loop variable, not the variable's name."
+      }
+    },
+    {
+      "question": "What is the value of num at the end of this code?",
+      "code": "num = 0\nfor i in [10, 20, 30]:\n    num = i\nprint(num)",
+      "answer": "30",
+      "value": "num",
+      "options": [
+        "60",
+        "30",
+        "10",
+        "0"
+      ],
+      "why": "Each cycle replaces num with i; the last item in the list is 30, so num finishes at 30.",
+      "feedback": {
+        "60": "The assignment replaces num with i; it does not add them together.",
+        "10": "This assumes num only receives the first element and ignores later iterations.",
+        "0": "num is reassigned in every step of the loop, so its initial value of 0 is overwritten."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "for i in range(2):\n    print(\"Hi\")",
+      "answer": "Hi printed 2 times",
+      "output": "Hi\nHi",
+      "options": [
+        "Hi printed 2 times",
+        "Hi printed 1 time",
+        "Hi printed 3 times",
+        "Hi 2"
+      ],
+      "why": "range(2) generates 2 values (0 and 1), causing the indented print statement to run twice.",
+      "feedback": {
+        "Hi printed 1 time": "range(2) iterates over two numbers (0 and 1), not just one.",
+        "Hi printed 3 times": "range(2) stops before reaching 2, producing exactly 2 repetitions.",
+        "Hi 2": "The code prints the string literal \"Hi\" each iteration; it does not print the number 2."
+      }
+    },
+    {
+      "question": "What is the value of total at the end of this code?",
+      "code": "total = 10\nfor i in range(3):\n    total = total - 2\nprint(total)",
+      "answer": "4",
+      "value": "total",
+      "options": [
+        "8",
+        "6",
+        "4",
+        "10"
+      ],
+      "why": "The loop repeats 3 times, subtracting 2 each time (10 - 2 - 2 - 2 = 4).",
+      "feedback": {
+        "8": "This accounts for only a single iteration rather than all 3 iterations of range(3).",
+        "6": "This subtracts 2 only twice instead of 3 full times.",
+        "10": "The loop variable updates total during each cycle."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "count = 0\nfor word in [\"apple\", \"banana\", \"cherry\"]:\n    count = count + 1\nprint(count)",
+      "answer": "3",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "apple banana cherry"
+      ],
+      "why": "The list contains 3 items, so the counter increments 3 times from 0 to 3.",
+      "feedback": {
+        "1": "The loop iterates across every element in the list, incrementing count for each one.",
+        "0": "The variable is incremented during each iteration of the loop.",
+        "apple banana cherry": "The code tracks an integer count rather than outputting the words."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "total = 0\nfor n in [2, 4, 6]:\n    total = total + n\nprint(total)",
+      "answer": "12",
+      "options": [
+        "6",
+        "12",
+        "246",
+        "0"
+      ],
+      "why": "The loop adds each value in order (0 + 2 + 4 + 6), reaching a final total of 12.",
+      "feedback": {
+        "6": "This selects the last item in the list instead of calculating the sum of all elements.",
+        "246": "Integers are added arithmetically, not concatenated as text.",
+        "0": "The total accumulator variable is updated during each pass through the loop."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "text = \"\"\nfor ch in [\"c\", \"a\", \"t\"]:\n    text = text + ch\nprint(text)",
+      "answer": "cat",
+      "options": [
+        "c a t",
+        "t",
+        "cat",
+        "ch"
+      ],
+      "why": "text starts empty and accumulates 'c', 'a', and 't' sequentially into 'cat'.",
+      "feedback": {
+        "c a t": "String concatenation using + connects characters together without adding spaces.",
+        "t": "Each step appends to text rather than replacing its previous content.",
+        "ch": "The code adds the actual string values held by ch, not the variable's identifier name."
+      }
+    },
+    {
+      "question": "What is the value of val at the end of this code?",
+      "code": "val = 5\nfor num in [1, 2, 3]:\n    val = num\nprint(val)",
+      "answer": "3",
+      "value": "val",
+      "options": [
+        "6",
+        "3",
+        "1",
+        "5"
+      ],
+      "why": "During each iteration, val is assigned the current item; the final item in the list is 3.",
+      "feedback": {
+        "6": "The code uses simple assignment (=) to replace val, not addition (+).",
+        "1": "This assumes val only takes the first element, ignoring subsequent loop steps.",
+        "5": "The original value 5 is overwritten by each item during the loop iterations."
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<title>Lesson 2 worksheet: Reading loops</title>
+<!-- data-quiz: tools/make_workbook.py puts in the questions from quizzes/<set>.json. -->
+<style>
+/* KHS brand, print version: navy + light blue on white. Gelasio stands in for Georgia (metric-compatible). */
+@page{size:A4;margin:0}
+:root{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;--ink:#000;--rule:#9aa3b5}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.35}
+.sheet{width:210mm;height:297mm;padding:11mm 12mm 10mm;display:flex;flex-direction:column;gap:4.5mm;page-break-after:always;overflow:hidden}
+.sheet:last-child{page-break-after:auto}
+h1,h2{font-family:Gelasio,Georgia,serif;font-weight:400;color:var(--navy);margin:0}
+h1{font-size:20pt;line-height:1.1}
+h2{font-size:12.5pt}
+p{margin:0}
+
+/* Header */
+.head{display:grid;grid-template-columns:auto 1fr;gap:6mm;align-items:center}
+.head img{height:15mm;display:block}
+.head .meta{font-size:8.5pt;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
+.who{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:5mm}
+.field{display:flex;align-items:flex-end;gap:2mm;font-weight:600;color:var(--navy);font-size:9.5pt}
+.field span.line{flex:1;border-bottom:1px solid var(--ink);height:6mm}
+
+/* Sections */
+.box{border:0.5mm solid var(--navy);border-left:2.5mm solid var(--navy);padding:3mm 4mm;display:flex;flex-direction:column;gap:2.5mm}
+.bhead{display:flex;align-items:center;gap:3mm}
+.grow{flex:1;display:flex;flex-direction:column}
+.instr{font-size:9.5pt;color:var(--navy);margin-top:-1mm}
+</style>
+<style>
+.sheet{gap:3mm}
+.box{padding:2.5mm 4mm;gap:2mm}
+.box.quiz{gap:2mm}
+.pred{width:100%;border-collapse:collapse;table-layout:fixed;flex:1}
+.pred th{background:var(--lb);color:var(--navy);font-weight:600;font-size:9.5pt;padding:1.2mm 2mm;text-align:left;height:6mm}
+.pred td{height:33%;border:1px solid var(--rule);vertical-align:middle}
+.pred td.code{background:#f3f6f8;padding:.4mm 2mm}
+.pred pre{line-height:3.7mm}
+pre,code{font-family:Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;font-size:9pt}
+pre{margin:0;line-height:4.1mm}
+code{font-size:10pt}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;flex:1}
+.three>div{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;border:1px solid var(--rule)}
+.three pre{grid-column:1/3;background:#f3f6f8;padding:1mm 2mm;min-height:14.3mm;box-sizing:border-box}
+.three p{font-size:8.5pt;font-weight:600;color:var(--navy);padding:.5mm 1.5mm;border-top:1px solid var(--rule);min-height:10mm}
+.three p+p{border-left:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.two>div{display:flex;flex-direction:column;justify-content:space-between}
+.num{display:flex;flex-direction:column;flex:1}
+.num div{display:flex;align-items:flex-end;gap:2mm;flex:1;min-height:7.5mm;border-bottom:1px solid var(--rule)}
+.num div b{color:var(--navy);width:4mm}
+.part{font-weight:600;font-size:10pt}
+.lines{display:flex;flex-direction:column}
+.lines i{display:block;border-bottom:1px solid var(--rule);height:7.5mm}
+</style>
+</head>
+<body>
+<!-- ================= SIDE 1 ================= -->
+<section class="sheet">
+  <div class="head">
+    <img src="../assets/khs-logo-dark-on-white.png" alt="Kaiapoi High School">
+    <div>
+      <div class="meta">Y9 Digital Technology · Programming · Lesson 2</div>
+      <h1>Reading loops</h1>
+    </div>
+  </div>
+  <div class="who">
+    <div class="field">Name <span class="line"></span></div>
+    <div class="field">Class <span class="line"></span></div>
+    <div class="field">Date <span class="line"></span></div>
+  </div>
+  <div class="box grow">
+    <div class="bhead"><h2>Predict and check</h2></div>
+    <p class="instr">Predict what each program outputs. Then run it in the Python playground to check.</p>
+    <table class="pred"><colgroup><col style="width:97mm"><col><col></colgroup>
+<tr><th>Program</th><th>My prediction</th><th>What it outputs</th></tr>
+<tr><td class="code"><pre>x = 0
+while x &lt; 3:
+    x = x + 1
+print(x)</pre></td><td></td><td></td></tr>
+<tr><td class="code"><pre>count = 3
+while count &gt; 0:
+    print(count)
+    count = count - 1
+print("Lift off!")</pre></td><td></td><td></td></tr>
+<tr><td class="code"><pre>total = 0
+while total &lt; 10:
+    total = total + 4
+print(total)</pre></td><td></td><td></td></tr>
+    </table>
+  </div>
+  <div class="box quiz">
+    <div class="bhead"><h2>Quiz Set 3: While loops</h2></div>
+    <p class="instr">For each loop, count how many times it repeats.</p>
+    <div data-quiz="reading-3"></div>
+  </div>
+</section>
+
+<!-- ================= SIDE 2 ================= -->
+<section class="sheet">
+  <div class="box grow">
+    <div class="bhead"><h2>Predict and check</h2></div>
+    <p class="instr">Predict what each program outputs. Then run it in the Python playground to check.</p>
+    <table class="pred"><colgroup><col style="width:97mm"><col><col></colgroup>
+<tr><th>Program</th><th>My prediction</th><th>What it outputs</th></tr>
+<tr><td class="code"><pre>for i in range(5):
+    print(i)</pre></td><td></td><td></td></tr>
+<tr><td class="code"><pre>students = ["Aroha", "Ben", "Mei", "Sam", "Tia"]
+for student in students:
+    print(student)</pre></td><td></td><td></td></tr>
+<tr><td class="code"><pre>for i in range(1, 4):
+    print(i * 10)</pre></td><td></td><td></td></tr>
+    </table>
+  </div>
+  <div class="box quiz">
+    <div class="bhead"><h2>Quiz Set 4: For loops</h2></div>
+    <p class="instr">For each loop, count how many times it repeats.</p>
+    <div data-quiz="reading-4"></div>
+  </div>
+  <div class="box grow">
+    <div class="bhead"><h2>Exit pass</h2></div>
+    <div class="two"><div><p class="part">1. When would you use a <code>for</code> loop instead of a <code>while</code> loop?</p><div class="lines"><i></i><i></i><i></i></div></div><div><p class="part">2. What causes an infinite loop?</p><div class="lines"><i></i><i></i><i></i></div></div></div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,190 @@
+{
+  "title": "Quiz Set 2: If statements",
+  "credit": {
+    "text": "Questions from Techquity",
+    "url": "https://www.techquity.co.nz/",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "changes": "Sorted by topic, and changed to fit this quiz tool."
+  },
+  "questions": [
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 3\nif x < 5:\n    x = x + 2",
+      "answer": "5",
+      "value": "x",
+      "options": [
+        "5",
+        "3",
+        "2",
+        "7"
+      ],
+      "why": "3 is less than 5, so the if body executes, making x equal to 3 + 2 = 5.",
+      "feedback": {
+        "3": "This treats the condition as False even though 3 is less than 5.",
+        "2": "This takes the increment value alone rather than the resulting sum.",
+        "7": "This mistakenly adds the comparison value (5) to the increment (2)."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 10\nif x == 10:\n    x = 25",
+      "answer": "25",
+      "value": "x",
+      "options": [
+        "25",
+        "10",
+        "15",
+        "True"
+      ],
+      "why": "The condition x == 10 evaluates to True, so x is updated to 25.",
+      "feedback": {
+        "10": "This assumes the condition evaluates to False or is skipped.",
+        "15": "The code replaces the value of x completely; it does not add to it.",
+        "True": "The condition evaluates to True, but x itself is assigned the integer 25."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 8\nif x < 4:\n    x = x * 2",
+      "answer": "8",
+      "value": "x",
+      "options": [
+        "8",
+        "16",
+        "4",
+        "0"
+      ],
+      "why": "8 is not less than 4, so the condition is False and x stays unchanged.",
+      "feedback": {
+        "16": "This assumes the if body executed, but the condition was False.",
+        "4": "This confuses the comparison threshold with the assignment value.",
+        "0": "The variable is not reset when the condition is False."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "score = 40\nif score > 50:\n    print(\"Pass\")",
+      "answer": "Nothing is printed",
+      "output": "",
+      "options": [
+        "Nothing is printed",
+        "Pass",
+        "40",
+        "False"
+      ],
+      "why": "Because 40 > 50 is False, the indented print block never runs.",
+      "feedback": {
+        "Pass": "This assumes the condition passed, but 40 is not greater than 50.",
+        "40": "The print statement prints the string \"Pass\", not the score variable.",
+        "False": "A False conditional simply skips the indented block; it does not print 'False'."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "num = 12\nif num > 20:\n    print(\"High\")\nprint(\"Done\")",
+      "answer": "Done",
+      "options": [
+        "Done",
+        "High\nDone",
+        "High",
+        "Nothing is printed"
+      ],
+      "why": "The if block is skipped because 12 > 20 is False, but print(\"Done\") is unindented so it always runs.",
+      "feedback": {
+        "High\nDone": "This assumes the first condition ran when it was actually False.",
+        "High": "The if condition fails, and this option also misses the subsequent unindented print.",
+        "Nothing is printed": "The second print statement is outside the if block and will always execute."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 2\nif x < 6:\n    x = x + 7",
+      "answer": "9",
+      "value": "x",
+      "options": [
+        "2",
+        "9",
+        "7",
+        "8"
+      ],
+      "why": "2 is less than 6, so the code evaluates 2 + 7 and assigns 9 to x.",
+      "feedback": {
+        "2": "Since 2 < 6 is True, the indented addition line must run.",
+        "7": "This takes the added number alone rather than the combined total.",
+        "8": "This calculates incorrectly or mixes up the comparison value."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 7\nif x == 7:\n    x = 20",
+      "answer": "20",
+      "value": "x",
+      "options": [
+        "7",
+        "20",
+        "27",
+        "True"
+      ],
+      "why": "Because x equals 7, the if branch executes and assigns 20 to x.",
+      "feedback": {
+        "7": "The condition evaluates to True, so the indented assignment does run.",
+        "27": "The statement assigns 20 directly; it does not add 20 to 7.",
+        "True": "The condition evaluates to True, but x itself holds the number 20."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 9\nif x < 5:\n    x = x + 4",
+      "answer": "9",
+      "value": "x",
+      "options": [
+        "9",
+        "13",
+        "5",
+        "4"
+      ],
+      "why": "9 is not less than 5, so the if block is skipped and x stays 9.",
+      "feedback": {
+        "13": "This executes the addition even though the comparison condition is False.",
+        "5": "This confuses the comparison boundary number with the variable's value.",
+        "4": "The addition never happens, so 4 is not used."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "temp = 15\nif temp > 30:\n    print(\"Hot\")",
+      "answer": "Nothing is printed",
+      "output": "",
+      "options": [
+        "Hot",
+        "15",
+        "Nothing is printed",
+        "False"
+      ],
+      "why": "Because 15 > 30 is False, the indented print block is bypassed entirely.",
+      "feedback": {
+        "Hot": "15 is not greater than 30, so the print statement never executes.",
+        "15": "The print call targets the string \"Hot\", not the temp variable.",
+        "False": "When an if statement condition is False, Python simply moves on without printing anything."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "num = 5\nif num > 10:\n    print(\"Large\")\nprint(\"Ready\")",
+      "answer": "Ready",
+      "options": [
+        "Large",
+        "Ready",
+        "Large\nReady",
+        "Nothing is printed"
+      ],
+      "why": "The if block is skipped, but print(\"Ready\") is unindented and always runs.",
+      "feedback": {
+        "Large": "5 > 10 is False, so \"Large\" is not printed.",
+        "Large\nReady": "This assumes the if condition succeeded, but 5 is not greater than 10.",
+        "Nothing is printed": "The second print statement is outside the if structure and executes."
+      }
+    }
+  ]
+}

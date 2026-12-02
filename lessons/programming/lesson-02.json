@@ -1,16 +1,14 @@
 {
   "title": "Reading loops",
   "code": "PR1",
-  "_source": "MOCK-UP for review, 26 Nov. Quiz Set 2 (matching version of Set 1) as the Do now recap; video sections 7-8; Quiz Set 3. We do examples come from the slide discussion questions. Exit pass from the slide questions. Challenge by Claude. Video timings from the teacher, 26 Nov: 0:00, 1:22, 3:09, 4:22, 4:50, 6:46, 8:27, 11:10.",
+  "_source": "MOCK-UP for review, 26 Nov. Quiz Set 2 (matching version of Set 1) as the Do now recap; video sections 7-8; Quiz Set 3. We do examples come from the slide discussion questions. Exit pass from the slide questions. Challenge by Claude. Video timings from the teacher, 26 Nov: 0:00, 1:22, 3:09, 4:22, 4:50, 6:46, 8:27, 11:10. 2 Dec (teacher): split into two rounds, while loops then for loops, each with its own predict and check and quiz. Quiz Sets 3 and 4 sorted by topic (8 while, 12 for). \"More iteration\" is about for loops (teacher). The Lift off, total < 10 and range(1, 4) programs are drafts by Claude (check).",
+  "workbook": true,
   "intention": "read Python loops and predict what they output.",
-  "doNow": {
-    "text": "Do Quiz Set 2. It checks what you learned last lesson.",
-    "toolPlaceholder": "Quiz Set 2 (10 questions, instant feedback): interactive quiz to be built."
-  },
+  "doNow": [],
   "cycles": [
     {
       "iDo": {
-        "text": "Watch the last two sections of the video, about loops. Your teacher will stop after each one to talk about it.",
+        "text": "Watch the first loops section of the video, about while loops. Your teacher will stop to talk about it.",
         "video": {
           "id": "rF8koRi4kok",
           "title": "Reading Code",
@@ -19,21 +17,18 @@
               "title": "Iteration (loops)",
               "start": 507,
               "end": 670
-            },
-            {
-              "title": "More iteration",
-              "start": 670
             }
           ],
-          "start": 507
+          "start": 507,
+          "end": 670
         }
       },
       "weDo": {
         "text": "Predict what each program outputs. Then run it in the Python playground to check.",
         "code": [
-          "for i in range(5):\n    print(i)",
-          "students = [\"Aroha\", \"Ben\", \"Mei\", \"Sam\", \"Tia\"]\nfor student in students:\n    print(student)",
-          "x = 0\nwhile x < 3:\n    x = x + 1\nprint(x)"
+          "x = 0\nwhile x < 3:\n    x = x + 1\nprint(x)",
+          "count = 3\nwhile count > 0:\n    print(count)\n    count = count - 1\nprint(\"Lift off!\")",
+          "total = 0\nwhile total < 10:\n    total = total + 4\nprint(total)"
         ],
         "tools": [
           {
@@ -44,7 +39,42 @@
       },
       "youDo": {
         "text": "Do Quiz Set 3. For each loop, count how many times it repeats.",
-        "toolPlaceholder": "Quiz Set 3 (10 questions, instant feedback): interactive quiz to be built."
+        "embed": "code-quiz?set=reading-3"
+      },
+      "stretch": false
+    },
+    {
+      "iDo": {
+        "text": "Watch the last section of the video, about for loops. Your teacher will stop to talk about it.",
+        "video": {
+          "id": "rF8koRi4kok",
+          "title": "Reading Code",
+          "sections": [
+            {
+              "title": "More iteration",
+              "start": 670
+            }
+          ],
+          "start": 670
+        }
+      },
+      "weDo": {
+        "text": "Predict what each program outputs. Then run it in the Python playground to check.",
+        "code": [
+          "for i in range(5):\n    print(i)",
+          "students = [\"Aroha\", \"Ben\", \"Mei\", \"Sam\", \"Tia\"]\nfor student in students:\n    print(student)",
+          "for i in range(1, 4):\n    print(i * 10)"
+        ],
+        "tools": [
+          {
+            "label": "Python playground",
+            "url": "https://steverodkiss.github.io/Python-Embed-Playground/"
+          }
+        ]
+      },
+      "youDo": {
+        "text": "Do Quiz Set 4. For each loop, count how many times it repeats.",
+        "embed": "code-quiz?set=reading-4"
       },
       "stretch": {
         "text": "Watch the extension video. Then predict what for i in range(2, 10, 2): print(i) outputs, and check it in the playground.",
@@ -68,5 +98,5 @@
     ],
     "handIn": "your workbook."
   },
-  "credit": "Video, Blooket quiz and extension links from Techquity. Slides, teacher notes and quizzes prepared by a KHS teacher."
+  "credit": "Video, quizzes and extension links from Techquity (techquity.co.nz). Slides and teacher notes prepared by a KHS teacher."
 }

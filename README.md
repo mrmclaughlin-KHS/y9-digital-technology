@@ -104,6 +104,9 @@ When editing:
 - **`workbook: true`** means the lesson has pages in the unit workbook, and the page shows the workbook button.
 - An empty part (`""` or `[]`) shows on the site as a marked placeholder.
 
+### Grouping lessons under headings
+A unit in `site.json` can have `sections`: a heading and how many lessons come under it. The numbers must add up to the unit's lessons. Programming uses this.
+
 ### Adding, removing or reordering lessons
 The number in a lesson's file name is its place in the unit: `lesson-01.json` is Lesson 1. The numbers must run 01, 02, 03 and so on with no gaps, or the check stops and says which number is missing.
 - **To add a lesson at the end,** copy an empty lesson file and give it the next number.
@@ -151,6 +154,7 @@ The workbook appears in `worksheets/`. If a page is too tall for A4, it says whi
 - `build.py`, `site.css`: the page layout and style.
 - `interactives/`: the interactive tools.
 - `diagrams/`: pictures used on lesson pages.
+- `quizzes/`: the questions for the code quiz, one file for each set. To show one in a lesson: `"embed": "code-quiz?set=<file name>"`. The content check runs every program, to be sure its answer is right. To put one in the workbook: `<div data-quiz="<file name>"></div>` in the lesson's `worksheets/` page. Students circle an answer.
 - `worksheets/`: the workbook pages, plus `tools/make_workbook.py`, which assembles them.
 - `tools/check_content.py`: the content check. `tools/preview.py`: the live preview. `schemas/` holds the rules VS Code uses to check the lesson files.
 - `assets/`: logos for the web. `fonts/`: Montserrat and Gelasio (free fonts under the SIL Open Font License), used for the workbook PDFs.

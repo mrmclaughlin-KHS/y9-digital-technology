@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<title>Programming booklet cover</title>
+<style>
+@page{size:A4;margin:0}
+:root{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Montserrat,Arial,sans-serif;color:#000}
+.sheet{width:210mm;height:297mm;padding:16mm 16mm 18mm;display:flex;flex-direction:column}
+.top img{height:20mm;display:block}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8mm}
+.icon{width:42mm;height:42mm;background:var(--lb);display:flex;align-items:center;justify-content:center}
+.icon svg{width:30mm;height:30mm}
+.kicker{font-size:11pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+h1{font-family:Gelasio,Georgia,serif;font-weight:400;color:var(--navy);font-size:44pt;line-height:1.05;margin:0}
+.sub{font-size:13pt;color:var(--navy)}
+.band{height:3mm;background:var(--navy);width:60mm}
+.who{display:flex;flex-direction:column;gap:7mm}
+.field{display:flex;align-items:flex-end;gap:3mm;font-weight:600;color:var(--navy);font-size:12pt}
+.field span{flex:1;border-bottom:1px solid #000;height:9mm}
+</style>
+</head>
+<body>
+<section class="sheet">
+  <div class="top"><img src="../assets/khs-logo-dark-on-white.png" alt="Kaiapoi High School"></div>
+  <div class="mid">
+    <div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="#202657" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="16,14 6,24 16,34"/><polyline points="32,14 42,24 32,34"/></g><line x1="27" y1="11" x2="21" y2="37" stroke="#69b3e3" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="kicker">Y9 Digital Technology</div>
+    <h1>Programming</h1>
+    <div class="band"></div>
+    <div class="sub">Student workbook</div>
+  </div>
+  <div class="who">
+    <div class="field">Name <span></span></div>
+    <div class="field">Class <span></span></div>
+    <div class="field">Teacher <span></span></div>
+  </div>
+</section>
+</body>
+</html>

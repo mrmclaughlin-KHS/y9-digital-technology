@@ -181,6 +181,9 @@ def embed_block(slug):
     base, _, query = slug.partition("?")
     q = f"?{query}" if query else ""
     title = next((i["title"] for i in data.get("interactives", []) if i["slug"] == base), base)
+    quiz = SRC / "quizzes" / f"{query.removeprefix('set=')}.json"
+    if base == "code-quiz" and quiz.exists():     # name the quiz set, because a lesson can have two
+        title = json.loads(quiz.read_text(encoding="utf-8"))["title"]
     return (f'<div class="embed"><iframe class="embed-frame" src="../interactives/{e(base)}-embed.html{e(q)}" '
             f'title="{e(title)}" loading="lazy" allow="clipboard-write"></iframe>'
             f'<a class="embed-open" href="../interactives/{e(base)}.html{e(q)}" target="_blank" rel="noopener">'
@@ -224,7 +227,8 @@ def rich(content, placeholder, want_tool_slot):
     if content.get("video"):
         out.append(video_block(content["video"]))
     if content.get("embed"):
-        out.append(embed_block(content["embed"]))
+        many = content["embed"] if isinstance(content["embed"], list) else [content["embed"]]
+        out += [embed_block(slug) for slug in many]
     if content.get("frame"):
         out.append(frame_block(content["frame"]))
     if content.get("toolPlaceholder"):
@@ -387,11 +391,19 @@ def build():
         n = len(u["lessons"])
         unit_crumb = (u["name"], "index.html")
 
-        cards = "".join(
+        cards = [
             f'<li><a class="lesson-card" href="lesson-{i:02d}.html"><span class="card-top">'
             f'<span class="num">Lesson {i}</span></span>'
             f'<span class="t">{e(lesson_title(l))}</span></a></li>'
-            for i, l in enumerate(u["lessons"], 1))
+            for i, l in enumerate(u["lessons"], 1)]
+        if u.get("sections"):       # lessons grouped under headings (site.json: sections)
+            grid, done = "", 0
+            for s in u["sections"]:
+                grid += (f'<h3 class="section-sub">{e(s["title"])}</h3>'
+                         f'<ol class="lesson-grid" start="{done + 1}">{"".join(cards[done:done + s["lessons"]])}</ol>')
+                done += s["lessons"]
+        else:
+            grid = f'<ol class="lesson-grid">{"".join(cards)}</ol>'
         intro = (f'<p>{e(u["intro"])}</p>' if u["intro"] and "to be added" not in u["intro"]
                  else '<p class="placeholder">Unit introduction to be added.</p>')
         goal = (f'<p>{e(u["goal"])}</p>' if u.get("goal")
@@ -404,7 +416,7 @@ def build():
                 f'<section class="big-goal" aria-label="Unit goal"><h2>By the end of this unit</h2>{goal}</section>'
                 f'{booklet}'
                 f'<section aria-labelledby="lessons-h"><h2 id="lessons-h" class="section-h">Lessons</h2>'
-                f'<ol class="lesson-grid">{cards}</ol></section>')
+                f'{grid}</section>')
         (d / "index.html").write_text(page(u["name"], "../", [("Home", "../index.html"), unit_crumb], body), encoding="utf-8")
 
         for i, l in enumerate(u["lessons"], 1):
@@ -432,6 +444,9 @@ def build_interactives():
         return
     d = OUT / "interactives"
     d.mkdir(exist_ok=True)
+    # Every quiz set (quizzes/<set>.json), for the code quiz.
+    sets = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in sorted((SRC / "quizzes").glob("*.json"))}
+    (d / "quizzes.js").write_text("window.Y9_QUIZZES=" + json.dumps(sets, ensure_ascii=False) + ";\n", encoding="utf-8")
     for it in items:
         tool = (SRC / "interactives" / f"{it['slug']}.html").read_text(encoding="utf-8")
         body = (f'<div class="page-head"><h1>{e(it["title"])}</h1></div>{tool}')

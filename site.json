@@ -15,7 +15,32 @@
       "slug": "programming",
       "name": "Programming",
       "intro": "Unit introduction to be added.",
-      "goal": ""
+      "goal": "",
+      "workbook": {
+        "file": "pr-workbook.pdf"
+      },
+      "sections": [
+        {
+          "title": "Reading code",
+          "lessons": 2
+        },
+        {
+          "title": "Tracing code",
+          "lessons": 2
+        },
+        {
+          "title": "Debugging code",
+          "lessons": 2
+        },
+        {
+          "title": "Writing code",
+          "lessons": 3
+        },
+        {
+          "title": "Code for humans",
+          "lessons": 3
+        }
+      ]
     },
     {
       "slug": "vector-character",
@@ -72,6 +97,10 @@
     {
       "slug": "colour-mixer",
       "title": "Colour mixer"
+    },
+    {
+      "slug": "code-quiz",
+      "title": "Code quiz"
     }
   ]
 }

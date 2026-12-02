@@ -219,3 +219,7 @@ pre.code .cl{padding:0 16px;white-space:pre;color:#000}
 .xframe-box{max-width:806px;align-self:center}
 .xframe-box[data-w]{max-width:766px}
 .video{max-width:860px;margin-left:auto;margin-right:auto}
+
+/* Headings that group lessons on a unit page */
+.section-sub{margin-top:24px;font-size:1.2rem}
+.section-sub+.lesson-grid{margin-top:12px}

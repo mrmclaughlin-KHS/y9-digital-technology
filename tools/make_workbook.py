@@ -12,9 +12,13 @@ Usage: python3 tools/make_workbook.py                     (every unit that has a
        python3 tools/make_workbook.py computer-science    (one unit)
 Needs: pip install -r requirements.txt ; python3 -m playwright install chromium
 The fonts come from the fonts/ folder, so the PDF looks the same on any computer.
-If any page's content is too tall for A4, it stops and says which page, instead of making a PDF.
+A worksheet can show a quiz with <div data-quiz="reading-1"></div>. The questions come from quizzes/reading-1.json,
+so the workbook and the site always have the same questions. Students circle an answer. The choices are
+mixed up (the same way every time), with the right answer spread evenly over A, B, C and D.
+
+If any page's content is too tall for A4, or a line of code is too wide, it stops and says which page, instead of making a PDF.
 """
-import io, json, re, sys
+import html, io, json, random, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
@@ -34,19 +38,74 @@ FONTS = "".join(
 HIDE = ".side-tag{visibility:hidden}"
 
 
+QUIZ = """
+[data-quiz]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6mm}
+.qcol{display:flex;flex-direction:column;justify-content:space-between;gap:2mm}   /* each question is only as tall as it needs */
+.pq{display:flex;flex-direction:column;gap:.8mm;min-width:0}
+.pq p{font-size:8.8pt;font-weight:600;line-height:4mm}
+.pq .work{display:flex;flex-wrap:wrap;gap:1mm;flex:1}
+.pq pre{background:#f3f6f8;padding:.8mm 1.5mm;font-size:9pt;line-height:3.65mm;overflow:hidden;flex:none;min-width:37mm;max-width:100%}
+/* The choices: A B over C D, beside the code, or under it if the code is wide. */
+.pq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;flex:1 1 0;min-width:0}
+.pq .opts div{display:flex;align-items:center;gap:1mm;padding-left:1mm;border:1px solid var(--lb);margin:0 -1px -1px 0;min-height:5mm;
+  font:8.4pt/3.5mm Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;white-space:pre-wrap;overflow:hidden}
+.pq .opts b{flex:none;width:2.6mm;font-family:Montserrat,Arial,sans-serif;color:var(--navy);font-weight:600}
+.pq .wide .opts{flex:none;width:100%}
+"""
+
+
 class TooTall(Exception):
     pass
 
 
-def render(page, html):
-    page.goto(html.as_uri())
-    page.add_style_tag(content=FONTS + HIDE)
+def quiz_html(name):
+    """The questions of one quiz set, numbered down the first column and then the second."""
+    def text(s):
+        return html.escape(s, quote=False)
+
+    quiz = json.loads((ROOT / "quizzes" / f"{name}.json").read_text(encoding="utf-8"))
+    def choices(q):
+        options = [o for o in q["options"] if o != q["answer"]]
+        dice.shuffle(options)
+        options.insert(places.pop(), q["answer"])
+        return "".join(f"<div><b>{letter}</b><span>{text(o)}</span></div>" for letter, o in zip("ABCDEFGH", options))
+
+    dice = random.Random(name)
+    places = []                  # where each right answer goes
+    while len(places) < len(quiz["questions"]):
+        places += [0, 1, 2, 3]
+    places = [min(p, len(q["options"]) - 1) for p, q in zip(places, quiz["questions"])]
+    dice.shuffle(places)
+
+    def wide(q):
+        return " wide" if max(map(len, q.get("code", "").split("\n"))) > 30 else ""
+
+    cells = [
+        f'<div class="pq"><p>{n}. {text(q.get("question") or "What does this program output?")}</p>'
+        f'<div class="work{wide(q)}"><pre>{text(q.get("code", ""))}</pre><div class="opts">{choices(q)}</div></div></div>'
+        for n, q in enumerate(quiz["questions"], 1)]
+    half = (len(cells) + 1) // 2
+    columns = "".join(f'<div class="qcol">{"".join(col)}</div>' for col in (cells[:half], cells[half:]))
+    return {"columns": columns}
+
+
+def render(page, html_file):
+    page.goto(html_file.as_uri())
+    for name in page.evaluate("[...document.querySelectorAll('[data-quiz]')].map(d => d.dataset.quiz)"):
+        page.evaluate("""([name, q]) => {
+            const d = document.querySelector(`[data-quiz="${name}"]`);
+            d.innerHTML = q.columns;
+        }""", [name, quiz_html(name)])
+    page.add_style_tag(content=FONTS + HIDE + QUIZ)
     page.evaluate("document.fonts.ready")
     page.wait_for_timeout(300)
     tall = page.evaluate("[...document.querySelectorAll('.sheet')].map((s, i) => s.scrollHeight > s.clientHeight + 1 ? i + 1 : 0).filter(Boolean)")
     if tall:
-        raise TooTall(f"{html.relative_to(ROOT)}: side {', '.join(map(str, tall))} is too tall for A4. "
+        raise TooTall(f"{html_file.relative_to(ROOT)}: side {', '.join(map(str, tall))} is too tall for A4. "
                       "Shorten the wording or remove a line, then try again.")
+    wide = page.evaluate("[...document.querySelectorAll('pre, .pq .work, .pq .opts div')].filter(p => p.scrollWidth > p.clientWidth + 1).map(p => p.textContent)")
+    if wide:
+        raise TooTall(f"{html_file.relative_to(ROOT)}: this is too wide for its box: {wide[0]!r}")
     return PdfReader(io.BytesIO(page.pdf(format="A4", print_background=True, prefer_css_page_size=True)))
 
 

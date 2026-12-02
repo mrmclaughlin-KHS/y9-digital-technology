@@ -220,8 +220,14 @@
           }
         },
         "embed": {
-          "type": "string",
-          "description": "An interactive from this site, by its slug in site.json (for example \"colour-mixer\"). Add ?mode=... for options."
+          "type": [
+            "string",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "An interactive from this site, by its slug in site.json (for example \"colour-mixer\"). Add ?mode=... for options. Use a list to show more than one."
         },
         "frame": {
           "$ref": "#/definitions/frame"

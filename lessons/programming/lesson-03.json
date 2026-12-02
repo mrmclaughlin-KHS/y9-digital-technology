@@ -3,10 +3,7 @@
   "code": "PR1",
   "_source": "MOCK-UP for review, 26 Nov. Fills PR1 gaps not in the supplied material: input/output, text/number/Boolean types, Run-Investigate-Modify-Make (PRIMM), students explain an output. All content by Claude except Quiz Set 4 (Do now).",
   "intention": "run and change Python programs that use input and different types of data.",
-  "doNow": {
-    "text": "Do Quiz Set 4. It checks what you learned about loops.",
-    "toolPlaceholder": "Quiz Set 4 (10 questions, instant feedback): interactive quiz to be built."
-  },
+  "doNow": [],
   "cycles": [
     {
       "iDo": {
@@ -58,6 +55,5 @@
       "Is True text, a number or a Boolean?"
     ],
     "handIn": "your workbook."
-  },
-  "credit": "Some Do now material prepared by a KHS teacher."
+  }
 }

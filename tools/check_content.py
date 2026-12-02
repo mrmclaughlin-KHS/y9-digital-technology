@@ -7,7 +7,7 @@ If it finds a problem, it says which file, lesson and part, and nothing is publi
 Each lesson is its own file: lessons/<unit>/lesson-01.json, lesson-02.json, and so on.
 The number in the file name sets the lesson's place in the unit.
 """
-import json, re, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,6 +31,43 @@ def where(label, path):
     return " > ".join([label] + [str(p + 1) if isinstance(p, int) else str(p) for p in path])
 
 
+def check_quiz(f):
+    """Checks one quiz set. Runs each program in Python, to be sure the answer given is what it really outputs."""
+    rel, problems = f.relative_to(ROOT).as_posix(), []
+    try:
+        questions = json.loads(f.read_text(encoding="utf-8"))["questions"]
+    except json.JSONDecodeError as err:
+        return [f"{rel}, line {err.lineno}: {err.msg}. {JSON_HINT}"]
+    except (KeyError, TypeError):
+        return [f"{rel}: it needs a list of \"questions\"."]
+    for n, q in enumerate(questions, 1):
+        label = f"{rel}, question {n}"
+        missing = [k for k in ("options", "answer", "why") if not q.get(k)] + ([] if q.get("code") or q.get("question") else ["code"])
+        if missing:
+            problems.append(f"{label}: missing {', '.join(missing)}.")
+            continue
+        if q["options"].count(q["answer"]) != 1 or len(set(q["options"])) != len(q["options"]):
+            problems.append(f"{label}: the answer must be one of the options, and no option can appear twice.")
+        strays = [k for k in q.get("feedback", {}) if k not in q["options"] or k == q["answer"]]
+        if strays:
+            problems.append(f"{label}: feedback for {strays[0]!r}, which isn't one of the wrong options.")
+        if q.get("code"):
+            # "value": the answer is what that variable holds at the end. Otherwise it's what the program outputs.
+            # "output" is the exact output, when the answer says it in words (such as "Nothing is printed").
+            want, code = q.get("output", q["answer"]), q["code"]
+            if q.get("value"):
+                code += f"\nprint('=END=')\nprint({q['value']})"
+            try:
+                run = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", code], stdin=subprocess.DEVNULL,
+                                     capture_output=True, text=True, encoding="utf-8", timeout=10)
+                got = run.stdout.split("=END=\n")[-1].rstrip("\n") if run.returncode == 0 else f"an error ({run.stderr.strip().splitlines()[-1]})"
+            except subprocess.TimeoutExpired:
+                got = "nothing: it never stops"
+            if got != want:
+                problems.append(f"{label}: the answer is {q['answer']!r}, but the program gives {got!r}.")
+    return problems
+
+
 def check():
     problems = []
     try:
@@ -42,6 +79,10 @@ def check():
     for i in site.get("interactives", []):
         if not (ROOT / "interactives" / f"{i['slug']}.html").exists():
             problems.append(f"site.json: interactive '{i['slug']}' has no file interactives/{i['slug']}.html")
+
+    quizzes = sorted((ROOT / "quizzes").glob("*.json"))
+    for f in quizzes:
+        problems += check_quiz(f)
 
     try:
         import jsonschema
@@ -57,6 +98,10 @@ def check():
         if not files:
             problems.append(f"{name}: no lesson files. Add lessons/{unit['slug']}/lesson-01.json.")
             continue
+
+        if unit.get("sections") and sum(s["lessons"] for s in unit["sections"]) != len(files):
+            problems.append(f"site.json: {name}'s sections add up to {sum(s['lessons'] for s in unit['sections'])} lessons, "
+                            f"but there are {len(files)} lesson files.")
 
         # File names must be lesson-01.json, lesson-02.json, ... with no gaps.
         for stray in sorted(set(folder.glob("*.json")) - set(files)):
@@ -95,16 +140,25 @@ def check():
                 continue
             if l.get("workbook") and not (ROOT / "worksheets" / f"{prefix}-lesson-{n:02d}.html").exists():
                 problems.append(f"{label}: marked \"workbook\": true but worksheets/{prefix}-lesson-{n:02d}.html is missing.")
-            for c_i, c in enumerate(l.get("cycles") or [], 1):
+            elif l.get("workbook"):
+                for name in re.findall(r'data-quiz="([^"]*)"', (ROOT / "worksheets" / f"{prefix}-lesson-{n:02d}.html").read_text(encoding="utf-8")):
+                    if name not in [q.stem for q in quizzes]:
+                        problems.append(f"worksheets/{prefix}-lesson-{n:02d}.html: there is no quizzes/{name}.json.")
+            dn = l.get("doNow")
+            for c_i, c in enumerate(([{"doNow": dn}] if isinstance(dn, dict) else []) + (l.get("cycles") or []), 0 if isinstance(dn, dict) else 1):
                 for phase, content in (c.items() if isinstance(c, dict) else []):
                     diagram = content.get("diagram") if isinstance(content, dict) else None
                     if isinstance(diagram, dict) and not (ROOT / "diagrams" / f"{diagram.get('name')}.svg").exists():
                         problems.append(f"{label} > cycles > {c_i} > {phase}: there is no diagrams/{diagram.get('name')}.svg.")
-                    if isinstance(content, dict) and content.get("embed"):
-                        base = content["embed"].split("?")[0]
+                    embeds = content.get("embed") if isinstance(content, dict) else None
+                    spot = f"{label} > {'' if phase == 'doNow' else f'cycles > {c_i} > '}{phase}"
+                    for embed in [embeds] if isinstance(embeds, str) else embeds or []:
+                        base = embed.split("?")[0]
+                        m = re.search(r"[?&]set=([^&]+)", embed)
+                        if base == "code-quiz" and (not m or m.group(1) not in [q.stem for q in quizzes]):
+                            problems.append(f"{spot}: there is no quizzes/{m.group(1) if m else '(none)'}.json.")
                         if base not in slugs:
-                            problems.append(f"{label} > cycles > {c_i} > {phase}: embed '{base}' "
-                                            "isn't one of the interactives listed in site.json.")
+                            problems.append(f"{spot}: embed '{base}' isn't one of the interactives listed in site.json.")
     return problems
 
 

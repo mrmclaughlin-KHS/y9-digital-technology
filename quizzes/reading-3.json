@@ -1,0 +1,156 @@
+{
+  "title": "Quiz Set 3: While loops",
+  "credit": {
+    "text": "Questions from Techquity",
+    "url": "https://www.techquity.co.nz/",
+    "licence": "CC BY-NC-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "changes": "Sorted by topic, and changed to fit this quiz tool."
+  },
+  "questions": [
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 0\nwhile x < 3:\n    x = x + 1\nprint(x)",
+      "answer": "3",
+      "value": "x",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "0"
+      ],
+      "why": "The variable increments through 1, 2, and finally 3, at which point 3 < 3 is False and the loop terminates.",
+      "feedback": {
+        "2": "When x reaches 2, 2 < 3 is still True, so the loop executes one more time.",
+        "4": "Once x reaches 3, the condition 3 < 3 becomes False, stopping the loop immediately.",
+        "0": "The loop condition is initially True, so x is modified."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 3\nwhile x > 0:\n    x = x - 1\nprint(x)",
+      "answer": "0",
+      "value": "x",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "3"
+      ],
+      "why": "x decrements from 3 to 2, 1, and then 0; once x is 0, 0 > 0 is False and the loop stops.",
+      "feedback": {
+        "1": "When x is 1, 1 > 0 is True, so x subtracts 1 once more to reach 0.",
+        "-1": "The condition stops the loop as soon as x reaches 0; it does not drop below zero.",
+        "3": "This ignores the loop execution entirely."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "n = 1\nwhile n <= 2:\n    print(n)\n    n = n + 1",
+      "answer": "1 then 2",
+      "output": "1\n2",
+      "options": [
+        "1 then 2",
+        "1 then 2 then 3",
+        "1 only",
+        "2 only"
+      ],
+      "why": "The loop prints 1 and adds 1, then prints 2 and adds 1; then 3 <= 2 is False so it stops.",
+      "feedback": {
+        "1 then 2 then 3": "When n becomes 3, 3 <= 2 evaluates to False, so 3 is never printed.",
+        "1 only": "After n becomes 2, the condition 2 <= 2 is still True, allowing a second print.",
+        "2 only": "The first print occurs when n is still 1, before any increment happens."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 5\nwhile x < 3:\n    x = x + 1\nprint(x)",
+      "answer": "5",
+      "value": "x",
+      "options": [
+        "5",
+        "6",
+        "3",
+        "0"
+      ],
+      "why": "The condition 5 < 3 is False from the very beginning, so the while loop never runs.",
+      "feedback": {
+        "6": "This assumes the loop executes once, but the condition fails on the initial check.",
+        "3": "This confuses the boundary number with the variable's value.",
+        "0": "The variable is not reset when a while condition evaluates to False."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 1\nwhile x < 4:\n    x = x + 1\nprint(x)",
+      "answer": "4",
+      "value": "x",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "1"
+      ],
+      "why": "x increments through 2, 3, and 4; once x is 4, 4 < 4 evaluates to False.",
+      "feedback": {
+        "3": "When x is 3, 3 < 4 is still True, so the loop increments x one more time.",
+        "5": "Once x reaches 4, 4 < 4 is False, so the loop terminates immediately without another step.",
+        "1": "Because the initial condition 1 < 4 is True, the loop body modifies x."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 4\nwhile x > 1:\n    x = x - 1\nprint(x)",
+      "answer": "1",
+      "value": "x",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "4"
+      ],
+      "why": "x decrements from 4 to 3, then 2, then 1; when x is 1, 1 > 1 is False and the loop exits.",
+      "feedback": {
+        "0": "Once x reaches 1, the condition 1 > 1 fails, so subtraction stops before reaching 0.",
+        "2": "When x is 2, 2 > 1 is True, so x decreases one more time to 1.",
+        "4": "The loop runs because 4 > 1 is True initially, changing the value of x."
+      }
+    },
+    {
+      "question": "What is the output of this code?",
+      "code": "n = 0\nwhile n < 2:\n    print(n)\n    n = n + 1",
+      "answer": "0 then 1",
+      "output": "0\n1",
+      "options": [
+        "0 then 1",
+        "1 then 2",
+        "0 then 1 then 2",
+        "0 only"
+      ],
+      "why": "The loop prints 0 and increments to 1, then prints 1 and increments to 2, where 2 < 2 terminates the loop.",
+      "feedback": {
+        "1 then 2": "The first print executes while n is still 0, before the increment occurs.",
+        "0 then 1 then 2": "When n becomes 2, the condition 2 < 2 is False, so 2 is never printed.",
+        "0 only": "When n is 1, 1 < 2 is still True, allowing a second iteration."
+      }
+    },
+    {
+      "question": "What is the value of x at the end of this code?",
+      "code": "x = 8\nwhile x < 4:\n    x = x + 2\nprint(x)",
+      "answer": "8",
+      "value": "x",
+      "options": [
+        "8",
+        "10",
+        "4",
+        "0"
+      ],
+      "why": "Because 8 < 4 is False immediately, the loop body never runs and x remains 8.",
+      "feedback": {
+        "10": "This assumes the loop executes once, but the condition is checked and fails first.",
+        "4": "The comparison value 4 is not assigned to x.",
+        "0": "A False while condition skips the loop; it does not clear the variable."
+      }
+    }
+  ]
+}
