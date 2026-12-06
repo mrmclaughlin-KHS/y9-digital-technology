@@ -42,8 +42,7 @@
     "questions": [
       "Write Hi in binary, using 8 bits for each character.",
       "Why must every computer use the same codes?"
-    ],
-    "handIn": "your workbook."
+    ]
   },
   "workbook": true
 }

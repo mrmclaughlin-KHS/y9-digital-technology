@@ -152,7 +152,13 @@ def frame_block(f):
     """Another site's page shown inside the lesson (only where that site allows it), with a link fallback."""
     url, title = f["url"], f.get("title", "Activity")
     ratio = f.get("ratio", "4/3")
-    fit, attrs, script = f.get("fit"), "", ""
+    fit, attrs, script, box = f.get("fit"), "", "", "xframe-box"
+    if f.get("size") == "full":     # fills the box's width and the screen's height, at full size (our own tools)
+        return (f'{VIDEO_DETECT}<div class="xframe">'
+                f'<p class="vblocked"><a href="{e(url)}" target="_blank" rel="noopener">Open the {e(title)} ↗</a></p>'
+                f'<div class="xframe-box full"><iframe src="{e(url)}" title="{e(title)}" '
+                f'allow="fullscreen" allowfullscreen></iframe></div>'
+                f'<a class="embed-open" href="{e(url)}" target="_blank" rel="noopener">Open the {e(title)} ↗</a></div>')
     if fit:     # show the site at the size it needs, scaled to the page (see FRAME_FIT)
         ratio = f'{fit["width"]}/{fit["height"]}'
         attrs = f' data-w="{int(fit["width"])}" data-h="{int(fit["height"])}" data-phone="{int(fit["phoneHeight"])}"'
@@ -206,7 +212,7 @@ def rich(content, placeholder, want_tool_slot):
     if isinstance(content, str):
         content = {"text": content}
     out = []
-    if not content.get("text") and not content.get("steps"):
+    if not any(content.get(k) for k in ("text", "steps", "code", "video", "embed", "frame", "prompts", "diagram", "tools")):
         out.append(f"<p>{PH(placeholder)}</p>")
     if content.get("text"):
         out.append(f'<p class="lead">{e(content["text"])}</p>')
@@ -296,8 +302,8 @@ def lesson_sections(l):
          "".join(f'<li>{PH(f"Exit question {k} to be added.")}</li>' for k in (1, 2))
     intro = f'<p class="lead">{e(ep["text"])}</p>' if ep.get("text") else ""
     hand_in = f'<p class="note"><strong>Hand in:</strong> {e(ep["handIn"])}</p>' if ep.get("handIn") else ""
-    link = (f'<a class="btn" href="{e(ep["link"])}" target="_blank" rel="noopener">Hand in your exit pass</a>' if ep.get("link")
-            else ("" if ep.get("handIn") else f'<p class="small-note">{PH("Hand-in link goes here, if used.")}</p>'))
+    # No hand-in line by default: the teacher says how to hand in (teacher, 2 Dec).
+    link = f'<a class="btn" href="{e(ep["link"])}" target="_blank" rel="noopener">Hand in your exit pass</a>' if ep.get("link") else ""
     out.append(f"""
 <section class="phase bookend" aria-labelledby="exit-pass">
   <div class="phase-head"><h2 id="exit-pass">{e(ep.get("title") or "Exit pass")}</h2><span class="sub">Before you go</span></div>
@@ -368,6 +374,9 @@ def build():
     (OUT / "css").mkdir(parents=True, exist_ok=True)
     shutil.copy(SRC / "site.css", OUT / "css" / "site.css")
     shutil.copytree(SRC / "assets", OUT / "assets", dirs_exist_ok=True)
+    # A folder in interactives/ is a whole tool with its own files (such as python-debug), copied as it is.
+    for tool in (p for p in (SRC / "interactives").iterdir() if p.is_dir()):
+        shutil.copytree(tool, OUT / "interactives" / tool.name, dirs_exist_ok=True)
     (OUT / "worksheets").mkdir(exist_ok=True)
     # The unit workbooks are the only printables.
     for pdf in (SRC / "worksheets").glob("*-workbook.pdf"):

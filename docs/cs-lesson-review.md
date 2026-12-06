@@ -21,7 +21,7 @@ Updated 30 Nov 2026.
 ### Questions
 - [x] **Lesson 2:** the teacher tests only one or two algorithms, and the We do onward builds on those (teacher, 30 Nov).
 - [x] **Lesson 3:** the Sorting Lab's own text no longer starts with "Challenge:" (30 Nov).
-- [x] **Exit pass hand-in:** every lesson now shows "Hand in: your workbook." (teacher, 30 Nov). This replaced Lesson 2's "your first algorithm and your perfected algorithm", which are both in the workbook.
+- [x] **Exit pass hand-in:** no lesson shows a hand-in line; the teacher says how to hand in (teacher, 2 Dec). It was "Hand in: your workbook." on every lesson (30 Nov), removed because the workbook is optional. This replaced Lesson 2's "your first algorithm and your perfected algorithm", which are both in the workbook.
 - [ ] **Lesson 6:** does the Cisco Binary Game open on a school Chromebook without a login?
 - [x] **Lessons 5–6:** no physical binary cards (teacher, 1 Dec).
 - [x] **Lesson 5:** the plan's "how does an extra bit change the range?" is covered by the workbook's "More bits" questions and exit question 2, with no extra We do step (teacher, 1 Dec).

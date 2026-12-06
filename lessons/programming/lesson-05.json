@@ -1,19 +1,49 @@
 {
-  "title": "",
-  "code": "PR2",
-  "_note": "Dummy lesson: fill in each part. Empty parts show on the site as marked placeholders.",
-  "intention": "",
+  "title": "Debugging error messages",
+  "code": "PR3",
+  "_source": "Mock-up 3 Dec (Claude, for the teacher to check). Video from Techquity's Debugging code page (SRCodes; its worked examples change from syntax to logic errors at 4:15). Exercises are our own draft sets in interactives/python-debug/sets/; the We do programs are the first three in the set. Do now to come back to. No Challenge for now (teacher, 3 Dec).",
+  "intention": "read an error message to find and fix a mistake.",
   "doNow": [],
   "cycles": [
     {
-      "iDo": "",
-      "weDo": "",
-      "youDo": "",
-      "stretch": ""
+      "iDo": {
+        "text": "An error message means Python has stopped. A syntax error is code that Python can't understand, like a missing bracket. A name error is a name Python doesn't know, like a misspelt variable. Watch the first part of the video. Your teacher will stop to talk about it.",
+        "video": {
+          "id": "BotyLf1BpnI",
+          "title": "Debugging Python for Beginners",
+          "start": 0,
+          "end": 255
+        }
+      },
+      "weDo": {
+        "text": "Spot the error in each program. Then fix it in the Python debugging tool: change one thing, then run it again.",
+        "code": [
+          "name = \"Aroha\"\nprint(\"Kia ora \" + name",
+          "score = 72\nif score >= 50\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
+          "fruit = \"kiwifruit\"\nprint(\"I like\", friut)"
+        ],
+        "tools": [
+          {
+            "label": "Python debugging tool",
+            "url": "../interactives/python-debug/index.html?set=errors"
+          }
+        ]
+      },
+      "youDo": {
+        "frame": {
+          "url": "../interactives/python-debug/index.html?set=errors",
+          "title": "Python debugging tool",
+          "size": "full"
+        }
+      },
+      "stretch": false
     }
   ],
   "exitPass": {
-    "questions": [],
-    "handIn": "your workbook."
-  }
+    "questions": [
+      "This line gives an error message: print(\"Kia ora) What is the mistake, and how do you fix it?",
+      "Why should you change only one thing before you run the program again?"
+    ]
+  },
+  "credit": "Video by SRCodes, from Techquity (techquity.co.nz). The Python debugging tool is based on Steve Rodkiss's Python Debug Exercises."
 }

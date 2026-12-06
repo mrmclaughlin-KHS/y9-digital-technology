@@ -63,6 +63,7 @@ Other rules:
 - Each one gets a site page and a bare `-embed.html` copy for embedding in a lesson or a Google Site. The embeds resize themselves.
 - Add one to a lesson with `"embed": "<slug>"`, or `"embed": "<slug>?mode=..."` for options.
 - Use no outside libraries, and make sure they work on school Chromebooks, on phones and on a projector.
+  - One exception (teacher, 3 Dec 2026): `interactives/python-debug/`, our copy of Steve Rodkiss's Python debugging tool, loads real Python (Pyodide) and its code editor from the internet. It's a whole folder, copied to the site as it is; its exercise sets are in `interactives/python-debug/sets/`.
 - Check answers and logic with a script before saying a tool works.
 
 ## Branding: KHS Brand Guidelines 2025, light touch

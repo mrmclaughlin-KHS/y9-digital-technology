@@ -112,8 +112,7 @@
   "exitPass": {
     "questions": [
       "Pick one quiz question you got wrong. Explain what the code does, line by line."
-    ],
-    "handIn": "your workbook."
+    ]
   },
   "credit": "Video, quizzes and extension links from Techquity (techquity.co.nz). Slides and teacher notes prepared by a KHS teacher."
 }

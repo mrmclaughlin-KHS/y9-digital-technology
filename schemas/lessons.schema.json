@@ -29,11 +29,11 @@
         "url"
       ],
       "additionalProperties": false,
-      "description": "An outside website shown inside the page, with a link to open it if it's blocked.",
+      "description": "A website shown inside the page, with a link to open it if it's blocked: an outside site, or a whole-folder tool of our own in interactives/ (such as ../interactives/python-debug/index.html).",
       "properties": {
         "url": {
           "type": "string",
-          "pattern": "^https?://"
+          "pattern": "^(https?://|[.][.]/interactives/[a-z0-9-]+/)"
         },
         "title": {
           "type": "string",
@@ -42,6 +42,10 @@
         "ratio": {
           "type": "string",
           "description": "Width/height, for example \"4/3\" or \"16/9\"."
+        },
+        "size": {
+          "enum": ["full"],
+          "description": "full: fill the box's width and the screen's height, at full size. For our own tools, such as the Python debugging tool."
         },
         "fit": {
           "type": "object",

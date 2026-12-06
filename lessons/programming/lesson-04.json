@@ -1,19 +1,44 @@
 {
-  "title": "",
+  "title": "Tracing loops",
   "code": "PR2",
-  "_note": "Dummy lesson: fill in each part. Empty parts show on the site as marked placeholders.",
-  "intention": "",
+  "_source": "Written 3 Dec from the agreed plan (teacher): video from 5:55, then trace together, then trace on your own in Techquity's Python Trace Table Studio (J-Gottschalk-NZ) or the workbook. Intention, instructions, Challenge and exit pass by Claude (check). Do now to come back to. You do simplified to the tool alone, at full size (teacher, 3 Dec).",
+  "workbook": true,
+  "intention": "trace while loops and for loops line by line.",
   "doNow": [],
   "cycles": [
     {
-      "iDo": "",
-      "weDo": "",
-      "youDo": "",
-      "stretch": ""
+      "iDo": {
+        "text": "Watch the rest of the video, about loops. Your teacher will stop to talk about it.",
+        "video": {
+          "id": "V2B6aELp_Ps",
+          "title": "Tracing Code In Python",
+          "start": 355
+        }
+      },
+      "weDo": {
+        "text": "Trace Exercise 3 and Exercise 6 together. A loop repeats lines, so a line number can appear in more than one row.",
+        "tools": [
+          {
+            "label": "Python Trace Table Studio",
+            "url": "https://j-gottschalk-nz.github.io/2027_MHS_Widgets/python_code_trace_table_widget.html"
+          }
+        ]
+      },
+      "youDo": {
+        "frame": {
+          "url": "https://j-gottschalk-nz.github.io/2027_MHS_Widgets/python_code_trace_table_widget.html",
+          "title": "Python Trace Table Studio",
+          "size": "full"
+        }
+      },
+      "stretch": "Choose Custom Code in the tool. Write a short loop of your own, then trace it."
     }
   ],
   "exitPass": {
-    "questions": [],
-    "handIn": "your workbook."
-  }
+    "questions": [
+      "In Exercise 14, the condition on line 2 is checked 4 times, but line 3 runs only 3 times. Why?",
+      "Why does a trace table often have more rows than the program has lines?"
+    ]
+  },
+  "credit": "Video and trace table exercises from Techquity (techquity.co.nz). Python Trace Table Studio by J-Gottschalk-NZ."
 }

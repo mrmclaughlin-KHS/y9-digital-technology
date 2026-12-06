@@ -1,0 +1,139 @@
+{
+  "greeting": {
+    "title": "Greeting",
+    "instructions": "Run it. Read the error message, then fix the program. It should print: Kia ora Aroha",
+    "code": "name = \"Aroha\"\nprint(\"Kia ora \" + name",
+    "hint": "Count the brackets. Every ( needs a ).",
+    "tests": [
+      {
+        "expect": "Kia ora Aroha"
+      }
+    ]
+  },
+  "pass-mark": {
+    "title": "Pass mark",
+    "instructions": "Run it. Read the error message, then fix the program. It should print: Pass",
+    "code": "score = 72\nif score >= 50\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
+    "hint": "An if line ends with a colon.",
+    "tests": [
+      {
+        "expect": "Pass",
+        "reject": [
+          "Try again"
+        ]
+      }
+    ]
+  },
+  "favourite-fruit": {
+    "title": "Favourite fruit",
+    "instructions": "Run it. Read the error message, then fix the program. It should print: I like kiwifruit",
+    "code": "fruit = \"kiwifruit\"\nprint(\"I like\", friut)",
+    "hint": "Check the spelling of each name.",
+    "tests": [
+      {
+        "expect": "I like kiwifruit"
+      }
+    ]
+  },
+  "team-name": {
+    "title": "Team name",
+    "instructions": "Run it. Read the error message, then fix the program. It should print: Go Kea",
+    "code": "team = \"Kea\nprint(\"Go\", team)",
+    "hint": "Text starts and ends with a quote mark.",
+    "tests": [
+      {
+        "expect": "Go Kea"
+      }
+    ]
+  },
+  "countdown": {
+    "title": "Countdown",
+    "instructions": "Run it. Read the error message, then fix the program. It should print: 3, 2, 1 and Lift off!, each on its own line",
+    "code": "count = 3\nwhile count > 0:\nprint(count)\n    count = count - 1\nprint(\"Lift off!\")",
+    "hint": "The lines inside a loop are all indented by the same amount.",
+    "tests": [
+      {
+        "expect": [
+          "3",
+          "2",
+          "1",
+          "Lift off!"
+        ]
+      }
+    ]
+  },
+  "lucky-number": {
+    "title": "Lucky number",
+    "instructions": "Run it. Read the error message, then fix the program. It should print: Lucky number!",
+    "code": "number = 7\nif number = 7:\n    print(\"Lucky number!\")",
+    "hint": "= stores a value. == compares two values.",
+    "tests": [
+      {
+        "expect": "Lucky number!"
+      }
+    ]
+  },
+  "class-list": {
+    "title": "Class list",
+    "instructions": "Run it. Read the error message, then fix the program. It should print: Kia ora Aroha, Kia ora Ben and Kia ora Mei, each on its own line",
+    "code": "names = [\"Aroha\", \"Ben\", \"Mei\"]\nfor name in names:\n    print(\"Kia ora\", Name)",
+    "hint": "Python cares about capital letters. Is Name the same as name?",
+    "tests": [
+      {
+        "expect": [
+          "Kia ora Aroha",
+          "Kia ora Ben",
+          "Kia ora Mei"
+        ]
+      }
+    ]
+  },
+  "points-total": {
+    "title": "Points total",
+    "instructions": "Run it. Read the error message, then fix the program. It should print: Total: 11",
+    "code": "total = 0\nfor points in [4, 2, 5]:\n    total = total + points\nprint('Total:\", total)",
+    "hint": "Use the same kind of quote mark at both ends of the text.",
+    "tests": [
+      {
+        "expect": "Total: 11"
+      }
+    ]
+  },
+  "bus-fare": {
+    "title": "Bus fare",
+    "instructions": "Run it. Read the error message, then fix the program. It should print: Cost: 12",
+    "code": "fare = 3\n riders = 4\nprint(\"Cost:\", fare * riders)",
+    "hint": "Only indent a line when it's inside an if or a loop.",
+    "tests": [
+      {
+        "expect": "Cost: 12"
+      }
+    ]
+  },
+  "rectangle-area": {
+    "title": "Rectangle area",
+    "instructions": "Run it. Read the error message, then fix the program. It should print: Area: 24",
+    "code": "width = 6\nheight = 4\narea = width height\nprint(\"Area:\", area)",
+    "hint": "What sign multiplies two numbers?",
+    "tests": [
+      {
+        "expect": "Area: 24"
+      }
+    ]
+  },
+  "kia-kaha": {
+    "title": "Kia kaha",
+    "instructions": "This program has two mistakes. Fix one, then run it again to find the next. It should print Kia kaha! 3 times.",
+    "code": "count = 0\nwhile count < 3\n    print(\"Kia kaha!\")\n  count = count + 1",
+    "hint": "Fix the first error, then run it again. Python shows only one error at a time.",
+    "tests": [
+      {
+        "expect": [
+          "Kia kaha!",
+          "Kia kaha!",
+          "Kia kaha!"
+        ]
+      }
+    ]
+  }
+}

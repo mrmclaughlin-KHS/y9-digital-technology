@@ -46,8 +46,7 @@
     "questions": [
       "What decimal number does the binary 11001 show?",
       "Why does adding one more bit let you store bigger numbers?"
-    ],
-    "handIn": "your workbook."
+    ]
   },
   "workbook": true,
   "credit": "Binary cards based on the CS Unplugged and CS Field Guide binary cards. Binary Boxing NZ (monteiths.github.io), as used by Techquity (techquity.co.nz)."

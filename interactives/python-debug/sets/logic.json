@@ -1,0 +1,159 @@
+{
+  "next-birthday": {
+    "title": "Next birthday",
+    "instructions": "It runs, but it prints the wrong thing. Run it, find the mistake, and fix it. It should print: Next year you will be 14",
+    "code": "age = 13\nnext_age = age + 2\nprint(\"Next year you will be\", next_age)",
+    "hint": "How many years until next year?",
+    "tests": [
+      {
+        "expect": "Next year you will be 14"
+      }
+    ]
+  },
+  "voting-age": {
+    "title": "Voting age",
+    "instructions": "It runs, but it prints the wrong thing. Run it, find the mistake, and fix it. It should print: 17 cannot vote yet, 18 can vote, 25 can vote. You can vote at 18.",
+    "code": "for age in [17, 18, 25]:\n    if age > 18:\n        print(age, \"can vote\")\n    else:\n        print(age, \"cannot vote yet\")",
+    "hint": "Can someone who is exactly 18 vote? Which sign means \"more than or equal to\"?",
+    "tests": [
+      {
+        "expect": [
+          "17 cannot vote yet",
+          "18 can vote",
+          "25 can vote"
+        ],
+        "reject": [
+          "18 cannot"
+        ]
+      }
+    ]
+  },
+  "points-total": {
+    "title": "Points total",
+    "instructions": "It runs, but it prints the wrong thing. Run it, find the mistake, and fix it. It should print: Total points: 10",
+    "code": "total = 0\nfor points in [3, 5, 2]:\n    total = points\nprint(\"Total points:\", total)",
+    "hint": "Press Debug and watch total. Does it add up, or start again each time?",
+    "tests": [
+      {
+        "expect": "Total points: 10"
+      }
+    ]
+  },
+  "rocket-launch": {
+    "title": "Rocket launch",
+    "instructions": "It runs, but it prints the wrong thing. Run it, find the mistake, and fix it. It should print: 5, 4, 3, 2, 1 and Lift off!, each on its own line",
+    "code": "count = 5\nwhile count > 1:\n    print(count)\n    count = count - 1\nprint(\"Lift off!\")",
+    "hint": "Press Debug. What is count when the loop stops?",
+    "tests": [
+      {
+        "expect": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "Lift off!"
+        ]
+      }
+    ]
+  },
+  "average": {
+    "title": "Average",
+    "instructions": "It runs, but it prints the wrong thing. Run it, find the mistake, and fix it. It should print: Average: 8.0",
+    "code": "a = 6\nb = 10\naverage = a + b / 2\nprint(\"Average:\", average)",
+    "hint": "Python divides before it adds. Brackets make it add first.",
+    "tests": [
+      {
+        "expect": "Average: 8.0"
+      }
+    ]
+  },
+  "warmer-day": {
+    "title": "Warmer day",
+    "instructions": "It runs, but it prints the wrong thing. Run it, find the mistake, and fix it. It should print: Tuesday was warmer. Monday was 18 degrees and Tuesday was 22.",
+    "code": "monday = 18\ntuesday = 22\nif monday > tuesday:\n    print(\"Tuesday was warmer\")\nelse:\n    print(\"Monday was warmer\")",
+    "hint": "Read each print line. Does it match its check?",
+    "tests": [
+      {
+        "expect": "Tuesday was warmer",
+        "reject": [
+          "Monday was warmer"
+        ]
+      }
+    ]
+  },
+  "five-times-table": {
+    "title": "Five times table",
+    "instructions": "It runs, but it prints the wrong thing. Run it, find the mistake, and fix it. It should print: the 5 times table, from 1 x 5 = 5 to 10 x 5 = 50",
+    "code": "for i in range(1, 10):\n    print(i, \"x 5 =\", i * 5)",
+    "hint": "range stops just before its second number.",
+    "tests": [
+      {
+        "expect": [
+          "1 x 5 = 5",
+          "2 x 5 = 10",
+          "3 x 5 = 15",
+          "4 x 5 = 20",
+          "5 x 5 = 25",
+          "6 x 5 = 30",
+          "7 x 5 = 35",
+          "8 x 5 = 40",
+          "9 x 5 = 45",
+          "10 x 5 = 50"
+        ]
+      }
+    ]
+  },
+  "full-bus": {
+    "title": "Full bus",
+    "instructions": "It runs, but it prints the wrong thing. Run it, find the mistake, and fix it. It should print: 38 people: there is room, 40 people: the bus is full, 42 people: the bus is full. The bus has 40 seats.",
+    "code": "seats = 40\nfor people in [38, 40, 42]:\n    if people > seats:\n        print(people, \"people: the bus is full\")\n    else:\n        print(people, \"people: there is room\")",
+    "hint": "Is a bus with 40 people on 40 seats full?",
+    "tests": [
+      {
+        "expect": [
+          "38 people: there is room",
+          "40 people: the bus is full",
+          "42 people: the bus is full"
+        ],
+        "reject": [
+          "40 people: there is room"
+        ]
+      }
+    ]
+  },
+  "double-it": {
+    "title": "Double it",
+    "instructions": "This program should double the number you type. Type 4, and it should print: Double is 8",
+    "code": "number = input(\"Type a number: \")\nprint(\"Double is\", number * 2)",
+    "hint": "input() always gives text. int() turns text into a whole number.",
+    "tests": [
+      {
+        "expect": "Double is 8",
+        "inputs": [
+          "4"
+        ]
+      },
+      {
+        "inputs": [
+          "10"
+        ],
+        "expect": "Double is 20"
+      }
+    ]
+  },
+  "ticket-cost": {
+    "title": "Ticket cost",
+    "instructions": "A function is a named set of steps you can use again. ticket_cost should work out the cost of some tickets. It should print 15, then 20.",
+    "code": "def ticket_cost(tickets, price):\n    return tickets + price\n\nprint(ticket_cost(3, 5))\nprint(ticket_cost(2, 10))",
+    "hint": "How do you work out the cost of 3 tickets at $5 each?",
+    "tests": [
+      {
+        "expect": [
+          "15",
+          "20"
+        ]
+      }
+    ]
+  }
+}

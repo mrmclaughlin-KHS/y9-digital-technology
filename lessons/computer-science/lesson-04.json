@@ -38,8 +38,7 @@
     "questions": [
       "You tried more weights. What happened to the number of comparisons for selection sort and for quicksort?",
       "Is quicksort always faster than the other algorithms? Explain using what you found."
-    ],
-    "handIn": "your workbook."
+    ]
   },
   "workbook": true
 }

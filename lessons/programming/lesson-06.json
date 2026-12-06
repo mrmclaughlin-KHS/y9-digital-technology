@@ -1,19 +1,48 @@
 {
-  "title": "",
-  "code": "PR2",
-  "_note": "Dummy lesson: fill in each part. Empty parts show on the site as marked placeholders.",
-  "intention": "",
+  "title": "Debugging logic errors",
+  "code": "PR3",
+  "_source": "Mock-up 3 Dec (Claude, for the teacher to check). Video from Techquity's Debugging code page (SRCodes; its worked examples change from syntax to logic errors at 4:15). Exercises are our own draft sets in interactives/python-debug/sets/; the We do programs are the first three in the set. Do now to come back to. No Challenge for now (teacher, 3 Dec).",
+  "intention": "find and fix a logic error, then test that the fix works.",
   "doNow": [],
   "cycles": [
     {
-      "iDo": "",
-      "weDo": "",
-      "youDo": "",
-      "stretch": ""
+      "iDo": {
+        "text": "A logic error is code that runs, but does the wrong thing. There is no error message. Watch the rest of the video. Your teacher will stop to talk about it.",
+        "video": {
+          "id": "BotyLf1BpnI",
+          "title": "Debugging Python for Beginners",
+          "start": 255
+        }
+      },
+      "weDo": {
+        "text": "Predict what each program should print, and spot the error. Then fix it in the Python debugging tool. Press Debug to step through it, and check every case.",
+        "code": [
+          "age = 13\nnext_age = age + 2\nprint(\"Next year you will be\", next_age)",
+          "for age in [17, 18, 25]:\n    if age > 18:\n        print(age, \"can vote\")\n    else:\n        print(age, \"cannot vote yet\")",
+          "total = 0\nfor points in [3, 5, 2]:\n    total = points\nprint(\"Total points:\", total)"
+        ],
+        "tools": [
+          {
+            "label": "Python debugging tool",
+            "url": "../interactives/python-debug/index.html?set=logic"
+          }
+        ]
+      },
+      "youDo": {
+        "frame": {
+          "url": "../interactives/python-debug/index.html?set=logic",
+          "title": "Python debugging tool",
+          "size": "full"
+        }
+      },
+      "stretch": false
     }
   ],
   "exitPass": {
-    "questions": [],
-    "handIn": "your workbook."
-  }
+    "questions": [
+      "Choose one program you fixed. What should it print? What did it print before your fix? What did you change?",
+      "What is the difference between a syntax error and a logic error?"
+    ]
+  },
+  "credit": "Video by SRCodes, from Techquity (techquity.co.nz). The Python debugging tool is based on Steve Rodkiss's Python Debug Exercises."
 }

@@ -56,8 +56,7 @@
       "How well did the algorithm work in the final test?",
       "Which change made the biggest difference? Why?",
       "What would you still improve?"
-    ],
-    "handIn": "your workbook."
+    ]
   },
   "credit": "Some activities adapted from Techquity (techquity.co.nz).",
   "workbook": true

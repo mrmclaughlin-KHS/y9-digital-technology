@@ -38,8 +38,7 @@
     "questions": [
       "Shade this row: 00111100",
       "Why does a black-and-white pixel only need 1 bit?"
-    ],
-    "handIn": "your workbook."
+    ]
   },
   "workbook": true,
   "credit": "Pixel Viewer from the CS Field Guide (csfieldguide.org.nz)."

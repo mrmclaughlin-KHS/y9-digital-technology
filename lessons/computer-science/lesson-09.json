@@ -34,8 +34,7 @@
     "questions": [
       "You double the width and height of a picture. What happens to the number of bits?",
       "Give one reason to use fewer pixels, and one reason to use more."
-    ],
-    "handIn": "your workbook."
+    ]
   },
   "workbook": true
 }

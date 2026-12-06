@@ -218,6 +218,8 @@ pre.code .cl{padding:0 16px;white-space:pre;color:#000}
 /* Outside games and videos stop here and sit in the centre, so they aren't too tall for a Chromebook screen */
 .xframe-box{max-width:806px;align-self:center}
 .xframe-box[data-w]{max-width:766px}
+/* Our own tools at full size: the whole box wide, and as tall as the screen when scrolled to */
+.xframe-box.full{max-width:none;align-self:stretch;height:max(560px,calc(100vh - 48px))}
 .video{max-width:860px;margin-left:auto;margin-right:auto}
 
 /* Headings that group lessons on a unit page */

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<title>Lesson 3 worksheet: Tracing variables and if statements</title>
+<!-- Code and column headings match the Python Trace Table Studio's exercises. Line numbers are for students to fill in. -->
+<style>
+/* KHS brand, print version: navy + light blue on white. Gelasio stands in for Georgia (metric-compatible). */
+@page{size:A4;margin:0}
+:root{--navy:#202657;--lb:#cadbe3;--blue:#69b3e3;--ink:#000;--rule:#9aa3b5}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.35}
+.sheet{width:210mm;height:297mm;padding:11mm 12mm 10mm;display:flex;flex-direction:column;gap:4.5mm;page-break-after:always;overflow:hidden}
+.sheet:last-child{page-break-after:auto}
+h1,h2{font-family:Gelasio,Georgia,serif;font-weight:400;color:var(--navy);margin:0}
+h1{font-size:20pt;line-height:1.1}
+h2{font-size:12.5pt}
+p{margin:0}
+
+/* Header */
+.head{display:grid;grid-template-columns:auto 1fr;gap:6mm;align-items:center}
+.head img{height:15mm;display:block}
+.head .meta{font-size:8.5pt;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
+.who{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:5mm}
+.field{display:flex;align-items:flex-end;gap:2mm;font-weight:600;color:var(--navy);font-size:9.5pt}
+.field span.line{flex:1;border-bottom:1px solid var(--ink);height:6mm}
+
+/* Sections */
+.box{border:0.5mm solid var(--navy);border-left:2.5mm solid var(--navy);padding:3mm 4mm;display:flex;flex-direction:column;gap:2.5mm}
+.bhead{display:flex;align-items:center;gap:3mm}
+.grow{flex:1;display:flex;flex-direction:column}
+.instr{font-size:9.5pt;color:var(--navy);margin-top:-1mm}
+</style>
+<style>
+.sheet{gap:3.5mm}
+.box{padding:2.5mm 4mm;gap:2mm}
+.part{font-weight:600;font-size:10pt}
+.lines{display:flex;flex-direction:column}
+.lines i{display:block;border-bottom:1px solid var(--rule);height:7.5mm}
+.pairs{display:flex;flex-direction:column;gap:3.5mm}
+.ex{display:grid;grid-template-columns:78mm 1fr;column-gap:6mm;align-items:start}
+.ex>div{display:flex;flex-direction:column;gap:1.2mm;min-width:0}
+.ex h3{margin:0;font-size:10pt;font-weight:600;color:var(--navy)}
+.code{margin:0;background:#f3f6f8;padding:1.2mm 2mm;display:grid;grid-template-columns:4mm 1fr;column-gap:2mm;
+  font:9pt/4mm Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;white-space:pre}
+.code b{color:#4a5568;font-weight:400;text-align:right}
+.tt{width:100%;border-collapse:collapse;table-layout:fixed}
+.tt th{background:var(--lb);color:var(--navy);font:600 8.6pt/3.4mm Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;padding:1mm;text-align:center}
+.tt.wide th{font-size:7.8pt;padding:1mm .5mm}
+.tt.wide th:first-child{width:11mm}
+.tt th:first-child{font-family:Montserrat,Arial,sans-serif;width:13mm}
+.tt td{border:1px solid var(--rule);height:6mm;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.two>div{display:flex;flex-direction:column}
+</style>
+</head>
+<body>
+<!-- ================= SIDE 1 ================= -->
+<section class="sheet">
+  <div class="head">
+    <img src="../assets/khs-logo-dark-on-white.png" alt="Kaiapoi High School">
+    <div>
+      <div class="meta">Y9 Digital Technology · Programming · Lesson 3</div>
+      <h1>Tracing variables and if statements</h1>
+    </div>
+  </div>
+  <div class="who">
+    <div class="field">Name <span class="line"></span></div>
+    <div class="field">Class <span class="line"></span></div>
+    <div class="field">Date <span class="line"></span></div>
+  </div>
+  <div class="box">
+    <div class="bhead"><h2>Trace together</h2></div>
+    <p class="instr">Write one row for each line that runs. Leave a box blank until its variable is made.</p>
+    <div class="pairs"><div class="ex"><div><h3>Exercise 1: The Basics (Variable Updates)</h3><pre class="code"><b>1</b><span>apples = 5</span><b>2</b><span>bananas = 2</span><b>3</b><span>apples = apples + 3</span><b>4</b><span>total_fruit = apples + bananas</span><b>5</b><span>bananas = bananas - 1</span></pre></div><table class="tt"><tr><th>Line #</th><th>apples</th><th>bananas</th><th>total_<wbr>fruit</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table></div><div class="ex"><div><h3>Exercise 2: Basic if Statement</h3><pre class="code"><b>1</b><span>num = 10</span><b>2</b><span>if num &gt; 5:</span><b>3</b><span>    result = "Greater"</span></pre></div><table class="tt"><tr><th>Line #</th><th>num</th><th>result</th><th>num &gt; 5</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table></div></div>
+  </div>
+  <div class="box grow">
+    <div class="bhead"><h2>Your turn</h2></div>
+    <p class="instr">Trace each exercise. Write one row for each line that runs.</p>
+    <div class="pairs"><div class="ex"><div><h3>Exercise 5: Variable Updates (Pets)</h3><pre class="code"><b>1</b><span>cats = 3</span><b>2</b><span>dogs = 4</span><b>3</b><span>cats = cats + 2</span><b>4</b><span>total_pets = cats + dogs</span><b>5</b><span>dogs = dogs - 1</span></pre></div><table class="tt"><tr><th>Line #</th><th>cats</th><th>dogs</th><th>total_<wbr>pets</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table></div><div class="ex"><div><h3>Exercise 10: Variable Swapping</h3><pre class="code"><b>1</b><span>x = 12</span><b>2</b><span>y = 25</span><b>3</b><span>temp = x</span><b>4</b><span>x = y</span><b>5</b><span>y = temp</span></pre></div><table class="tt"><tr><th>Line #</th><th>x</th><th>y</th><th>temp</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table></div></div>
+  </div>
+</section>
+
+<!-- ================= SIDE 2 ================= -->
+<section class="sheet">
+  <div class="box">
+    <div class="bhead"><h2>Your turn</h2></div>
+    <p class="instr">Trace each exercise. Write one row for each line that runs.</p>
+    <div class="pairs"><div class="ex"><div><h3>Exercise 12: Basic if Statement (Condition True)</h3><pre class="code"><b>1</b><span>x = 8</span><b>2</b><span>if x &gt; 4:</span><b>3</b><span>    y = 10</span></pre></div><table class="tt"><tr><th>Line #</th><th>x</th><th>y</th><th>x &gt; 4</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table></div><div class="ex"><div><h3>Exercise 4: Conditional Logic (if-else)</h3><pre class="code"><b>1</b><span>age = 16</span><b>2</b><span>ticket_price = 20</span><b>3</b><span>if age &lt; 18:</span><b>4</b><span>    discount = 5</span><b>5</b><span>else:</span><b>6</b><span>    discount = 0</span><b>7</b><span>final_price = ticket_price - discount</span></pre></div><table class="tt wide"><tr><th>Line #</th><th>age</th><th>ticket_<wbr>price</th><th>discount</th><th>final_<wbr>price</th><th>age &lt; 18</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div><div class="ex"><div><h3>Exercise 8: Conditional Logic (Weather)</h3><pre class="code"><b>1</b><span>temp = 22</span><b>2</b><span>if temp &gt;= 20:</span><b>3</b><span>    weather = "Warm"</span><b>4</b><span>else:</span><b>5</b><span>    weather = "Cold"</span></pre></div><table class="tt"><tr><th>Line #</th><th>temp</th><th>weather</th><th>temp &gt;= 20</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table></div><div class="ex"><div><h3>Exercise 13: Simple if-else Statement</h3><pre class="code"><b>1</b><span>coins = 3</span><b>2</b><span>if coins &gt;= 5:</span><b>3</b><span>    can_buy = "Yes"</span><b>4</b><span>else:</span><b>5</b><span>    can_buy = "No"</span></pre></div><table class="tt"><tr><th>Line #</th><th>coins</th><th>can_<wbr>buy</th><th>coins &gt;= 5</th></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table></div></div>
+  </div>
+  <div class="box grow">
+    <div class="bhead"><h2>Exit pass</h2></div>
+    <div class="two"><div><p class="part">1. What does a trace table show?</p><div class="lines"><i></i><i></i><i></i></div></div><div><p class="part">2. In Exercise 13, why does the trace table skip lines 3 and 4?</p><div class="lines"><i></i><i></i><i></i></div></div></div>
+  </div>
+</section>
+</body>
+</html>
